@@ -12,6 +12,15 @@ FILE = {'home': 'index.html', 'about': 'about.html', 'services': 'solutions.html
         'wellness': 'ci-wellness.html', 'portfolio': 'portfolio.html', 'brokers': 'broker-program.html', 'partnerships': 'partnerships.html', 'news': 'news.html',
         'article': 'article.html', 'contact': 'contact.html', 'faq': 'faq.html'}
 NAV = [('About Us', 'about.html'), ('Portfolio', 'portfolio.html'), ('Solutions', 'solutions.html'), ('Broker Program', 'broker-program.html'), ('Partnerships', 'partnerships.html'), ('News', 'news.html')]
+# 03.12.2026: CI's own profiles, as their current site links them (cidesignbuild.com, footer, read 03.12.2026). Pinterest is named in the
+# client's copy but has no profile on their site: it stays unlinked until CI sends one. The same three are in tools/site/wire.py.
+SOCIAL = {'Instagram': 'https://www.instagram.com/cidesignbuild', 'LinkedIn': 'https://www.linkedin.com/company/cidesignbuild',
+          'Facebook': 'https://www.facebook.com/cidesignbuild'}
+def soc(t, pre='', post=''):
+    """a link to one of CI's profiles, opened in a new tab; a network without a profile stays a word that leads nowhere"""
+    pre = pre.rstrip()
+    if t in SOCIAL: return '<a%s href="%s" target="_blank" rel="noopener"%s>%s</a>' % (pre, SOCIAL[t], post, t)
+    return '<a%s href="#" data-noop%s>%s</a>' % (pre, post, t)
 LINKS = dict(NAV); LINKS.update({'FAQ': 'faq.html', 'Contact': 'contact.html', 'All Solutions': 'solutions.html', 'CI Turnkey': 'ci-turnkey.html', 'CI Core': 'ci-core.html',
                                   'CI Curated': 'ci-curated.html', 'CI Wellness': 'ci-wellness.html'})
 # 18.11.2026 18:40 («міняй на клієнтські»): the two stock pictures (About Us, Partnerships) gave way to the client's own work — the foyer of
@@ -325,7 +334,7 @@ INDEX = open(D + 'index.html').read()
 def menu(cur):
     nav = ''.join('    <a href="%s"%s><i class="sq"></i><span class="t">%s</span></a>\n' % (h, ' aria-current="page"' if h == cur else '', t) for t, h in NAV)
     imgs = ''.join('<img%s data-src="%s" alt="">' % (' class="on"' if i == 0 else '', s) for i, s in enumerate(MENU_PH))
-    return '''<div class="cur" id="cur" aria-hidden="true"><span class="cd"><span class="cl">DRAG</span></span></div>
+    return ('''<div class="cur" id="cur" aria-hidden="true"><span class="cd"><span class="cl">DRAG</span></span></div>
 
 <!-- MENU: the left half is the list, the right half is a photograph that follows the pointer -->
 <div class="mn" id="mn" aria-hidden="true">
@@ -337,7 +346,7 @@ def menu(cur):
   <div class="mn-ft">
     <div>215 W Huron Street<br>Suite 1<br>Chicago, IL 60654</div>
     <div>312 279 2776<br><span class="wc">info@cidesignbuild.com</span><br><span class="sqr"><span><a href="faq.html">FAQ</a></span><span><a href="contact.html">Contact</a></span></span></div>
-    <div class="mn-soc"><a href="#" data-noop>Instagram</a><a href="#" data-noop>LinkedIn</a><a href="#" data-noop>Pinterest</a><a href="#" data-noop>Facebook</a></div>
+    <div class="mn-soc">@@SOC@@</div>
   </div>
 </div>
 
@@ -354,7 +363,7 @@ def menu(cur):
     </div>
   </div>
 </header>
-''' % (imgs, nav, ''.join('        <a href="%s"><span class="t">%s</span></a>\n' % (h, t) for t, h in NAV))
+''' % (imgs, nav, ''.join('        <a href="%s"><span class="t">%s</span></a>\n' % (h, t) for t, h in NAV))).replace('@@SOC@@', ''.join(soc(t) for t in ('Instagram', 'LinkedIn', 'Pinterest', 'Facebook')))
 def footer():
     a = INDEX.rfind('<footer'); b = INDEX.rfind('</footer>') + 9; f = INDEX[a:b]
     def fix(m):
@@ -367,7 +376,7 @@ def fixa(m):
     inner = m.group(3); t = re.sub(r'<[^>]+>', '', inner).strip()
     if 'ft-logo' in m.group(1) + m.group(2): return '<a%shref="index.html"%s>%s</a>' % (m.group(1), m.group(2), inner)
     if t in LINKS: return '<a%shref="%s"%s>%s</a>' % (m.group(1), LINKS[t], m.group(2), inner)
-    if t in ('Instagram', 'LinkedIn', 'Pinterest', 'Facebook'): return '<a%shref="#" data-noop%s>%s</a>' % (m.group(1), m.group(2), inner)
+    if t in ('Instagram', 'LinkedIn', 'Pinterest', 'Facebook'): return soc(t, m.group(1), re.sub(r'\s*(target|rel)="[^"]*"|\s*data-noop', '', m.group(2)))
     return m.group(0)
 def page(fname, title, body, rail, preload=None):
     head = '''<!DOCTYPE html>

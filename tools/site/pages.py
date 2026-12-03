@@ -1078,7 +1078,7 @@ def contact():
            % (esc(label(sec)), 'Tell Us About<br>Your Vision', ''.join('<p class="t20">%s</p>' % esc(nop(x)) for x in ps_), sub), 'Inquiry', 'inquiry')
     dl = get(sec, 'dl')[0][1]; rows = ''
     for k, v in dl:
-        if k == 'Social': val = '<br>'.join('<a href="#" data-noop>%s</a>' % esc(x) for x in v[0].split(' · '))
+        if k == 'Social': val = '<br>'.join(soc(x.strip()) for x in v[0].split(' · '))   # CI's profiles (SOCIAL in build.py)
         elif k == 'Phone': val = '<a href="tel:+1%s">%s</a>' % (re.sub(r'\D', '', v[0]), esc(v[0]))
         else: val = '<br>'.join(esc(x) for x in v)
         rows += '<div class="ct-%s"><dt class="lab3">%s</dt><dd>%s</dd></div>' % (slug(k), esc(k), val)

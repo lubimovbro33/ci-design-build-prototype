@@ -10,6 +10,17 @@ MAP = {'About Us': 'about.html', 'Portfolio': 'portfolio.html', 'Solutions': 'so
 # 18.11.2026 18:40 («міняй на клієнтські»): the two stock pictures (About Us, Partnerships) gave way to the client's own work — the foyer of
 # Collectors Home and the stone island of Room To Breathe. The menu shows nothing that CI has not built.
 MENU_PH = ['assets/ph/ch/1450-31.webp', 'assets/ph/ch/1450-09a.webp', 'assets/ph/ch/1450-15.webp', 'assets/ph/us/1530-04.webp', 'assets/ph/rtb/1430-04a.webp', 'assets/ph/us/1530-06a.webp']
+# 03.12.2026: CI's own profiles, as their current site links them (the same three as SOCIAL in build.py); Pinterest has none yet
+SOCIAL = {'Instagram': 'https://www.instagram.com/cidesignbuild', 'LinkedIn': 'https://www.linkedin.com/company/cidesignbuild',
+          'Facebook': 'https://www.facebook.com/cidesignbuild'}
+def social(h):
+    """the menu's and the footer's Instagram, LinkedIn, Facebook open CI's profiles in a new tab"""
+    def f(m):
+        t = m.group(2).strip()
+        if t not in SOCIAL: return m.group(0)
+        a = re.sub(r'\s*(href|target|rel)="[^"]*"|\s*data-noop', '', m.group(1))
+        return '<a%s href="%s" target="_blank" rel="noopener">%s</a>' % (a, SOCIAL[t], m.group(2))
+    return re.sub(r'<a\b([^>]*)>(Instagram|LinkedIn|Facebook)</a>', f, h)
 def text(x): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', x)).strip()
 def _stamp():
     """the same short number for the state of our css and js that the generated pages carry, so no browser keeps an older copy"""
@@ -69,6 +80,8 @@ def wire(f, extra):
     if 'css/form.css' not in h: h = h.replace('<link rel="stylesheet" href="css/r3.css">', '<link rel="stylesheet" href="css/r3.css">\n<link rel="stylesheet" href="css/form.css">', 1); n[0] += 1
     if 'js/form.js' not in h: h = h.replace('</body>', '<script src="js/form.js"></script>\n</body>', 1); n[0] += 1
     if f == 'about.html': h, k = team(h); n[0] += k
+    h2 = social(h)
+    if h2 != h: n[0] += 1; h = h2
     nodots(h, f)
     h = re.sub(r'((?:href|src)="(?:css|js)/[^"?]+)(\?v=[a-f0-9]+)?"', lambda m: m.group(1) + '?v=' + STAMP + '"', h)   # the same version on our own files as the generated pages carry
     open(D + f, 'w').write(h); print(f, 'changed', n[0])
