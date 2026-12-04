@@ -58,3 +58,14 @@ html.fm-open .fmo-r{transform:none}
   .fmf-c{gap:6px} .fmf-c label{padding:9px 11px}
   .fmf-s{padding-top:28px}
 }
+
+/* 04.12.2026 (the designer): the form's cross stands where the menu's cross stands — the header's last square, top right — and
+   is drawn like it; on the white sheet it is dark. Phones (the sheet below a black band): the same corner, white. */
+.fmo-x{left:auto;right:calc(24 * var(--u));top:calc(24 * var(--u));z-index:3;border-color:rgba(0,0,0,.18)}
+.fmo-x i{width:42%;margin-left:-21%;background:#000}
+.fmo-x:hover{background:#000} .fmo-x:hover i{background:#FFFFFF}
+@media (max-width:900px){ .fmo-x{right:var(--hm);top:var(--hm)} }
+@media (max-aspect-ratio: 1/1){
+  .fmo-x{border-color:rgba(255,255,255,.18)} .fmo-x i{background:#FFFFFF}
+  .fmo-x:hover{background:#FFFFFF} .fmo-x:hover i{background:#000}
+}

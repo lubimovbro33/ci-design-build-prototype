@@ -573,8 +573,8 @@ html body .story .st-ph{justify-content:flex-end!important}
 html body #philosophy{--vrh:calc(55 * var(--u))}
 @media (max-aspect-ratio: 1/1){ html body #philosophy{--vrh:25px} }   /* 7 × 25 = 175: the line under the list is one row taller on a phone now (a moment's line + the sentence), and the last row must stay clear of it */
 #philosophy .ph-day .ph-ms{display:grid}
-#philosophy .ph-day .ph-m{grid-area:1 / 1;opacity:0;transition:opacity .45s}
-#philosophy .ph-day .ph-m.on{opacity:1}
+#philosophy .ph-day .ph-m{grid-area:1 / 1;opacity:0;transition:opacity .22s cubic-bezier(.4,0,1,1)}   /* 04.12: one after the other — the old line is gone */
+#philosophy .ph-day .ph-m.on{opacity:1;transition:opacity .38s cubic-bezier(0,0,.2,1) .26s}                          /* before the new one comes */
 #philosophy .ph-day > .cb{display:block}
 
 /* 23.11.2026, client's notes: the ideal client profile (seeking a holistic change; values their time and health; a high-touch, concierge
@@ -628,3 +628,11 @@ html body .hero-ui .hero-pos{font-size:max(15px, calc(26 * var(--u)))!important;
   .ch .r3p.r3m{left:20px;right:20px;top:42%;bottom:auto;transform:translateY(-50%);text-align:center;background:none;padding:0}
   #about .ab-time .aq{stroke-width:7}
 }
+
+/* 04.12.2026 (the designer): the running 75 % — no digit over another, the same space between all of them, none over the %.
+   Each digit is a cell as wide as its own ink (js/chapters.js num()), the cells stand one gap apart, the % one gap after the last */
+#philosophy .ph-pct .v{letter-spacing:0!important}
+#philosophy .ph-pct .v > span{min-width:0!important;display:flex!important}
+#philosophy .ph-pct .v .dg{display:block;flex:none;overflow:visible}
+#philosophy .ph-pct .v .dg > i{display:block;position:relative;font-style:normal;white-space:nowrap}
+#philosophy .ph-pct .v sup{margin:.02em 0 0 .3em!important}

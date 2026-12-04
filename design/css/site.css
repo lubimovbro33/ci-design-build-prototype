@@ -1180,3 +1180,6 @@ html.hero-only .hero{height:100vh;height:100dvh}
 
 /* the intro is not skippable (user, 2 Nov) */
 #skip{display:none!important}
+
+/* 04.12.2026 (the designer): the header button's two lines a little further apart, and the label in the middle of the plaque */
+html .hdr .cta-blk .t{left:50%;top:50%;transform:translate(-50%, -50%);line-height:1.16}   /* html: over r3.css and the phone rule */

@@ -9,7 +9,7 @@
     {two: [{l: 'Phone', n: 'phone', t: 'tel', ac: 'tel'}, {l: 'Primary Residence / Project Location', n: 'location', t: 'text', ac: 'off'}]},
     {l: 'Property Status', n: 'status', o: ['I own the property', 'Under contract', 'Considering a property', 'Searching']},
     {l: 'Project Type', n: 'type', o: ['Full-home renovation', 'Partial renovation', 'New residence', 'Furnishing a completed home', 'Wellness integration']},
-    {l: 'CI Service of Interest', n: 'service', o: ['CI Turnkey', 'CI Core', 'CI Curated', 'CI Wellness (add-on)', 'Not sure yet']},
+    {l: 'CI Service of Interest', n: 'service', o: ['CI Turnkey', 'CI Core', 'CI Curated', 'CI Wellness', 'Not sure yet']},
     {l: 'Target Timeline', n: 'timeline', o: ['As soon as possible', 'Within 3 months', '3–6 months', '6–12 months', 'Not sure yet']},
     {l: 'How Did You Hear About CI?', n: 'source', o: ['Referral', 'Broker / Real estate agent', 'Instagram', 'Google search', 'Press / Media', 'Other']},
     {l: 'Tell Us About Your Project', n: 'project', area: 1}

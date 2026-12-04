@@ -16,6 +16,24 @@
   /* text is written only when it changes: a DOM text write every frame costs a third of the frame rate where the page is observed
      (the Vercel preview toolbar watches the DOM; measured on M4: 60 → 40 fps for one write per frame) */
   function txt(e, v){ v = String(v); if (e && e.__t !== v){ e.__t = v; e.textContent = v; } }
+  /* 04.12.2026 (the designer): a big running number — no digit over another, the same space between all of them. Each digit is a
+     cell exactly as wide as its own ink (measured from the font), the cells stand one gap apart; the glyph is shifted so its ink
+     starts at the cell's left edge. Measured once per font, again when the fonts finish loading. */
+  var DIGW = {}, DIGG = .05;
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function(){ DIGW = {}; });
+  function digW(e){
+    var cs = getComputedStyle(e), key = cs.fontWeight + ' ' + cs.fontFamily; if (DIGW[key]) return DIGW[key];
+    var c = document.createElement('canvas').getContext('2d'), m = {}; c.font = cs.fontWeight + ' 100px ' + cs.fontFamily;
+    '0123456789'.split('').forEach(function(d){ var t = c.measureText(d), l = t.actualBoundingBoxLeft || 0, r = t.actualBoundingBoxRight || t.width;
+      m[d] = {w: (l + r) / 100, x: l / 100}; });
+    return (DIGW[key] = m);
+  }
+  function digits(e, v){
+    v = String(v); if (!e || e.__t === v) return; e.__t = v; var m = digW(e);
+    e.innerHTML = v.split('').map(function(d, i){ var k = m[d] || {w: .6, x: 0};
+      return '<span class="dg" style="width:' + k.w.toFixed(4) + 'em' + (i < v.length - 1 ? ';margin-right:' + DIGG + 'em' : '') + '"><i style="left:' + k.x.toFixed(4) + 'em">' + d + '</i></span>'; }).join('');
+    e.setAttribute('aria-label', v);
+  }
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var LITE = document.documentElement.classList.contains('lite');                 /* phones: no per-frame blur filters */
 
@@ -182,7 +200,7 @@
       /* the 75 %: the at-home hours fill the scale bar */
       var kr = sg(p, .1, .15); gRule.style.setProperty('--k', kr.toFixed(3));
       var kf = eo(sg(p, .13, .22)); fill.style.strokeDashoffset = (1 - kf).toFixed(4);
-      txt(pctEl, Math.round(75 * kf)); stage.style.setProperty('--pc', (sg(p, .11, .15) * (1 - sg(p, .325, .35))).toFixed(3));
+      digits(pctEl, Math.round(75 * kf)); stage.style.setProperty('--pc', (sg(p, .11, .15) * (1 - sg(p, .325, .35))).toFixed(3));
       /* the day: before dawn → midnight while the verbs are read */
       var hr = hourAt(p), th = Math.min(23.99, hr);
       
@@ -304,7 +322,7 @@
        centre, dropping the whole height of the chart — START down the rows' left edge, CI READY into the gap between CI's plane and
        the saved-time card, TRADITIONAL READY down the right edge. layout() puts each on a whole pixel, so the line and its square
        stay one thing. The words stand under the line now, beside their guides, clear of the header. */
-    var GX = [.5, SX + 1.5, PW - .5], GB = CY + CH2;
+    var GX = [.5, SX, PW - .5], GB = CY + CH2;   /* 04.12: CI READY runs down the edge where CI's plane meets the blue card (no gap between them) */
     var gds = GX.map(function(x, i){ return el('path', {d: seg(x, 0, x, GB), 'class': 'gd' + (i === 1 ? ' ci' : ''), 'vector-effect': 'non-scaling-stroke', opacity: i ? 0 : 1}, gT); });
     var aqs = GX.map(function(x, i){ return el('path', {d: seg(x, -.01, x, .01), 'class': 'aq' + (i === 1 ? ' ci' : ''), 'vector-effect': 'non-scaling-stroke', opacity: i ? 0 : 1}, gT); });
     var axS = el('text', {x: 10, y: 18, 'class': 'tk', 'text-anchor': 'start'}, gT); axS.textContent = 'START';
@@ -329,7 +347,7 @@
     ci.forEach(function(b, i){ var y = CY + 17 + i * 18, d = 1.25 + i * .12;
       var t = el('text', {x: b[0] * PW + 9, y: y, 'class': 'nm k', opacity: 0}, gT); t.textContent = CN[i]; fades.push({e: t, d: d});
       bars.push({e: el('rect', {x: b[0] * PW + 9, y: y + 4, width: 0, height: 1.6, 'class': 'cl'}, gT), w: (b[1] - b[0]) * PW - 18, d: d}); });
-    var svB = el('rect', {x: SX + 3, y: CY, width: 0, height: CH2, 'class': 'sb'}, gT), SW = PW - SX - 3;
+    var svB = el('rect', {x: SX, y: CY, width: 0, height: CH2, 'class': 'sb'}, gT), SW = PW - SX;
     var svG = el('g', {opacity: 0}, gT);
     var s1 = el('text', {x: SX + 14, y: CY + 19, 'class': 'sl'}, svG); s1.textContent = 'PROJECT TIME SAVED';
     var s2 = el('text', {x: SX + 14, y: CY + 28.5, 'class': 'sl'}, svG); s2.textContent = 'AVERAGE';
