@@ -7,17 +7,7 @@
   var qsa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp01(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
 
-  /* typograph (lesson: no hanging short words, no one-word last lines) — running text only, text nodes only, so markup
-     and the per-letter title splits are never touched. Short words are tied to the next word, the dash to the word before,
-     and the last two words of a paragraph to each other. */
-  (function(){
-    var SHORT; try { SHORT = new RegExp('(?<=^|[\\s(\u201c"])(a|an|the|of|to|in|on|at|by|for|and|or|but|is|it|we|our|your|you|with|from|as|so|no|not|one|CI|\u2014|\u2013)\\s+(?=\\S)', 'gi'); } catch (e) { return; }
-    qsa('.ch .ch-lead, .ch .ch-p, .ph-lead, .ph-p, .su-p, .ch-faq .ain .p, .pr4-lead, .pr4-bd, .cl2-card p, .ap-qs .tx').forEach(function(el){
-      var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
-      while ((n = tw.nextNode())){ n.nodeValue = n.nodeValue.replace(SHORT, function(m, w){ return w + '\u00a0'; }).replace(/\s+(\u2014|\u2013)/g, '\u00a0$1'); if (/\S/.test(n.nodeValue)) last = n; }
-      if (last) last.nodeValue = last.nodeValue.replace(/\s+(\S+\s*)$/, ' $1');
-    });
-  })();
+  /* the typograph (short words tied to the next word) is js/typo.js, loaded before this file on every page */
   function lerp(a, b, p){ return a + (b - a) * p; }
   var E = {
     out: function(t){ return 1 - Math.pow(1 - t, 4); },
@@ -334,7 +324,7 @@
     var path = document.createElementNS(NS, 'path'), tg = document.createElementNS(NS, 'g');
     /* no 01 / 02 / 03 on the layers (client 23.11: «remove the numbers»; designer 15:32: «прибрати і на ізометрії») */
     var t = document.createElementNS(NS, 'text'), line = '', lines = [];          /* the phrase, wrapped to fit the layer */
-    qs('p', phs[i]).textContent.replace(/\s+/g, ' ').trim().toUpperCase().split(' ').forEach(function(w){ if ((line + ' ' + w).trim().length > 15 && line) { lines.push(line); line = w; } else line = (line + ' ' + w).trim(); });
+    qs('p', phs[i]).textContent.replace(/[ \t\n\r\f]+/g, ' ').trim().toUpperCase().split(' ').forEach(function(w){ if ((line + ' ' + w).trim().length > 15 && line) { lines.push(line); line = w; } else line = (line + ' ' + w).trim(); });
     lines.push(line);
     lines.forEach(function(l){ var ts = document.createElementNS(NS, 'tspan'); ts.textContent = l; t.appendChild(ts); });
     tg.appendChild(t); g.appendChild(path); g.appendChild(tg); stLay.appendChild(g);

@@ -41,7 +41,7 @@
   var cl = document.querySelector('.cl5');
   if (cl){
     var say = cl.querySelector('.cl5-say'), stage = cl.querySelector('.cl5-stage'), words = [], lit = 0;
-    say.textContent.split(/\s+/).filter(Boolean).forEach(function(w, i){ if (!i) say.textContent = ''; var s = document.createElement('span'); s.className = 'w'; s.textContent = w; say.appendChild(s); say.appendChild(document.createTextNode(' ')); words.push(s); });
+    say.textContent.split(/[ \t\n\r\f]+/).filter(Boolean).forEach(function(w, i){ if (!i) say.textContent = ''; var s = document.createElement('span'); s.className = 'w'; s.textContent = w; say.appendChild(s); say.appendChild(document.createTextNode(' ')); words.push(s); });
     pins.push({el: cl, p: -1, fn: function(p){
       var k = Math.round(sg(p, .03, .34) * words.length);
       if (k !== lit){ for (var i = Math.min(k, lit); i < Math.max(k, lit); i++) words[i].classList.toggle('lit', i < k); lit = k; }
@@ -60,7 +60,7 @@
     var NS = 'http://www.w3.org/2000/svg', rsvg = rv.querySelector('.rv6-svg'), rst = rv.querySelector('.rv6-stage'), rall = rv.querySelector('.rv6-all');
     var wins = [].slice.call(rv.querySelectorAll('.rv6-w')), qs = [].slice.call(rv.querySelectorAll('.rv6-q')), RN = wins.length, rsz = '', RG = null, rmq = window.matchMedia('(min-aspect-ratio: 1/1) and (min-width: 901px)');
     var CELL = [[1, 0], [3, 1], [0, 2]], rwords = qs.map(function(q){ var pp = q.querySelector('p'), ws = [];
-      pp.textContent.split(/\s+/).filter(Boolean).forEach(function(w, i){ if (!i) pp.textContent = ''; var sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w; pp.appendChild(sp); pp.appendChild(document.createTextNode(' ')); ws.push(sp); });
+      pp.textContent.split(/[ \t\n\r\f]+/).filter(Boolean).forEach(function(w, i){ if (!i) pp.textContent = ''; var sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w; pp.appendChild(sp); pp.appendChild(document.createTextNode(' ')); ws.push(sp); });
       return {ws: ws, lit: 0}; });
     function f1(v){ return (Math.round(v * 10) / 10).toString(); }
     function rline(d){ var e = document.createElementNS(NS, 'path'); e.setAttribute('d', d); e.setAttribute('pathLength', '1'); rsvg.appendChild(e); }
