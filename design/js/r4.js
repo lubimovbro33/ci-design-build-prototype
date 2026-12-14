@@ -150,7 +150,7 @@
       if (!ord){ act = 0; clock = 0; }
       else if ((POR || !EK.to) && hov < 0 && !reduced){ clock += dt; if (clock > 3.2){ clock = 0; act = (act + 1) % 6; } }
       var ka = 1 - Math.exp(-dt / .17);
-      for (i = 0; i < 6; i++){ var at = ord && (POR || !EK.to) && i === act ? 1 : 0; A[i] += (at - A[i]) * ka; if (Math.abs(at - A[i]) < .001) A[i] = at; }
+      for (i = 0; i < 6; i++){ var at = UT.v > .82 && (POR || !EK.to) && i === act ? 1 : 0;   /* the first step opens as the row lands, not after */ A[i] += (at - A[i]) * ka; if (Math.abs(at - A[i]) < .001) A[i] = at; }
       F += (act - F) * (1 - Math.exp(-dt / .2)); if (Math.abs(act - F) < .001) F = act;
       /* the row: where each node stands on the straight string, and how wide its picture is */
       var ox = [], ow = [], x, T = (performance.now() - T0) / 1000;
