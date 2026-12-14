@@ -22,18 +22,13 @@
   html.mn-open .hdr .cell:first-child{opacity:0;pointer-events:none}
 }
 
-/* ---------- hero: a soft dark field under «Redefining the art of living» so it always reads on the photograph */
-.hero-ui::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.42) 38%,rgba(0,0,0,0) 72%),linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,0) 40%)}
+/* ---------- hero: the dark field under «Redefining the art of living» (the client's call, 11.12) is taken off again — the user,
+   14.12: «затемнение уберём на главном экране и на прелоадере». It lay in .hero-ui, over the film of the intro as well. The hero
+   keeps the scrim of the approved page (css/site.css, .hero .scrim), which comes only with the first screen's words. */
 
-/* ---------- the story: «поменьше чёрной страницы» — a dimmed photograph lies behind the squares, each square holds a photograph
-   under its words, the words are larger; on the layers' screen the three lines are larger and stand in one column */
-.story .st-bg::after{content:"";position:absolute;inset:0;background:url(../assets/r4/st-bg.webp) center/cover no-repeat;opacity:.2;filter:saturate(.7)}
-.story .st-bg::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 70% at 50% 50%,rgba(0,0,0,0) 30%,rgba(0,0,0,.72))}
-.story .st-ph,.story .st-tk{isolation:isolate;overflow:hidden}
-.story .st-im{position:absolute;inset:0;z-index:-1;background:var(--im) center/cover no-repeat;filter:brightness(.62) saturate(.9)}
-.story .st-im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.72))}
-.story .st-tk .st-im{filter:brightness(.55)}
+/* ---------- the story: the words of the squares are larger; on the layers' screen the three lines are larger and stand in one column.
+   The photographs of this block (one in each square and a dimmed one behind them — the client's call, 11.12) are taken off again:
+   the user, 14.12: «уберём фотки со второго блока». The squares stand on black, as on the approved page. */
 .story .st-ph p{font-size:max(15px, calc(var(--S) * .08))!important;line-height:.95!important}
 .story .st-tk p{font-size:max(26px, calc(var(--S) * .15))!important}
 .story .st-part p{font-size:max(15px, calc(26 * var(--u)))!important;line-height:1.12!important}
@@ -138,8 +133,55 @@
   #approach .ch-t > .r3p[data-a=".88"]:not(.r3b){bottom:calc(64px + 28.5vw)}
 }
 
-/* ---------------------------------------------------------------- Process: the knot unties on the first scroll (js), so the pin is shorter */
-.pr4 .ch-pin{height:420vh}
+/* ---------------------------------------------------------------- Process (14.12, the block is new — see index.html): one string, six
+   pictures of one home. The stage is pinned for a little more than one screen of scroll: the heap, the string pulled straight, the row
+   of the six steps, the last words. Every position is set by js/r4.js (the string's nodes carry the frames); here are the looks.
+   --ph the height of a picture, --ew the width of a column when the six are equal (both set on the stage by the script). */
+.pr7{position:relative;background:#0B0B0C;color:#FFFFFF}
+.pr7-pin{height:230vh}
+.pr7-stage{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;--ph:calc(400 * var(--u));--ew:calc(287 * var(--u))}
+.pr7-t1{position:absolute;left:calc(48 * var(--u));top:50%;z-index:3;margin:0;transform:translateY(-56%);font-family:var(--fx);font-weight:700;font-size:max(40px, calc(124 * var(--u)));line-height:.86;letter-spacing:-.07em;text-transform:uppercase;color:#FFFFFF;will-change:opacity,transform}
+.pr7-t1 span{display:block;white-space:nowrap}
+.pr7-t2{position:absolute;left:calc(48 * var(--u));right:calc(48 * var(--u));top:calc(150 * var(--u));z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:calc(60 * var(--u));opacity:0;visibility:hidden}
+.pr7-h{margin:0;font-family:var(--fx);font-weight:400;font-size:max(24px, calc(60 * var(--u)));line-height:.867;letter-spacing:-.0167em;text-transform:uppercase;color:#FFFFFF}
+.pr7-lead{margin:calc(4 * var(--u)) 0 0;flex:none;width:calc(430 * var(--u));font-family:var(--fz);font-weight:400;font-size:max(13px, calc(20 * var(--u)));line-height:1.15;letter-spacing:-.05em;color:#BAC7D6}
+.pr7-end{position:absolute;left:calc(48 * var(--u));top:calc(150 * var(--u));z-index:3;opacity:0;visibility:hidden}
+.pr7-end .r{display:block;font-family:var(--fx);font-weight:400;font-size:max(13px, calc(24 * var(--u)));line-height:1;letter-spacing:-.02em;text-transform:uppercase;color:#96A8BF}
+.pr7-end b{display:block;margin-top:calc(16 * var(--u));font-family:var(--fx);font-weight:400;font-size:max(28px, calc(84 * var(--u)));line-height:.9;letter-spacing:-.05em;text-transform:uppercase;color:#FFFFFF;white-space:nowrap}
+.pr7-cap{position:absolute;right:calc(48 * var(--u));top:0;z-index:3;opacity:0;color:#96A8BF;font-size:max(9px, calc(13 * var(--u)));letter-spacing:.06em;white-space:nowrap}
+.pr7-svg{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
+.pr7-svg path{fill:none;stroke:#FFFFFF;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round}
+.pr7-svg .in{opacity:0}
+.pr7-row{position:absolute;inset:0;z-index:2}
+.pr7-s{position:absolute;left:0;top:0;width:var(--ew);transform-origin:0 0;will-change:transform,width;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr7-nd{position:absolute;left:0;top:0;z-index:6;width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));margin:calc(max(5px, 8 * var(--u)) / -2) 0 0 calc(max(5px, 8 * var(--u)) / -2);background:#FFFFFF}
+.pr7-n{position:absolute;left:calc(14 * var(--u));top:calc(13 * var(--u));font-family:var(--fx);font-weight:400;font-size:max(10px, calc(14 * var(--u)));line-height:1;letter-spacing:0;color:#96A8BF}
+.pr7-ph{position:absolute;left:0;top:calc(44 * var(--u));width:100%;height:var(--ph);margin:0;overflow:hidden;background:#1C2630;outline:1px solid rgba(255,255,255,.14);outline-offset:-1px;box-shadow:0 calc(22 * var(--u)) calc(54 * var(--u)) rgba(0,0,0,.5)}
+.pr7-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.pr7-ph > i{position:absolute;inset:0;background:#0B0B0C;opacity:.5;pointer-events:none}
+.pr7-tx{position:absolute;left:0;top:calc(44 * var(--u) + var(--ph) + 22 * var(--u));width:var(--ew);opacity:0}
+.pr7-nm{margin:0;font-family:var(--fx);font-weight:400;font-size:max(17px, calc(34 * var(--u)));line-height:.971;letter-spacing:-.0294em;text-transform:uppercase;color:#96A8BF;transition:color .45s ease}
+.pr7-s.on .pr7-nm{color:#FFFFFF}
+.pr7-d{margin:calc(14 * var(--u)) 0 0;font-family:var(--fz);font-weight:400;font-size:max(13px, calc(20 * var(--u)));line-height:1.15;letter-spacing:-.05em;color:#FFFFFF;opacity:0}
+.pr7-sq{position:absolute;left:0;top:0;z-index:7;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;background:#FFFFFF;opacity:0;pointer-events:none;will-change:transform}
+@media (max-aspect-ratio: 1/1){
+  .pr7-pin{height:240vh}
+  .pr7-stage{height:100svh;min-height:0}
+  .pr7-t1{left:20px;top:calc(var(--hdr) + 34px);transform:none;font-size:11.4vw}
+  .pr7-t2{left:20px;right:20px;top:calc(var(--hdr) + 18px);display:block}
+  .pr7-h{font-size:clamp(19px, min(6.6vw, 3.7svh), 30px);line-height:.9}
+  .pr7-lead{width:auto;margin-top:12px;font-size:14px;letter-spacing:-.03em}
+  .pr7-end{left:20px;right:20px;top:calc(var(--hdr) + 18px)}
+  .pr7-end .r{font-size:14px} .pr7-end b{margin-top:12px;font-size:min(9.4vw, 5.6svh);white-space:normal}
+  .pr7-cap{right:20px;font-size:9px}
+  .pr7-nd{width:6px;height:6px;margin:-3px 0 0 -3px}
+  .pr7-n{left:10px;top:9px;font-size:10px}
+  .pr7-ph{top:26px}
+  .pr7-tx{top:calc(26px + var(--ph) + 14px)}
+  .pr7-nm{font-size:22px} .pr7-d{margin-top:10px;font-size:14px;letter-spacing:-.03em}
+  .pr7-sq{display:none}
+}
+@media (prefers-reduced-motion: reduce){ .pr7-pin{height:auto} .pr7-stage{position:relative} }
 
 /* ---------- Our Projects (rebuilt; the client's call, 11.12.2026): the whole screen is the photograph; «Our Projects» large, the project's
    name small; square arrows, a row of square frames as the index; nothing here is driven by the scroll */

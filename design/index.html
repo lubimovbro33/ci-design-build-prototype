@@ -10,7 +10,7 @@
 <!-- the 3D intro starts sooner (user 09.11 "we still wait half a second or a second"): the import map comes first, the whole
      module graph is fetched in parallel instead of three waves, and the intro's textures start with the HTML instead of after three.js -->
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
-<link rel="modulepreload" href="js/pre3d.js?v=1ae71294">
+<link rel="modulepreload" href="js/pre3d.js?v=39557b9a">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
 <link rel="modulepreload" href="assets/vendor/three/addons/postprocessing/EffectComposer.js">
 <link rel="modulepreload" href="assets/vendor/three/addons/postprocessing/RenderPass.js">
@@ -27,15 +27,15 @@
 <link rel="modulepreload" href="assets/vendor/three/addons/shaders/OutputShader.js">
 <link rel="preload" href="assets/fonts/tg-ext.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/tg-ext-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=1ae71294">
-<link rel="stylesheet" href="css/story.css?v=1ae71294">
-<link rel="stylesheet" href="css/chapters.css?v=1ae71294">
-<link rel="stylesheet" href="css/type.css?v=1ae71294">
-<link rel="stylesheet" href="css/polish.css?v=1ae71294">
-<link rel="stylesheet" href="css/v10.css?v=1ae71294">
-<link rel="stylesheet" href="css/r3.css?v=1ae71294">
-<link rel="stylesheet" href="css/form.css?v=1ae71294">
-<link rel="stylesheet" href="css/r4.css?v=1ae71294">
+<link rel="stylesheet" href="css/site.css?v=39557b9a">
+<link rel="stylesheet" href="css/story.css?v=39557b9a">
+<link rel="stylesheet" href="css/chapters.css?v=39557b9a">
+<link rel="stylesheet" href="css/type.css?v=39557b9a">
+<link rel="stylesheet" href="css/polish.css?v=39557b9a">
+<link rel="stylesheet" href="css/v10.css?v=39557b9a">
+<link rel="stylesheet" href="css/r3.css?v=39557b9a">
+<link rel="stylesheet" href="css/form.css?v=39557b9a">
+<link rel="stylesheet" href="css/r4.css?v=39557b9a">
 <script>(function(){var h=location.hostname,q=location.search;if(/^ci-hero|^ci-preloader/.test(h)||/[?&]hero(=|&|$)/.test(q))document.documentElement.classList.add('hero-only');})();</script>
 <script>(function(){var d=document.documentElement,m=window.matchMedia,c=m&&m('(pointer: coarse)').matches,s=Math.max(screen.width||9999,screen.height||9999);if(c||s<1000||/[?&]lite/.test(location.search))d.classList.add('lite');})();</script>
 <script>(function(){if(!window.WebGL2RenderingContext)return;   /* the intro's textures, same picks as js/pre3d.js (hiDPI, room 1k/2k) */
@@ -136,10 +136,10 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
       <path class="sq gold" id="sqC" pathLength="1"/>
       <rect class="hd" id="hdL" width="7" height="7"/><rect class="hd" id="hdR" width="7" height="7"/>
     </svg>
-    <div class="st-ph" id="ph0"><i class="st-im" style="--im:url(../assets/r4/sq0.webp)"></i><p>Your home should reflect how you want to live</p></div>
-    <div class="st-ph" id="ph1"><i class="st-im" style="--im:url(../assets/r4/sq1.webp)"></i><p>Support how you feel</p></div>
-    <div class="st-ph" id="ph2"><i class="st-im" style="--im:url(../assets/r4/sq2.webp)"></i><p>Perform as beautifully as it appears</p></div>
-    <div class="st-tk" id="stTk"><i class="st-im" style="--im:url(../assets/r4/sq3.webp)"></i><span class="lab">CI Design + Build</span><p>This is<br><span class="amber">turnkey</span></p></div>
+    <div class="st-ph" id="ph0"><p>Your home should reflect how you want to live</p></div>
+    <div class="st-ph" id="ph1"><p>Support how you feel</p></div>
+    <div class="st-ph" id="ph2"><p>Perform as beautifully as it appears</p></div>
+    <div class="st-tk" id="stTk"><span class="lab">CI Design + Build</span><p>This is<br><span class="amber">turnkey</span></p></div>
     <!-- r4: the words of the finale stay beside the layers, so the three lines at the right read as what turnkey is (the client, 11.12: «непонятно, к чему оно повязано») -->
     <div class="st-tkl" id="stTkl"><span class="lab">CI Design + Build</span><p>This is<br><span class="amber">turnkey</span></p></div>
     <div class="st-part" id="pt0"><p>CI Design + Build brings architecture, interior design, construction, furnishings, art, wellness, and project management together <b>under one roof</b></p></div>
@@ -361,27 +361,31 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
 <!-- ================================================================== 09 PROCESS · giant horizontal words -->
 <!-- ================================================================== 08 PROCESS · v11 (user 05.11 08:46: the archive's idea is the one) — the tangle becomes the line (v12, user 05.11 08:50: the idea, not a copy):
      one knotted line over the house as it was straightens; along it a real home goes through the six steps in a framed photograph; at the rise the frame opens onto the finished room -->
-<section class="pr4" id="process">
-  <div class="ch-pin" id="prPin">
-    <div class="pr4-stage">
-      
-      <h2 class="pr4-t1"><span>The Project</span><span>Is Complex</span></h2>
-      <div class="pr4-t2"><h3 class="pr4-h">CI’s Process Simplifies.<br class="bd"> Your Experience Is Elevated</h3><p class="pr4-lead">The CI process simplifies a complex renovation. We make something complex simple for you as the owner</p></div>
-      <canvas class="pr4-cv" aria-hidden="true"></canvas>
-      <svg class="pr4-svg" id="pr4Svg" aria-hidden="true"></svg>
-      <!-- r3 (13.11 20:33–20:36, the designer): the six steps as her reference — one axis; from each node a hairline swings out to a
-           circle (01, 03, 05 above the line, 02, 04, 06 under it) and comes back to the line. No photographs: the circle holds the
-           number and the name, the step's sentence hangs from its node on the other side of the line. Lines as on the About closing. -->
-      <div class="pr6" id="pr6">
-        <div class="pr6-s" data-i="0"><div class="pr6-c"><span class="n">01</span><span class="nm">Discover</span></div><div class="pr6-t"><span class="nm" aria-hidden="true">Discover</span><p class="pr6-d">Your residence, priorities, lifestyle, and vision</p></div></div>
-        <div class="pr6-s" data-i="1"><div class="pr6-c"><span class="n">02</span><span class="nm">Define</span></div><div class="pr6-t"><span class="nm" aria-hidden="true">Define</span><p class="pr6-d">Scope, strategy, design direction, and the right CI service level</p></div></div>
-        <div class="pr6-s" data-i="2"><div class="pr6-c"><span class="n">03</span><span class="nm">Design</span></div><div class="pr6-t"><span class="nm" aria-hidden="true">Design</span><p class="pr6-d">Architecture and interiors developed together, informed by construction realities from the start</p></div></div>
-        <div class="pr6-s" data-i="3"><div class="pr6-c"><span class="n">04</span><span class="nm">Build</span></div><div class="pr6-t"><span class="nm" aria-hidden="true">Build</span><p class="pr6-d">Our field team executes with the design intent already understood</p></div></div>
-        <div class="pr6-s" data-i="4"><div class="pr6-c"><span class="n">05</span><span class="nm">Curate</span></div><div class="pr6-t"><span class="nm" aria-hidden="true">Curate</span><p class="pr6-d">Furnishings, art, technology, and finishing layers complete the residence</p></div></div>
-        <div class="pr6-s" data-i="5"><div class="pr6-c"><span class="n">06</span><span class="nm">Deliver</span></div><div class="pr6-t"><span class="nm" aria-hidden="true">Deliver</span><p class="pr6-d">Installation, final detailing, and move-in readiness. A home ready to be lived in</p></div></div>
+<!-- r4 (14.12.2026, the user: «блок с процессом работы полностью нужно переделать»; the client's call of 11.12: the idea «из запутанного
+     в ровную» is the one to keep and to make stronger, with less animation — «мы скроллим, и оно сразу развязывается»). The block is new:
+     one real home (Room To Breathe, Lincoln Park) in six pictures — as it was, the plan, the design, the site, the palette, the finished
+     room. They hang on one string. First the string is a tangle and the pictures lie in a heap, out of order («The Project Is Complex»);
+     the first scroll pulls the string straight, by its own clock, and the six stand in a row in their order («CI's Process Simplifies»).
+     Then the steps open one after another by themselves (a hover or a tap opens any); a little further on the row closes into the
+     last words. No circles: frames and squares. The words are the approved copy of the block, word for word. js/r4.js, css/r4.css;
+     the six pictures are built from assets/pr by tools/site/plates.py (the plan is the same drawing, white lines on a dark sheet). -->
+<section class="pr7" id="process">
+  <div class="pr7-pin" id="prPin">
+    <div class="pr7-stage">
+      <h2 class="pr7-t1"><span>The Project</span><span>Is Complex</span></h2>
+      <div class="pr7-t2"><h3 class="pr7-h">CI’s Process Simplifies.<br> Your Experience Is Elevated</h3><p class="pr7-lead">The CI process simplifies a complex renovation. We make something complex simple for you as the owner</p></div>
+      <div class="pr7-end"><span class="r"><span class="sqr"><span>One team</span><span>One process</span></span></span><b>Complete responsibility</b></div>
+      <span class="mono pr7-cap"><span class="sqr"><span>ROOM TO BREATHE</span><span>LINCOLN PARK</span></span></span>
+      <svg class="pr7-svg" aria-hidden="true"><path class="k"/><path class="in"/></svg>
+      <div class="pr7-row">
+        <div class="pr7-s" data-i="0"><i class="pr7-nd" aria-hidden="true"></i><span class="pr7-n">01</span><figure class="pr7-ph"><img src="assets/r4/pr-0.webp" srcset="assets/r4/pr-0_m.webp 760w, assets/r4/pr-0.webp 1200w" sizes="(max-aspect-ratio: 1/1) 76vw, 28vw" style="object-position:50% 42%" alt="" loading="lazy" decoding="async"><i aria-hidden="true"></i></figure><div class="pr7-tx"><h4 class="pr7-nm">Discover</h4><p class="pr7-d">Your residence, priorities, lifestyle, and vision</p></div></div>
+        <div class="pr7-s" data-i="1"><i class="pr7-nd" aria-hidden="true"></i><span class="pr7-n">02</span><figure class="pr7-ph"><img src="assets/r4/pr-1.webp" style="object-position:9% 50%" alt="" loading="lazy" decoding="async"><i aria-hidden="true"></i></figure><div class="pr7-tx"><h4 class="pr7-nm">Define</h4><p class="pr7-d">Scope, strategy, design direction, and the right CI service level</p></div></div>
+        <div class="pr7-s" data-i="2"><i class="pr7-nd" aria-hidden="true"></i><span class="pr7-n">03</span><figure class="pr7-ph"><img src="assets/r4/pr-2.webp" srcset="assets/r4/pr-2_m.webp 1100w, assets/r4/pr-2.webp 1758w" sizes="(max-aspect-ratio: 1/1) 76vw, 28vw" style="object-position:42% 50%" alt="" loading="lazy" decoding="async"><i aria-hidden="true"></i></figure><div class="pr7-tx"><h4 class="pr7-nm">Design</h4><p class="pr7-d">Architecture and interiors developed together, informed by construction realities from the start</p></div></div>
+        <div class="pr7-s" data-i="3"><i class="pr7-nd" aria-hidden="true"></i><span class="pr7-n">04</span><figure class="pr7-ph"><img src="assets/r4/pr-3.webp" srcset="assets/r4/pr-3_m.webp 760w, assets/r4/pr-3.webp 1100w" sizes="(max-aspect-ratio: 1/1) 76vw, 28vw" style="object-position:50% 34%" alt="" loading="lazy" decoding="async"><i aria-hidden="true"></i></figure><div class="pr7-tx"><h4 class="pr7-nm">Build</h4><p class="pr7-d">Our field team executes with the design intent already understood</p></div></div>
+        <div class="pr7-s" data-i="4"><i class="pr7-nd" aria-hidden="true"></i><span class="pr7-n">05</span><figure class="pr7-ph"><img src="assets/r4/pr-4.webp" srcset="assets/r4/pr-4_m.webp 1000w, assets/r4/pr-4.webp 1500w" sizes="(max-aspect-ratio: 1/1) 76vw, 28vw" style="object-position:46% 50%" alt="" loading="lazy" decoding="async"><i aria-hidden="true"></i></figure><div class="pr7-tx"><h4 class="pr7-nm">Curate</h4><p class="pr7-d">Furnishings, art, technology, and finishing layers complete the residence</p></div></div>
+        <div class="pr7-s" data-i="5"><i class="pr7-nd" aria-hidden="true"></i><span class="pr7-n">06</span><figure class="pr7-ph"><img src="assets/r4/pr-5.webp" srcset="assets/r4/pr-5_m.webp 1100w, assets/r4/pr-5.webp 1700w" sizes="(max-aspect-ratio: 1/1) 76vw, 28vw" style="object-position:50% 60%" alt="" loading="lazy" decoding="async"><i aria-hidden="true"></i></figure><div class="pr7-tx"><h4 class="pr7-nm">Deliver</h4><p class="pr7-d">Installation, final detailing, and move-in readiness. A home ready to be lived in</p></div></div>
       </div>
-      <i class="pr4-sq" aria-hidden="true"></i>
-      <div class="pr4-end"><span class="mono pr4-ek"><span class="sqr"><span>ROOM TO BREATHE</span><span>LINCOLN PARK</span></span></span><span class="r">One team<br> One process</span><b>Complete<br class="bd"> responsibility</b></div>
+      <i class="pr7-sq" aria-hidden="true"></i>
     </div>
   </div>
 </section>
@@ -496,13 +500,13 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
   <a href="#cta" data-ch="cta"><span>08</span><span class="t">Contact</span><i></i></a>
 </nav>
 
-<script type="module" src="js/pre3d.js?v=1ae71294"></script>
-<script src="js/typo.js?v=1ae71294"></script>
-<script src="js/site.js?v=1ae71294"></script>
-<script src="js/chapters.js?v=1ae71294"></script>
-<script src="js/v10.js?v=1ae71294"></script>
-<script src="js/r3.js?v=1ae71294"></script>
-<script src="js/r4.js?v=1ae71294"></script>
-<script src="js/form.js?v=1ae71294"></script>
+<script type="module" src="js/pre3d.js?v=39557b9a"></script>
+<script src="js/typo.js?v=39557b9a"></script>
+<script src="js/site.js?v=39557b9a"></script>
+<script src="js/chapters.js?v=39557b9a"></script>
+<script src="js/v10.js?v=39557b9a"></script>
+<script src="js/r3.js?v=39557b9a"></script>
+<script src="js/r4.js?v=39557b9a"></script>
+<script src="js/form.js?v=39557b9a"></script>
 </body>
 </html>
