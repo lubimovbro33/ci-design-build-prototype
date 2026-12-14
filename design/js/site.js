@@ -53,14 +53,23 @@
   var MARK = {x:1730, y:864, w:380, h:434};                                 /* Figma "CI DB LOGO FINAL-White" ×2                       */
   var ROOM = {w:2400, h:1729};
   var Z_END = 7.8;
-  var T = {fadeIn:1.10, orbit:2.40, drift:3.05, logoA:.50, logoB:1.30, shineA:1.30, shineB:2.40, outA:2.50, outB:3.20, olA:2.62, olB:3.32, litA:3.32, litB:3.82, olOutA:3.95, olOutB:4.35,
-           push:4.00, pushEnd:5.55, roomA:4.15, roomB:4.70, ui:5.30, end:5.80};
+  /* r4 (the client's call of 11.12.2026): the flight opens on the frontal frame — no side angle, the camera comes straight on — and is
+     shorter, 4.1 s instead of 5.8 s («сделать его быстрее, чтобы мы сразу входили уже в интерьер») */
+  var T = {fadeIn:.60, orbit:0, dolly:.05, drift:1.90, logoA:.20, logoB:.85, shineA:.85, shineB:1.40, outA:1.45, outB:1.95, olA:1.53, olB:2.03, litA:2.03, litB:2.43, olOutA:2.50, olOutB:2.85,
+           push:2.55, pushEnd:3.90, roomA:2.65, roomB:3.10, ui:3.65, end:4.10};
   /* WebGL 3D scene (js/pre3d.js, three.js) when the browser has WebGL2; the DOM layers below are the fallback */
   var GL = (function(){ try { var c = document.createElement('canvas'); return !!(window.WebGL2RenderingContext && c.getContext('webgl2')); } catch(e){ return false; } })();
   function gl3(){ return GL && window.__pre3d && window.__pre3d.state === 'ready'; }
   var G = {}, state = {t:0, done:false, skipped:false, phase:'pre'};
   var mx = 0, my = 0, pmx = 0, pmy = 0, scrollZoom = 0;
   var short = false; try { short = sessionStorage.getItem('ci-intro-v15') === '1'; } catch(e){}
+  /* r4 (the client's call 11.12: "back on the homepage by the logo — just the homepage, without this animation"): a visitor who
+     has seen the film in this visit and comes back to the first screen from inside the site (the logo, the menu, the footer,
+     the browser's Back) gets the hero at once; a first arrival and a reload play the film as before */
+  var direct = false;
+  try { var navT = (performance.getEntriesByType('navigation')[0] || {}).type, ref = document.referrer || '';
+    direct = short && (navT === 'back_forward' || (navT !== 'reload' && ref.indexOf(location.origin + '/') === 0)); } catch(e){}
+  if (direct) document.documentElement.classList.add('direct');
   function sm15(x){ x = clamp01(x); return x * x * (3 - 2 * x); }
   function expo15(u){ u = clamp01(u); if (u === 0 || u === 1) return u; return u < .5 ? Math.pow(2, 20 * u - 10) / 2 : 1 - Math.pow(2, -20 * u + 10) / 2; }
 
@@ -153,11 +162,12 @@
   var raf = null, t0 = null;
   function startIntro(){
     if (state.done || state.phase === 'intro') return;                               /* skipped meanwhile / already running */
-    var still = $('prePoster'), stillOn = !!still && isOk(still);
+    if (direct && gl3() && window.__pre3d.roomReady === false && performance.now() - pre0 < 6000) { requestAnimationFrame(startIntro); return; }   /* r4: no film — wait for the room under the black, then the hero is simply there */
+    var still = $('prePoster'), stillOn = !!still && isOk(still) && !direct;
     if (gl3() && stillOn) { window.__pre3d.noFade = true; veil.style.transition = 'none'; }   /* the still IS this frame: cross-fade, no dip */
     pre.classList.add('out'); veil.classList.add('off'); st15.classList.add('on');
     if (gl3()) st15.classList.add('gl');
-    if (reduced) { finish(); return; }
+    if (reduced || direct) { finish(); return; }
     state.phase = 'intro'; t0 = performance.now(); state.t = 0; lastNow = null;
     raf = requestAnimationFrame(tick);
   }
@@ -305,8 +315,8 @@
        with square ends. Everything is a pure function of s (scrolling back plays it backwards). */
   var hpin = $('hpin'), story = $('story'), stBg = $('stBg'), stLay = $('stLay'), sqC = $('sqC'), sqL = $('sqL'), sqR = $('sqR'),
       hdL = $('hdL'), hdR = $('hdR'), ldL = $('ldL'), ldR = $('ldR'), ldqL = $('ldqL'), ldqR = $('ldqR'),
-      phs = [$('ph0'), $('ph1'), $('ph2')], stTk = $('stTk'), pts = [$('pt0'), $('pt1'), $('pt2')], stSlog = $('stSlog');
-  var ST = {on:false, s:-1, push:0, R:null, words:[], lay:[], ld:[]}, S_END = 10.6;
+      phs = [$('ph0'), $('ph1'), $('ph2')], stTk = $('stTk'), pts = [$('pt0'), $('pt1'), $('pt2')], stSlog = $('stSlog'), stTkl = $('stTkl');
+  var ST = {on:false, s:-1, push:0, R:null, words:[], lay:[], ld:[]}, S_END = 8.4;   /* r4 (client call, Dec 2026): the three squares come at once and merge in one move — 2.2 screens less scroll */
   var NS = 'http://www.w3.org/2000/svg';
   function sg(s, a, b){ return clamp01((s - a) / (b - a)); }
   function eo(u){ return 1 - Math.pow(1 - clamp01(u), 3); }                       /* ease out */
@@ -406,12 +416,12 @@
     var rc = win;                                                                    /* exactly the window (after the canvas: the layer's shift) */
     var cOp = useGL ? sg(s, 2.45, 2.55) : sg(s, 1.2, 1.6);
     var sL = s - .3;                                                                 /* everything after the window: 0.3 later than v6 */
-    var iso = sg(sL, 7.8, 8.8), isoE = eio(iso);
+    var iso = sg(sL, 5.9, 6.7), isoE = eio(iso);
     var pL = horiz ? [cx - step, cy] : [cx, cy - step], pR = horiz ? [cx + step, cy] : [cx, cy + step];
     /* --- three squares: centre (the window), left and right drawn counter-clockwise, then they merge */
-    var mg = eio(sg(sL, 5.8, 6.5)), dl = eio(sg(sL, 3.5, 4.1)), dr = eio(sg(sL, 4.5, 5.1));
+    var mg = eio(sg(sL, 4.25, 4.85)), dl = eio(sg(sL, 2.95, 3.4)), dr = eio(sg(sL, 2.95, 3.4));
     var rl = sqAt(lerp(pL[0], cx, mg), lerp(pL[1], cy, mg), S), rr = sqAt(lerp(pR[0], cx, mg), lerp(pR[1], cy, mg), S);
-    var sideOp = 1 - sg(sL, 6.3, 6.5), tkq = sg(sL, 6.5, 7.0), tkOut = 1 - sg(sL, 7.6, 7.9);
+    var sideOp = 1 - sg(sL, 4.65, 4.85), tkq = sg(sL, 4.85, 5.25), tkOut = 1 - sg(sL, 5.7, 5.95);
     drawSq(sqC, rc, 1, isoE > 0 ? 0 : cOp);
     var fin = eo(tkq) * tkOut;                                                       /* the same 1 px Bright Gray as the drawing; only the finale glows */
     sqC.style.stroke = '#FFFFFF'; sqC.style.strokeWidth = 1 + fin * .5;
@@ -420,8 +430,8 @@
     var hl = headAt(rl[0], rl[1], rl[2], rl[3], dl), hr = headAt(rr[0], rr[1], rr[2], rr[3], dr);
     hdL.setAttribute('x', hl[0] - 3.5); hdL.setAttribute('y', hl[1] - 3.5); hdL.style.opacity = dl > 0 && dl < 1 ? 1 : 0;
     hdR.setAttribute('x', hr[0] - 3.5); hdR.setAttribute('y', hr[1] - 3.5); hdR.style.opacity = dr > 0 && dr < 1 ? 1 : 0;
-    var pad = S * .085, phOut = 1 - sg(sL, 5.6, 5.9);
-    var rects = [target, rl, rr], qs3 = [sg(sL, 2.95, 3.45), sg(sL, 3.95, 4.45), sg(sL, 4.95, 5.45)];
+    var pad = S * .085, phOut = 1 - sg(sL, 4.5, 4.8);
+    var rects = [target, rl, rr], qs3 = [sg(sL, 2.95, 3.45), sg(sL, 3.05, 3.55), sg(sL, 3.15, 3.65)];
     for (var k = 0; k < 3; k++) { placeBox(phs[k], rects[k], pad); revealWords(k, qs3[k]); phs[k].style.opacity = qs3[k] > 0 ? phOut : 0; }
     /* --- the finale: one panel, "This is turnkey." */
     placeBox(stTk, target, pad);
@@ -431,7 +441,7 @@
     var czz = Math.cos(thz), szz = Math.sin(thz), cxx = Math.cos(thx), sxx = Math.sin(thx);
     var a = czz * sc, b = szz * cxx * sc, c = -szz * sc, d = czz * cxx * sc;
     var hs = S / 2, corners = [[-hs, -hs], [hs, -hs], [hs, hs], [-hs, hs]], ext = [];
-    var labQ = sg(sL, 8.4, 8.9);
+    var labQ = sg(sL, 6.3, 6.7);
     stLay.style.opacity = isoE > 0 ? 1 : 0;
     for (var i = 0; i < 3; i++) {
       var L = ST.lay[i], h = (1 - i) * D, ox = cx, oy = cy - h * sxx * sc;
@@ -446,25 +456,44 @@
       ext[i] = {l:lft, r:rgt};
     }
     var m = Math.max(20, Math.min(48, vw * .035));
-    for (var i2 = 0; i2 < 3; i2++) {
-      var side = i2 === 1 ? 1 : -1, ld = eio(sg(sL, 8.8 + i2 * .15, 9.3 + i2 * .15)), tq = eo(sg(sL, 9.0 + i2 * .15, 9.5 + i2 * .15));
-      var P = pts[i2], LD = ST.ld[i2];
-      if (horiz) {
-        var e = side < 0 ? ext[i2].l : ext[i2].r, x1 = e[0] + side * 64;
-        LD.l.setAttribute('d', 'M' + e[0].toFixed(1) + ' ' + e[1].toFixed(1) + 'H' + x1.toFixed(1));
-        LD.q.setAttribute('x', (side < 0 ? x1 - 7 : x1).toFixed(1)); LD.q.setAttribute('y', (e[1] - 3.5).toFixed(1));
-        var uu = Math.min(vw / 1920, vh / 1080), wP = Math.min(375 * uu, side < 0 ? x1 - 7 - 30 * uu - m : vw - m - x1 - 7 - 30 * uu), gp = Math.min(81 * uu, Math.max(24, (side < 0 ? x1 - 7 - m - wP : vw - m - x1 - 7 - wP)));
-        P.style.width = wP + 'px'; P.style.left = (side < 0 ? x1 - 7 - gp - wP : x1 + 7 + gp) + 'px';
-        P.style.top = e[1] + 'px';
-        LD.l.style.opacity = ld > 0 ? 1 : 0; LD.l.style.strokeDasharray = Math.max(ld, .0001) + ' 2'; LD.q.style.opacity = ld >= 1 ? 1 : 0;
-      } else {
+    /* r4 (the client's call, 11.12.2026: a line ran from «Support how you feel» to «One integrated team…» — «непонятно, к чему оно
+       повязано»). The three lines no longer hang on a layer each: one leader leaves the stack as a whole and carries all three, in a
+       column at the right; «This is turnkey» stays at the left. Three wishes, one stack: this is turnkey, and turnkey is these three. */
+    if (horiz) {
+      var uu = Math.min(vw / 1920, vh / 1080), hx = S / 2 * Math.SQRT2 * .72, xF = cx + hx + 64, gp = 26 * uu;
+      var wP = Math.max(180, Math.min(440 * uu, vw - m - xF - 7 - gp)), key = vw + '|' + vh + '|' + (document.fonts ? document.fonts.status : '');
+      if (ST.pk !== key) { ST.pk = key; ST.pH = pts.map(function(P){ P.style.width = wP + 'px'; return P.offsetHeight; }); }
+      var gy = 40 * uu, tot = ST.pH[0] + ST.pH[1] + ST.pH[2] + 2 * gy, yy = cy - tot / 2, ys = [];
+      for (var i3 = 0; i3 < 3; i3++) { ys[i3] = yy + ST.pH[i3] / 2; yy += ST.pH[i3] + gy; }
+      var eR = ext[1].r, x1 = eR[0] + 64, ldH = eio(sg(sL, 6.6, 6.9)), ldV = eio(sg(sL, 6.85, 7.15));
+      var Ls = [ST.ld[0].l, ST.ld[1].l, ST.ld[2].l];
+      Ls[0].setAttribute('d', 'M' + eR[0].toFixed(1) + ' ' + eR[1].toFixed(1) + 'H' + x1.toFixed(1));
+      Ls[1].setAttribute('d', 'M' + x1.toFixed(1) + ' ' + eR[1].toFixed(1) + 'V' + ys[0].toFixed(1));
+      Ls[2].setAttribute('d', 'M' + x1.toFixed(1) + ' ' + eR[1].toFixed(1) + 'V' + ys[2].toFixed(1));
+      Ls[0].style.opacity = ldH > 0 ? 1 : 0; Ls[0].style.strokeDasharray = Math.max(ldH, .0001) + ' 2';
+      Ls[1].style.opacity = Ls[2].style.opacity = ldV > 0 ? 1 : 0; Ls[1].style.strokeDasharray = Ls[2].style.strokeDasharray = Math.max(ldV, .0001) + ' 2';
+      for (var i2 = 0; i2 < 3; i2++) {
+        var tq = eo(sg(sL, 6.95 + i2 * .12, 7.3 + i2 * .12)), P = pts[i2], Q = ST.ld[i2].q;
+        Q.setAttribute('x', (x1 - 3.5).toFixed(1)); Q.setAttribute('y', (ys[i2] - 3.5).toFixed(1)); Q.style.opacity = tq > 0 ? 1 : 0;
+        P.style.width = wP + 'px'; P.style.left = (x1 + 7 + gp) + 'px'; P.style.top = ys[i2] + 'px';
+        P.style.opacity = tq; P.style.transform = 'translateY(calc(-50% + ' + ((1 - tq) * 14).toFixed(1) + 'px))';
+      }
+      if (stTkl) {
+        var eL = ext[1].l, kq = eo(sg(sL, 6.45, 6.9));
+        stTkl.style.left = m + 'px'; stTkl.style.width = Math.max(0, eL[0] - 64 - gp - m) + 'px'; stTkl.style.top = cy + 'px';
+        stTkl.style.opacity = kq; stTkl.style.transform = 'translateY(calc(-50% + ' + ((1 - kq) * 14).toFixed(1) + 'px))';
+      }
+    } else {
+      if (stTkl) stTkl.style.opacity = 0;
+      for (var i2 = 0; i2 < 3; i2++) {
+        var tq = eo(sg(sL, 6.75 + i2 * .15, 7.15 + i2 * .15)), P = pts[i2], LD = ST.ld[i2];
         LD.l.style.opacity = LD.q.style.opacity = 0;
         P.style.left = m + 'px'; P.style.width = (vw - 2 * m) + 'px';
         P.style.top = (i2 === 0 ? 92 : i2 === 1 ? cy + S * .55 : cy + S * .55 + 70) + 'px';
+        P.style.opacity = tq; P.style.transform = 'translateY(' + ((1 - tq) * 14).toFixed(1) + 'px)';
       }
-      P.style.opacity = tq; P.style.transform = horiz ? 'translateY(calc(-50% + ' + ((1 - tq) * 14).toFixed(1) + 'px))' : 'translateY(' + ((1 - tq) * 14).toFixed(1) + 'px)';
     }
-    stSlog.style.opacity = eo(sg(sL, 9.4, 9.9));
+    stSlog.style.opacity = eo(sg(sL, 7.2, 7.6));
   }
 
 

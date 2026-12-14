@@ -492,7 +492,7 @@ function pose(t, T, mx, my, scroll){
   const A = { x: C.x + .30 * Zc, y: C.y + .06 * Zc, z: Zc * 1.24, lx: 905, ly: -525 };
   const Fp = { x: C.x, y: C.y, z: Zc, lx: C.x, ly: C.y };
   let x, y, z, lx, ly, lz = 0;
-  const arc = ease(t / T.orbit);
+  const arc = T.orbit > 0 ? ease(t / T.orbit) : 1;   /* r4 (the client's call of 11.12: «прямо и прямо», no side angle): T.orbit = 0 opens on the frontal frame */
   /* arc: interpolate the angle round the window (not a straight line) */
   const r0 = Math.hypot(A.x - H.x, A.z), r1 = Math.hypot(Fp.x - H.x, Fp.z);
   const a0 = Math.atan2(A.x - H.x, A.z), a1 = Math.atan2(Fp.x - H.x, Fp.z);
@@ -501,7 +501,7 @@ function pose(t, T, mx, my, scroll){
   lx = lerp(A.lx, Fp.lx, arc); ly = lerp(A.ly, Fp.ly, arc);
   const fl = (1 - arc) * .0035 * Zc;                                     /* drone float */
   x += Math.sin(t * 1.3) * fl; y += Math.sin(t * 1.7 + 1.) * fl * .6;
-  if (t > T.orbit){ const s = sm((t - T.orbit) / (T.push - T.orbit)); z *= 1 - .02 * s; }
+  if (t > T.orbit){ const s = T.orbit > 0 ? sm((t - T.orbit) / (T.push - T.orbit)) : ease(clamp01(t / T.push)); z *= 1 - (T.dolly || .02) * s; }   /* r4: with no orbit the camera comes straight on from the first frame */
   /* dive through the window */
   let dive = 0;
   if (t > T.push){
@@ -795,7 +795,7 @@ function lateSwap(){
 }
 /* every program and GPU resource the intro will touch, used once while the still covers the canvas */
 async function warm(T){
-  for (const t of [.9, 3.7, 4.7, 5.6, 0]) render3d(t, T, 0, 0, 0);   /* back to back under the still, then one frame */
+  for (const t of [(T.logoA + T.logoB) / 2, (T.litA + T.litB) / 2, lerp(T.push, T.pushEnd, .45), T.pushEnd, 0]) render3d(t, T, 0, 0, 0);   /* back to back under the still, then one frame */
   await new Promise(r => requestAnimationFrame(r));
   LIFE.t0 = 0;
 }

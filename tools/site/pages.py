@@ -1105,7 +1105,7 @@ def faq():
         r.append('<div class="qa rv%s"><button class="qh" type="button" aria-expanded="%s"><span class="n">%02d</span><span class="t">%s</span><span class="pl"></span></button><div class="ab"><div><div class="ain">%s</div></div></div></div>' % (
             ' open' if i == 0 else '', 'true' if i == 0 else 'false', i + 1, html.escape(q, quote=False), ''.join('<div>%s</div>' % c for c in cols)))
     pg.add('<section class="bk hd0" id="@ID@">\n  <p class="lab3 ey rv c1">FAQ</p>\n  <h1 class="t60 bk-h rv" style="margin-top:calc(50 * var(--u))">%s</h1>\n  <div class="bk-b">\n    <div class="rws">\n      %s\n    </div>\n  </div>\n</section>' % (title, '\n      '.join(r)), 'FAQ', 'top')
-    pg.add(cta('Your Next Chapter Starts With a Conversation', [], ('Begin Building Your Better Life', 'contact.html'), A + 'ch/1450-29a.webp'), 'Contact')
+    pg.add(cta('Your Next Chapter Starts With a Conversation', [], ('Build Your Better Life', 'contact.html'), A + 'ch/1450-29a.webp'), 'Contact')
     emit('faq.html', 'FAQ', pg)
     return len(items)
 wellness_page()

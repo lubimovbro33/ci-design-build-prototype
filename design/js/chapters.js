@@ -259,42 +259,78 @@
       L.t.style.fill = mix(L.c, L.c, 0); L.box.style.stroke = mix(L.c, L.c, 0); L.box.style.fill = mix(L.c, L.c, 0); L.g.style.setProperty('--hl', mix(L.c, L.c, 0)); });
     var A = LAY[0].g, D = LAY[1].g, C = LAY[2].g, V = LAY[3].g, I = LAY[4].g;
     var dly = function(x, y){ return .05 + .45 * (Math.abs(x - 450) / 450 * .5 + Math.abs(y - 340) / 300 * .5); };
-    /* architects: the envelope and its openings */
-    [[40, 80, 40, 400], [40, 520, 40, 600], [54, 80, 54, 400], [54, 520, 54, 600], [860, 80, 860, 150], [860, 270, 860, 600], [846, 80, 846, 150], [846, 270, 846, 600],
-     [40, 80, 860, 80]].forEach(function(q){ line(A, seg(q[0], q[1], q[2], q[3]), 'w1', dly(q[0], q[1])); });
-    [[40, 400, 54, 400], [40, 520, 54, 520], [47, 400, 47, 520], [860, 150, 846, 150], [860, 270, 846, 270], [853, 150, 853, 270]].forEach(function(q){ line(A, seg(q[0], q[1], q[2], q[3]), 'w2', dly(q[0], q[1]) + .05); });
-    /* contractors: foundation, slabs, stair */
-    [[0, 600, 900, 600], [40, 614, 860, 614], [40, 330, 860, 330], [40, 344, 540, 344], [700, 344, 860, 344]].forEach(function(q){ line(C, seg(q[0], q[1], q[2], q[3]), 'w1', dly((q[0] + q[2]) / 2, q[1])); });
-    line(C, seg(60, 614, 60, 650), 'w2', .3); line(C, seg(840, 614, 840, 650), 'w2', .3); line(C, seg(30, 650, 90, 650), 'w2', .32); line(C, seg(810, 650, 870, 650), 'w2', .32);
-    var st = 'M540 600'; for (var k = 0; k < 9; k++) st += 'H' + (540 + (k + 1) * 18) + 'V' + (600 - (k + 1) * 30); line(C, st, 'w2', .25); line(C, seg(540, 600, 702, 330), 'w3', .3);
-    /* designers: partitions, kitchen, millwork */
-    line(D, seg(470, 80, 470, 250), 'w2', .2); line(D, seg(470, 250, 470, 330), 'w3', .25);
-    line(D, rectD(80, 520, 210, 80), 'w2', .22); line(D, seg(80, 540, 290, 540), 'w3', .26); line(D, rectD(80, 400, 210, 50), 'w2', .24); line(D, seg(150, 400, 150, 450), 'w3', .26); line(D, seg(220, 400, 220, 450), 'w3', .26);
-    line(D, rectD(700, 150, 130, 180), 'w2', .2); for (var j = 1; j < 5; j++) line(D, seg(700, 150 + j * 36, 830, 150 + j * 36), 'w3', .24);
+    /* r4 (the client's call, 11.12.2026: «здесь не будет home plan… если это архитектурный план, то они обычно сверху делаются»): the
+       drawing is a floor plan seen from above, not a house in section. Same box as before (x 40…860, y 80…600), same five firms, each
+       with its own part of the one plan: the shell and its openings · the rooms and the millwork · the structure and the stair ·
+       what fills the rooms · light, art and curtains. It is a stand-in drawn here until CI sends the plan of a real project; a
+       different plan from the one in Philosophy, as the client asked. */
+    var X0 = 40, Y0 = 80, X1 = 860, Y1 = 600, WT = 14;
+    var OPN = { n: [[120, 250], [370, 560], [640, 800]], s: [[90, 210], [300, 420], [470, 560], [650, 810]], w: [[130, 290], [400, 540]], e: [[130, 280], [400, 540]] };
+    function cutsOf(k, a, b){ var out = [], x = a; OPN[k].forEach(function(c){ out.push([x, c[0]]); x = c[1]; }); out.push([x, b]); return out; }
+    /* architects: the shell — the outer line whole, the inner one broken at the openings, the glazing in each opening */
+    line(A, rectD(X0, Y0, X1 - X0, Y1 - Y0), 'w1', .05);
+    cutsOf('n', X0 + WT, X1 - WT).forEach(function(r){ line(A, seg(r[0], Y0 + WT, r[1], Y0 + WT), 'w1', dly(r[0], Y0)); });
+    cutsOf('s', X0 + WT, X1 - WT).forEach(function(r){ line(A, seg(r[0], Y1 - WT, r[1], Y1 - WT), 'w1', dly(r[0], Y1)); });
+    cutsOf('w', Y0 + WT, Y1 - WT).forEach(function(r){ line(A, seg(X0 + WT, r[0], X0 + WT, r[1]), 'w1', dly(X0, r[0])); });
+    cutsOf('e', Y0 + WT, Y1 - WT).forEach(function(r){ line(A, seg(X1 - WT, r[0], X1 - WT, r[1]), 'w1', dly(X1, r[0])); });
+    OPN.n.forEach(function(r){ line(A, seg(r[0], Y0 + WT / 2, r[1], Y0 + WT / 2), 'w2', .2); line(A, seg(r[0], Y0, r[0], Y0 + WT), 'w3', .22); line(A, seg(r[1], Y0, r[1], Y0 + WT), 'w3', .22); });
+    OPN.s.forEach(function(r){ line(A, seg(r[0], Y1 - WT / 2, r[1], Y1 - WT / 2), 'w2', .2); line(A, seg(r[0], Y1 - WT, r[0], Y1), 'w3', .22); line(A, seg(r[1], Y1 - WT, r[1], Y1), 'w3', .22); });
+    OPN.w.forEach(function(r){ line(A, seg(X0 + WT / 2, r[0], X0 + WT / 2, r[1]), 'w2', .2); line(A, seg(X0, r[0], X0 + WT, r[0]), 'w3', .22); line(A, seg(X0, r[1], X0 + WT, r[1]), 'w3', .22); });
+    OPN.e.forEach(function(r){ line(A, seg(X1 - WT / 2, r[0], X1 - WT / 2, r[1]), 'w2', .2); line(A, seg(X1 - WT, r[0], X1, r[0]), 'w3', .22); line(A, seg(X1 - WT, r[1], X1, r[1]), 'w3', .22); });
+    /* designers: the rooms (partitions with their doors) and the millwork */
+    var door = function(hx, hy, r, a0, a1){ var x0 = hx + r * Math.cos(a0), y0 = hy + r * Math.sin(a0), x1 = hx + r * Math.cos(a1), y1 = hy + r * Math.sin(a1);
+      line(D, 'M' + f1(x0) + ' ' + f1(y0) + 'A' + r + ' ' + r + ' 0 0 ' + (a1 > a0 ? 1 : 0) + ' ' + f1(x1) + ' ' + f1(y1), 'w3', .3); line(D, seg(hx, hy, x1, y1), 'w2', .28); };
+    [[330, 94, 330, 250], [330, 306, 330, 340], [54, 340, 196, 340], [252, 340, 330, 340], [260, 340, 260, 586], [610, 94, 610, 250], [610, 306, 610, 340], [610, 340, 668, 340], [724, 340, 846, 340]]
+      .forEach(function(q){ line(D, seg(q[0], q[1], q[2], q[3]), 'w1', dly((q[0] + q[2]) / 2, (q[1] + q[3]) / 2)); });
+    door(330, 250, 56, Math.PI / 2, Math.PI); door(196, 340, 56, 0, Math.PI / 2); door(610, 250, 56, Math.PI / 2, 0); door(668, 340, 56, 0, Math.PI / 2);
+    line(D, rectD(274, 536, 230, 50), 'w2', .22); line(D, seg(274, 548, 504, 548), 'w3', .26); line(D, rectD(330, 420, 170, 58), 'w2', .24);       /* the kitchen run and its island */
+    line(D, rectD(62, 102, 36, 190), 'w2', .22); for (var j = 1; j < 5; j++) line(D, seg(62, 102 + j * 38, 98, 102 + j * 38), 'w3', .26);              /* the wardrobe */
+    line(D, rectD(800, 102, 38, 150), 'w2', .22); for (var j2 = 1; j2 < 4; j2++) line(D, seg(800, 102 + j2 * 37.5, 838, 102 + j2 * 37.5), 'w3', .26);  /* the library wall */
+    /* contractors: the structure — columns on their grid, the beams between them, the stair */
+    [[330, 340], [610, 340], [330, 94], [610, 94], [330, 586], [610, 586], [54, 340], [846, 340]].forEach(function(q){ line(C, rectD(q[0] - 9, q[1] - 9, 18, 18), 'w1', dly(q[0], q[1])); line(C, seg(q[0] - 9, q[1] - 9, q[0] + 9, q[1] + 9), 'w3', dly(q[0], q[1]) + .04); });
+    [[54, 340, 846, 340], [330, 94, 330, 586], [610, 94, 610, 586]].forEach(function(q){ for (var t = 0; t < 1; t += .04) line(C, seg(lerp(q[0], q[2], t), lerp(q[1], q[3], t), lerp(q[0], q[2], t + .022), lerp(q[1], q[3], t + .022)), 'w3', .12 + t * .2); });
+    line(C, rectD(530, 360, 70, 216), 'w2', .22); for (var k = 1; k < 9; k++) line(C, seg(530, 360 + k * 24, 600, 360 + k * 24), 'w3', .24 + k * .01);
+    line(C, 'M565 566V374M556 386L565 372L574 386', 'w2', .34);
     /* vendors: what fills the rooms */
-    line(V, 'M330 600V560Q330 548 342 548H508Q520 548 520 560V600', 'w2', .3); line(V, seg(330, 572, 520, 572), 'w3', .32);
-    line(V, seg(360, 548, 360, 530), 'w3', .33); line(V, seg(490, 548, 490, 530), 'w3', .33); line(V, seg(355, 530, 495, 530), 'w3', .33);
-    line(V, rectD(90, 285, 210, 45, 6), 'w2', .3); line(V, seg(90, 300, 300, 300), 'w3', .32); line(V, rectD(84, 250, 14, 80), 'w3', .33);
-    line(V, 'M530 330V308Q530 300 538 300H672Q680 300 680 308V330', 'w2', .32);              /* the bath */
-    line(V, rectD(150, 560, 90, 8), 'w3', .34); line(V, seg(160, 568, 160, 600), 'w3', .34); line(V, seg(230, 568, 230, 600), 'w3', .34);
+    line(V, rectD(120, 130, 170, 180, 8), 'w2', .3); line(V, rectD(132, 140, 66, 40, 6), 'w3', .33); line(V, rectD(212, 140, 66, 40, 6), 'w3', .33); line(V, seg(120, 250, 290, 250), 'w3', .34);   /* the bed */
+    line(V, rectD(104, 150, 14, 30), 'w3', .35); line(V, rectD(292, 150, 14, 30), 'w3', .35);
+    line(V, rectD(380, 120, 180, 56, 10), 'w2', .3); line(V, seg(380, 138, 560, 138), 'w3', .32); line(V, rectD(430, 214, 84, 44), 'w2', .32);          /* the sofa and its table */
+    line(V, rectD(362, 220, 44, 44, 8), 'w3', .34); line(V, rectD(538, 220, 44, 44, 8), 'w3', .34);
+    line(V, rectD(676, 420, 140, 76), 'w2', .3); [0, 1, 2].forEach(function(n){ line(V, rectD(690 + n * 44, 396, 28, 18, 4), 'w3', .34); line(V, rectD(690 + n * 44, 502, 28, 18, 4), 'w3', .34); });   /* the dining table */
+    line(V, rectD(74, 440, 80, 132, 30), 'w2', .3); line(V, rectD(84, 450, 60, 112, 24), 'w3', .33); line(V, rectD(180, 368, 60, 34, 4), 'w3', .34);  /* the bath */
+    line(V, rectD(650, 130, 110, 54), 'w2', .32); line(V, rectD(684, 192, 40, 34, 8), 'w3', .34);                                                      /* the desk */
     /* installers: light, art, curtains */
-    [[195, 344, 195, 470], [420, 80, 420, 200]].forEach(function(q){ line(I, seg(q[0], q[1], q[2], q[3]), 'w3', .35); });
-    line(I, 'M170 470H220L210 482H180Z', 'w2', .36); line(I, 'M400 200H440L432 212H408Z', 'w2', .36);
-    line(I, rectD(580, 150, 80, 100), 'w2', .36); line(I, rectD(590, 160, 60, 80), 'w3', .38);
-    for (var c = 0; c < 4; c++){ line(I, seg(64 + c * 6, 395, 64 + c * 6, 525), 'w3', .4); line(I, seg(836 - c * 6, 145, 836 - c * 6, 275), 'w3', .4); }
-    /* the roof: one line over everything */
+    [[205, 220], [470, 190], [746, 458], [415, 449], [114, 506], [705, 157]].forEach(function(q){ line(I, circD(q[0], q[1], 13), 'w2', .36); line(I, seg(q[0] - 19, q[1], q[0] + 19, q[1]), 'w3', .38); line(I, seg(q[0], q[1] - 19, q[0], q[1] + 19), 'w3', .38); });
+    [[400, 98, 540, 98], [338, 150, 338, 230], [618, 380, 618, 500], [130, 348, 190, 348]].forEach(function(q){ line(I, seg(q[0], q[1], q[2], q[3]), 'w1', .37); });   /* art on the walls */
+    var wave = function(x0, y0, x1, y1){ var n = Math.round(Math.hypot(x1 - x0, y1 - y0) / 10), d = 'M' + x0 + ' ' + y0, hz = y0 === y1; for (var i = 1; i <= n; i++){ var t = i / n, o = (i % 2 ? 5 : -5); d += 'L' + f1(lerp(x0, x1, t) + (hz ? 0 : o)) + ' ' + f1(lerp(y0, y1, t) + (hz ? o : 0)); } return d; };
+    OPN.n.forEach(function(r){ line(I, wave(r[0], Y0 + WT + 9, r[1], Y0 + WT + 9), 'w3', .4); }); OPN.e.forEach(function(r){ line(I, wave(X1 - WT - 9, r[0], X1 - WT - 9, r[1]), 'w3', .4); });
+    /* one roof: its line round the whole plan */
     var gRoof = el('g', {'class': 'dg roof'}, gH);
-    line(gRoof, 'M10 92L450 -110L890 92', 'w1', 0); line(gRoof, 'M40 80L450 -92L860 80', 'w2', .1);
-    /* disciplines, each pointing at its part of the house */
-    var DIS = [['ARCHITECTURE', 47, 460, -1], ['INTERIOR DESIGN', 765, 240, 1], ['CONSTRUCTION', 640, 460, 1], ['FURNISHINGS', 425, 548, 1], ['ART', 620, 200, 1],
-               ['WELLNESS', 605, 300, 1], ['PROCUREMENT', 185, 425, -1], ['INSTALLATION', 195, 476, -1], ['PROJECT MANAGEMENT', 450, -60, 1]];
+    line(gRoof, rectD(X0 - 28, Y0 - 28, X1 - X0 + 56, Y1 - Y0 + 56), 'w1', 0);
+    [[X0 - 28, Y0 - 28, 1, 1], [X1 + 28, Y0 - 28, -1, 1], [X1 + 28, Y1 + 28, -1, -1], [X0 - 28, Y1 + 28, 1, -1]].forEach(function(q){ line(gRoof, seg(q[0], q[1], q[0] + q[2] * 28, q[1] + q[3] * 28), 'w3', .12); });
+    /* disciplines, each pointing at its part of the plan: [name, x, y, side, the label's own y] — four at the left (under the text), five at the right */
+    var DIS = [['ARCHITECTURE', 47, 470, -1, 430], ['INTERIOR DESIGN', 819, 177, 1, 110], ['CONSTRUCTION', 565, 468, 1, 320], ['FURNISHINGS', 746, 420, 1, 420], ['ART', 618, 440, 1, 520],
+               ['WELLNESS', 114, 506, -1, 510], ['PROCUREMENT', 389, 561, -1, 590], ['INSTALLATION', 415, 449, -1, 670], ['PROJECT MANAGEMENT', 888, 52, 1, 10]];
     var gDis = el('g', {}, gH), dis = DIS.map(function(d, i){
-      var g = el('g', {'class': 'ab-dis'}, gDis), lx = d[3] > 0 ? 960 : -20, ly = 20 + i * 64;   /* left labels closer in, clear of the text column (v13) */
-      if (d[0] === 'PROJECT MANAGEMENT') ly = -120; if (d[0] === 'ARCHITECTURE') ly = -80; if (d[0] === 'PROCUREMENT') ly = 700; if (d[0] === 'INSTALLATION') ly = 740;
-      el('path', {d: 'M' + d[1] + ' ' + d[2] + 'L' + (d[3] > 0 ? lx - 20 : lx + 20) + ' ' + ly + 'H' + lx, 'class': 'ld', 'vector-effect': 'non-scaling-stroke', pathLength: 1}, g);
-      el('rect', {x: d[1] - 3, y: d[2] - 3, width: 6, height: 6, 'class': 'sq'}, g);
-      var t = el('text', {x: lx + (d[3] > 0 ? 10 : -10), y: ly + 5, 'class': 'dt', 'text-anchor': d[3] > 0 ? 'start' : 'end'}, g); t.textContent = d[0];
+      var g = el('g', {'class': 'ab-dis'}, gDis);
+      g.__ld = el('path', {'class': 'ld', 'vector-effect': 'non-scaling-stroke', pathLength: 1}, g);
+      g.__sq = el('rect', {'class': 'sq'}, g); g.__lq = el('rect', {'class': 'sq'}, g);
+      g.__t = el('text', {'class': 'dt'}, g); g.__t.textContent = d[0];
       return g; });
+    /* r4: beside the plan on a wide screen — a leader out to each name. A phone has no room beside the plan (the names ran off both
+       edges): there the nine stand under it as a legend in two columns, each with its square, and the plan keeps the squares. */
+    function placeDis(port){
+      dis.forEach(function(g, i){ var d = DIS[i], q = port ? 12 : 6, A = function(e, o){ for (var k in o) e.setAttribute(k, o[k]); };
+        A(g.__sq, {x: d[1] - q / 2, y: d[2] - q / 2, width: q, height: q});
+        if (port){ var x = i < 5 ? 40 : 470, y = 700 + (i < 5 ? i : i - 5) * 58;
+          g.__ld.setAttribute('display', 'none'); g.__lq.removeAttribute('display'); A(g.__lq, {x: x, y: y - 19, width: 12, height: 12});
+          A(g.__t, {x: x + 28, y: y - 3, 'text-anchor': 'start'}); g.__t.style.setProperty('font-size', '30px', 'important'); }
+        else { var lx = d[3] > 0 ? 980 : -70, ly = d[4];
+          g.__ld.removeAttribute('display'); g.__lq.setAttribute('display', 'none');
+          g.__ld.setAttribute('d', 'M' + d[1] + ' ' + d[2] + 'L' + (d[3] > 0 ? lx - 20 : lx + 20) + ' ' + ly + 'H' + lx);
+          A(g.__t, {x: lx + (d[3] > 0 ? 10 : -10), y: ly + 5, 'text-anchor': d[3] > 0 ? 'start' : 'end'}); g.__t.style.removeProperty('font-size'); }
+      });
+    }
     /* v14 (user 15:24: all at once read as too many lines) — three scenes instead of one crowded screen:
        1 · the house with its disciplines; 2 · the house steps out and time takes the stage: the 20 % above a wide, quiet chart
        (a ruler, the traditional model's five hand-offs hatched in grey, CI's overlapping five hatched in Bright Gray, the saved fifth
@@ -332,7 +368,7 @@
     /* a title: the row's name, the blue square of the system, how the row works — set as one centred line by layout() */
     function title(y, name, how){ var t1 = el('text', {x: 0, y: y, 'class': 'tl2'}, gT), q = el('rect', {x: 0, y: y - 7.6, width: 6, height: 6, 'class': 'nq'}, gT), t2 = el('text', {x: 0, y: y, 'class': 'tl2 how'}, gT);
       t1.textContent = name; t2.textContent = how; return {a: t1, q: q, b: t2}; }
-    var lab1 = title(TY - 30, 'THE TRADITIONAL MODEL', 'FIVE FIRMS, ONE AFTER ANOTHER'), lab2 = title(CY - 32, 'CI DESIGN + BUILD', 'ONE TEAM, WORKING IN PARALLEL');
+    var lab1 = title(TY - 30, 'THE TRADITIONAL MODEL', 'MULTIPLE FIRMS, ONE AFTER ANOTHER'), lab2 = title(CY - 32, 'CI DESIGN + BUILD', 'ONE TEAM, WORKING IN PARALLEL');
     /* the legend of the hatch, at the right end of the traditional row's title line */
     var LGX = PW - 16, lgG = el('g', {'class': 'lg', opacity: 0}, gT), lgT = el('text', {x: LGX, y: TY - 30, 'class': 'tl2', 'text-anchor': 'end'}, lgG);   /* 16 clear of the guide that drops from TRADITIONAL READY */ lgT.textContent = 'WAITING BETWEEN FIRMS';
     var lgR = el('rect', {x: 0, y: TY - 38.6, width: 22, height: 9, fill: 'url(#abStG)'}, lgG);
@@ -387,22 +423,22 @@
     var cA = mkC(0), cB = mkC(0), cS1 = mkC(-EX), cS2 = mkC(EX);
     var cQ = [0, 1, 2, 3].map(function(){ return el('rect', {x: -4, y: -4, width: 8, height: 8, 'class': 'cq', opacity: 0}, gC); });
     var obEl = sec.querySelector('#abOb');
-    var one = sec.querySelector('#abOne'), ows = one ? [].slice.call(one.querySelectorAll('.ws b')) : [], oneW = -1, IN = .2, wsBox = one && one.querySelector('.ws');
+    var one = sec.querySelector('#abOne'), ows = one ? [].slice.call(one.querySelectorAll('.ws b')) : [], oneW = -1, IN = .14, wsBox = one && one.querySelector('.ws');
     function oneFit(){}   /* the word sits on its own centred line now: nothing to measure */
     var LY = null, last = -1, OWN_DS = 1;
-    var SOLO = 70, SA = IN + (1 - IN) * .817, ownN = sec.querySelector('#abOwnN');
-    var HOLD = 60, HA = IN + (1 - IN) * .772, HS = (1 - IN) * .014;   /* the hold: vh of scroll; where it starts and how long that stretch was, in the chapter's own progress */
+    var SOLO = 0, SA = IN + (1 - IN) * .817, ownN = sec.querySelector('#abOwnN');
+    var HOLD = 26, HA = IN + (1 - IN) * (.772 - .2) / .8, HS = (1 - IN) * .014 / .8;   /* r4: the chapter's p now starts at .2 */   /* the hold: vh of scroll; where it starts and how long that stretch was, in the chapter's own progress */
     function layout(){
       var w = svg.clientWidth || window.innerWidth, h = svg.clientHeight || window.innerHeight, port = w / h < 1, VW = port ? 1080 : 1920, VH = VW * h / w;
       svg.setAttribute('viewBox', '0 0 ' + VW + ' ' + f1(VH));
       /* v15 (user 15:27): bigger, and the walls (y 80…650, not the roof) centred on the screen from the first frame */
       var k = port ? 1 : Math.min(1, (h / 1080) / (w / 1920));   /* r3: a window lower than 16:9 — the frame is fitted by height */
-      var hs = port ? VW * .76 / 880 : .86 * k, cx = VW / 2, cy = port ? VH * .36 : VH / 2 + 10 * k;
+      var hs = port ? VW * .76 / 880 : .86 * k, cx = port ? VW / 2 : VW * .575, cy = port ? VH * .36 : VH / 2 + 24 * k;   /* r4: the plan stands right of the middle — the model's name and its text keep the left */
       var m = port ? 24 : 48 * k, gap = 22, cols = port ? 3 : 5,   /* the row keeps the text margin (48 of the frame, as --x:48), not the header's 24 */
        cw = (VW - 2 * m - (cols - 1) * gap) / cols, sc = cw / 920, chh = 580 * sc;
       /* the row stands 24 above the chapter rule at the bottom (user 15:22: it ran into it on a 16:10 screen) */
       var chap = document.querySelector('.chap'), navTop = chap && chap.getBoundingClientRect().height ? chap.getBoundingClientRect().top : h - 60;
-      var top = port ? VH * .58 : Math.min(VH - 40, (navTop - 40) * VW / w) - chh;
+      var top = port ? VH * .3 : Math.min(VH - 40, (navTop - 40) * VW / w) - chh;   /* r4: on a phone the two rows stand above the text, not under it */
       /* type pass: the H2 title is wider now — if its longest line would come within 48 of the house's wall, the house steps
          right just enough (at most 6 % of the width), so it stays centred wherever there is room */
       var tt = document.querySelector('.ch-about .ab-ttl');
@@ -446,10 +482,19 @@
         /* phones (no frame from her): the words are larger than the two circles, so the whole of their box is cleared — the line and the
            two outer circles stay on either side of the words */
         if (tw > 0){ mEl.setAttribute('cy', port ? 0 : -4); mEl.setAttribute('rx', f1(port ? (tw / 2 + 14 / pxu) / .86 : tw / 2 + 90)); mEl.setAttribute('ry', f1(port ? (th / 2 + 10 / pxu) / .86 : th / 2 + 62)); mEl.setAttribute('fill', port ? 'url(#abCmGp)' : 'url(#abCmG)'); } }
-      LY.port = port;
+      LY.port = port; placeDis(port);
     }
     layout(); window.addEventListener('resize', function(){ layout(); oneFit(); if (last >= 0){ var q = last; last = -1; update(q); } });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ layout(); oneFit(); if (last >= 0){ var q = last; last = -1; update(q); } });   /* the title's width needs the real font */
+    var CT = {on: false, v: 0, t0: 0, pp: 0};
+    function chart(pc){
+      bars.forEach(function(b){ var k = sg(pc, .63 + b.d * .04, .665 + b.d * .04), w = f1(b.w * eo(k)); if (b.cw !== w){ b.cw = w; b.e.setAttribute('width', w); } });
+      fades.forEach(function(f){ var o = sg(pc, .64 + f.d * .04, .665 + f.d * .04).toFixed(2); if (f.co !== o){ f.co = o; f.e.setAttribute('opacity', o); } });
+      var kc = f1(SX * eo(sg(pc, .665, .7))); if (ciP.__w !== kc){ ciP.__w = kc; ciP.setAttribute('width', kc); }
+      var ks = sg(pc, .71, .76), sw = f1(SW * eo(ks)); if (svB.__w !== sw){ svB.__w = sw; svB.setAttribute('width', sw); }
+      svG.setAttribute('opacity', sg(pc, .725, .75).toFixed(2)); txt(svV, Math.round(20 * eo(ks))); txt(pctEl, Math.round(20 * eo(ks)));
+    }
+    function ctick(now){ if (!CT.on) return; if (!CT.t0) CT.t0 = now; CT.v = clamp01((now - CT.t0) / 2600); chart(lerp(.63, .76, CT.v)); if (CT.v < 1) requestAnimationFrame(ctick); }
     function update(pi){
       if (pi === last) return; last = pi;
       /* 26.11.2026: the finished time chart — both cards counted, its text beside it — used to stand for 15 vh of scroll, between
@@ -461,46 +506,50 @@
       var vhp = window.innerHeight, Ln = Math.max(1, pin.offsetHeight - vhp), want = (HOLD + SOLO) * vhp / 100, ex = Math.min(want, Ln * .5), Lo = Ln - ex,
           E = HOLD * vhp / 100 * (ex / want) / Lo, E2 = SOLO * vhp / 100 * (ex / want) / Lo, raw = pi * (1 + E + E2), solo = 0;
       if (raw <= HA) pi = raw; else if (raw <= HA + HS + E) pi = HA + (raw - HA) * HS / (HS + E);
-      else { var r2 = raw - E; if (r2 <= SA) pi = r2; else if (r2 <= SA + E2){ pi = SA; solo = (r2 - SA) / E2; } else { pi = r2 - E2; solo = 1; } }
-      if (ownN) txt(ownN, Math.round(20 * eo(clamp01(solo / .3))));
+      else { var r2 = raw - E; if (r2 <= SA) pi = r2; else if (E2 > 0 && r2 <= SA + E2){ pi = SA; solo = (r2 - SA) / E2; } else { pi = r2 - E2; solo = 1; } }
       /* r3: the chapter opens on "One ___": the word changes with the scroll, then the old timeline runs from its start */
       /* r3 (her note 13.11 19:01: the words jumped — they changed on a threshold, by a timer). Now the change is scrubbed by the scroll:
          under "One" the line is a slot — the old word rolls up out of it while the next rolls in from below; stop the scroll and it stops. */
-      var t = clamp01(pi / IN), D = .13, A = [-1, .25, .56], B = [.25, .56, 9];
+      var t = clamp01(pi / IN), D = .13, oph = sec.querySelector('.ab-oph'), eph = sec.querySelector('.ab-eph'), A = [-1, .25, .56], B = [.25, .56, 9];
       ows.forEach(function(b, i){ var e = sm(sg(t, A[i], A[i] + D)), x = sm(sg(t, B[i], B[i] + D)), key = e.toFixed(3) + '/' + x.toFixed(3);
         if (b.__k === key) return; b.__k = key;
         b.style.transform = 'translate(-50%,' + ((1 - e) * 1.05 - x * 1.05).toFixed(3) + 'em)'; b.style.opacity = (e * (1 - x)).toFixed(3);
         if (!LITE){ var bl = ((1 - e) + x) * 5; b.style.filter = bl > .05 ? 'blur(' + bl.toFixed(2) + 'px)' : ''; } });
-      if (one){ var oo = 1 - sg(t, .9, 1); one.style.opacity = oo.toFixed(3); one.style.visibility = oo > 0 ? '' : 'hidden'; if (!LITE) one.style.filter = oo < 1 ? 'blur(' + ((1 - oo) * 6).toFixed(1) + 'px)' : ''; }
-      var p = sg(pi, IN, 1);
+      if (one){ var oo = 1 - sg(t, .9, 1); if (oph) oph.style.opacity = oo.toFixed(3); one.style.opacity = oo.toFixed(3); one.style.visibility = oo > 0 ? '' : 'hidden'; if (!LITE) one.style.filter = oo < 1 ? 'blur(' + ((1 - oo) * 6).toFixed(1) + 'px)' : ''; }
+      /* r4 (client call): the five firms stand apart from the first frame (no «house → apart → together»): the chapter starts where they used to part */
+      var p = lerp(.2, 1, sg(pi, IN, 1));
+      if (eph) eph.style.opacity = sg(p, .83, .87).toFixed(3);
       phases.forEach(function(e){ phase(e, p); });
       /* the five layers draw, spread apart in their own frames; then they come together and register */
       /* draw .00–.10, then it holds, whole, until .18 (user 15:27: let it be complete before it comes apart); apart .18–.30; together .38–.50 */
-      var kd = sg(p, 0, .1), j = sm(sg(p, .38, .5)), fr = sg(p, .24, .3) * (1 - sg(p, .38, .44));
+      var kd = sg(p, .2, .26), j = sm(sg(p, .38, .5)), fr = sg(p, .2, .24) * (1 - sg(p, .38, .44));
       LAY.forEach(function(L, i){ L.g.style.setProperty('--k', kd.toFixed(3));
         /* apart: five cards in one straight row along the bottom (frame 12); together: one house in the middle (frame 11) */
-        var s = sm(sg(p, .18, .3)) * (1 - j), H0 = LY.house, C0 = LY.cards[i];
+        var s = 1 - j, H0 = LY.house, C0 = LY.cards[i];
         L.g.setAttribute('transform', 'translate(' + f1(lerp(H0[0], C0[0], s)) + ' ' + f1(lerp(H0[1], C0[1], s)) + ') scale(' + lerp(H0[2], C0[2], s).toFixed(4) + ')');
-        L.box.style.opacity = fr.toFixed(3); L.t.style.opacity = (sg(p, .26, .31) * (1 - sg(p, .38, .42))).toFixed(3);
+        L.box.style.opacity = fr.toFixed(3); L.t.style.opacity = (sg(p, .21, .25) * (1 - sg(p, .38, .42))).toFixed(3);
         var ck = s.toFixed(3); if (L.j !== ck){ L.j = ck; var cc = mix(ONE, MUTE, s); L.g.style.setProperty('--hl', cc); L.t.style.fill = cc; L.box.style.stroke = cc; } });
       /* one roof */
       gRoof.style.setProperty('--k', sg(p, .5, .56).toFixed(3));
       /* the disciplines */
       dis.forEach(function(g, i){ var k = sg(p, .53 + i * .008, .56 + i * .008); g.style.opacity = k.toFixed(3); g.firstChild.style.strokeDashoffset = (1 - k).toFixed(3); });
       /* scene 2: the house and its disciplines step out; time takes the stage; scene 3: only the line of decisions */
-      var tk = sm(sg(p, .6, .66)), out3 = sm(sg(p, .785, .806)) /* 26.11: gone by .806 — the statement about the client's own time has the screen to itself */, ho = (1 - sm(sg(p, .59, .64))).toFixed(3);
+      var tk = sm(sg(p, .612, .65)), out3 = sm(sg(p, .785, .806)) /* 26.11: gone by .806 — the statement about the client's own time has the screen to itself */, ho = (1 - sm(sg(p, .585, .612))).toFixed(3);   /* r4: the plan is gone before the chart comes — the two never lie over each other */
       gSec.style.opacity = ho; gRoof.style.opacity = ho; gDis.style.opacity = ho;
       gT.style.opacity = (tk * (1 - out3)).toFixed(3);
       var tyk = sm(sg(p, .705, .735)); gT.setAttribute('transform', 'translate(' + f1(LY.t[0]) + ' ' + f1(lerp(LY.t[2], LY.t[3], tyk)) + ') scale(' + LY.t[1].toFixed(4) + ' ' + LY.t[4].toFixed(4) + ')');
-      bars.forEach(function(b){ var k = sg(p, .63 + b.d * .04, .665 + b.d * .04), w = f1(b.w * eo(k)); if (b.cw !== w){ b.cw = w; b.e.setAttribute('width', w); } });
-      fades.forEach(function(f){ var o = sg(p, .64 + f.d * .04, .665 + f.d * .04).toFixed(2); if (f.co !== o){ f.co = o; f.e.setAttribute('opacity', o); } });
-      var kc = f1(SX * eo(sg(p, .665, .7))); if (ciP.__w !== kc){ ciP.__w = kc; ciP.setAttribute('width', kc); }
-      var ks = sg(p, .71, .76), sw = f1(SW * eo(ks)); if (svB.__w !== sw){ svB.__w = sw; svB.setAttribute('width', sw); }
-      svG.setAttribute('opacity', sg(p, .725, .75).toFixed(2)); txt(svV, Math.round(20 * eo(ks))); txt(pctEl, Math.round(20 * eo(ks)));
+      /* r4 (the client's call, 11.12.2026: «скролл сделать проще… чтобы это всё не от скролла зависело»): the chart is not scrubbed any
+         more. It plays by itself, once, as it comes on screen (2.6 s: the traditional row, then CI's, then the saved fifth); the scroll
+         only brings it in and takes it away. Coming back from below it simply stands finished. */
+      if (p >= .615 && p < .82){ if (!CT.on){ CT.on = true; if (CT.pp > .8 || reduced){ CT.v = 1; chart(.76); } else { CT.v = 0; CT.t0 = 0; chart(.62); requestAnimationFrame(ctick); } } }
+      else if (CT.on && p < .6){ CT.on = false; CT.v = 0; chart(.62); }
+      else if (CT.on && p >= .82){ CT.on = false; }
+      CT.pp = p;
+      if (ownN) txt(ownN, Math.round(20 * eo(sg(p, .84, .9))));
       /* your decisions, our everything-in-between */
       /* r3: the closing — the line, one circle, two circles, the blue words, the outer circles */
       var kl = eo(sg(p, .84, .885)), k0 = sm(sg(p, .855, .905)), ksp = sm(sg(p, .9, .94)), kss = sm(sg(p, .935, .985)), kob = eo(sg(p, .915, .95));
-      gC.style.opacity = sg(p, .835, .845).toFixed(3);
+      gC.style.opacity = 0;   /* r4: no circles (client: «круги справа непонятны»); a photograph stands behind the words instead */
       cLine.setAttribute('d', 'M' + f1(-LY.hl * kl) + ' 0H' + f1(LY.hl * kl));
       var rA = R1 * k0, rS = R2 * kss, dx = DX * ksp;   /* one circle grows from the middle of the line, comes apart into two; then a smaller one grows at each end */
       cA.setAttribute('r', rA.toFixed(2)); cB.setAttribute('r', rA.toFixed(2)); cA.setAttribute('cx', f1(-dx)); cB.setAttribute('cx', f1(dx));
@@ -509,7 +558,7 @@
       var qi = LY.port ? sg(k0, .15, .55) * (1 - kob) : sg(k0, .15, .55), qx = [-(EX - rS), -(dx + rA), dx + rA, EX - rS], qo = [sg(kss, .15, .55), qi, qi, sg(kss, .15, .55)];
       cQ.forEach(function(q, i){ q.setAttribute('x', f1(qx[i] - 4)); q.setAttribute('opacity', qo[i].toFixed(2)); });
       mEl.setAttribute('opacity', kob.toFixed(3));
-      stage.style.setProperty('--ob', kob.toFixed(3));
+      stage.style.setProperty('--ob', 0);
       var km = sg(p, .82, .88); gO.style.opacity = sg(p, .81, .84).toFixed(3); own.style.strokeDashoffset = ((1 - km) * OWN_DS).toFixed(3);
       dots.forEach(function(d, i){ d.style.opacity = sg(p, .83 + i * .014, .85 + i * .014).toFixed(3); });
       hat.forEach(function(h, i){ var w = f1(h.w * eo(sg(p, .87 + i * .018, .93 + i * .018))); if (h.cw !== w){ h.cw = w; h.e.setAttribute('width', w); } });
@@ -610,7 +659,8 @@
     var sec = document.getElementById('suite'); if (!sec || !sec.classList.contains('ch')) return null;
     var pin = sec.querySelector('.ch-pin'), svg = sec.querySelector('#suDraw'), stage = sec.querySelector('.ch-stage'), phases = [].slice.call(sec.querySelectorAll('.ch-t > [data-a]'));
     var tabs = [].slice.call(sec.querySelectorAll('.su-tab')), descs = [].slice.call(sec.querySelectorAll('.su-desc > div')), sw = sec.querySelector('#suSw'), cnt = sec.querySelector('#suCnt');
-    var PW = 1000, PD = 640, T = 14, CA = Math.cos(15 * Math.PI / 180), SA = Math.sin(15 * Math.PI / 180), CB = Math.cos(31 * Math.PI / 180), SB = Math.sin(31 * Math.PI / 180), SQ = .8;
+    var PW = 360, PD = 240, T = 14,   /* r4 (the client's call, 11.12: «сделать эти плиты меньше, без дополнительных чертежей») — were 1000 × 640 */
+        CA = Math.cos(15 * Math.PI / 180), SA = Math.sin(15 * Math.PI / 180), CB = Math.cos(31 * Math.PI / 180), SB = Math.sin(31 * Math.PI / 180), SQ = .8;
     function P(x, y){ return [x * CA - y * CB, (x * SA + y * SB) * SQ]; }
     function pd(pts, dy){ dy = dy || 0; return pts.map(function(q, i){ var r = P(q[0], q[1]); return (i ? 'L' : 'M') + f1(r[0]) + ' ' + f1(r[1] + dy); }).join(''); }
     function rp(x, y, w, h){ return [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]]; }
@@ -620,7 +670,7 @@
     var ST = [[0, 1, 2, 3, 4, 6, 7, 8], [0, 1, 2], [0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 4, 5, 9]];   /* Turnkey · Core · Curated · + CI Wellness */
     var WIN = { n: [[590, 730]], s: [[60, 280], [380, 520], [560, 680], [770, 960]], e: [[60, 170], [300, 420], [460, 580]], w: [[50, 190], [330, 560]] };
     var IW = [[0, 240, 70, 240], [270, 240, 340, 240], [540, 240, 600, 240], [660, 240, 800, 240], [860, 240, 1000, 240], [300, 0, 300, 150], [300, 210, 300, 240], [560, 0, 560, 60], [560, 120, 560, 240], [770, 0, 770, 240], [330, 240, 330, 300], [330, 560, 330, 640], [710, 240, 710, 470], [710, 530, 710, 640]];
-    var gAll = el('g', {transform: 'translate(620 0)'}, svg), gSpine = el('g', {}, gAll), layers = [];
+    var PLAIN = true, gAll = el('g', {transform: 'translate(230 0)'}, svg), gSpine = el('g', {}, gAll), layers = [];
     var spine = [LC, FC, RC].map(function(){ return el('path', {'class': 'su-spine', 'vector-effect': 'non-scaling-stroke'}, gSpine); });
     ORDER.forEach(function(name, li){
       var g = el('g', {'class': 'su-layer' + (li === 9 ? ' add' : '')}, gAll), gd = el('g', {'class': 'dg'}, g), n = 0;
@@ -629,7 +679,8 @@
       /* the plate: its outline and a thin slab edge on the two near sides */
       line(gd, pd(rp(0, 0, PW, PD)), li === 9 ? 'w1' : 'w2', 0);
       line(gd, pd([[0, PD], [PW, PD], [PW, 0]], 9), 'w3', .02); [[0, PD], [PW, PD], [PW, 0]].forEach(function(q){ line(gd, pd([q, q]).replace(/L.*/, '') + 'v9', 'w3', .02); });
-      if (li === 0){                                                       /* architecture: the envelope, its openings, glazing */
+      if (PLAIN){                                                          /* r4 (client call): plain layers — no drawings, no circles */
+      } else if (li === 0){                                                       /* architecture: the envelope, its openings, glazing */
         var side = function(k, len){ var cuts = (WIN[k] || []).concat(k === 'n' ? [[400, 470]] : []).sort(function(a, b){ return a[0] - b[0]; }), out = [], x = 0; cuts.forEach(function(c){ out.push([x, c[0]]); x = c[1]; }); out.push([x, len]); return out; };
         side('n', PW).forEach(function(r){ L([[Math.max(T, r[0]), T], [Math.min(PW - T, r[1]), T]], 'w2'); });
         side('s', PW).forEach(function(r){ L([[Math.max(T, r[0]), PD - T], [Math.min(PW - T, r[1]), PD - T]], 'w2'); });
@@ -677,13 +728,13 @@
       var lab = el('g', {'class': 'su-lab'}, g);
       el('path', {d: 'M' + f1(RC[0] + 18) + ' ' + f1(RC[1]) + 'H' + f1(RC[0] + 90), 'class': 'su-ld', 'vector-effect': 'non-scaling-stroke'}, lab);
       el('rect', {x: f1(RC[0] + 86), y: f1(RC[1] - 4), width: 8, height: 8, 'class': 'su-sq'}, lab);
-      var num = el('text', {x: f1(RC[0] + 112), y: f1(RC[1] + 9), 'class': 'su-num'}, lab), nm = el('text', {x: f1(RC[0] + 160), y: f1(RC[1] + 9), 'class': 'su-nm'}, lab);
+      var num = el('text', {x: f1(RC[0] + 112), y: f1(RC[1] + 13), 'class': 'su-num'}, lab), nm = el('text', {x: f1(RC[0] + 176), y: f1(RC[1] + 13), 'class': 'su-nm'}, lab);
       nm.textContent = name;
       layers.push({g: g, gd: gd, lab: lab, num: num, i: li, pos: -1});
     });
-    var VBH = 1500, HS = 1380, PH = FC[1];                               /* plate height on paper */
+    var VBH = 1200, HS = 1040, PH = FC[1];                               /* plate height on paper */
     function layout(set){                                                 /* each layer's place: present ones stacked, absent ones lifted out */
-      var N = set.length, gp = Math.min(200, (HS - PH) / Math.max(1, N - 1)), top = (VBH - (PH + (N - 1) * gp)) / 2, out = {};
+      var N = set.length, gp = Math.min(150, (HS - PH) / Math.max(1, N - 1)), top = (VBH - (PH + (N - 1) * gp)) / 2, out = {};
       ORDER.forEach(function(_, li){
         var k = set.indexOf(li);
         if (k >= 0) out[li] = {y: top + (N - 1 - k) * gp, o: 1};
@@ -704,6 +755,7 @@
       txt(cnt, set.length);
       tabs.forEach(function(b, i){ b.classList.toggle('on', i === tier); b.setAttribute('aria-selected', i === tier ? 'true' : 'false'); });
       descs.forEach(function(d, i){ d.classList.toggle('on', i === tier); });
+      [].forEach.call(sec.querySelectorAll('.su-ph img'), function(m, i){ m.classList.toggle('on', i === tier); });
       if (sw){ sw.classList.toggle('on', well); sw.setAttribute('aria-pressed', well ? 'true' : 'false'); }
       cyc = well ? Math.max(set.indexOf(9), set.indexOf(6)) : -1; restartCycle(); kick();
     }
@@ -731,7 +783,7 @@
     tabs.forEach(function(b, i){ b.addEventListener('click', function(){ if (tier !== i){ tier = i; apply(); } }); });
     if (sw) sw.addEventListener('click', function(){ well = !well; apply(); });
     var portrait = null;
-    function fit(){ var pt = window.innerWidth < window.innerHeight; if (pt !== portrait){ portrait = pt; svg.setAttribute('viewBox', pt ? '40 0 1600 1500' : '0 0 2100 1500'); } }
+    function fit(){ var pt = window.innerWidth < window.innerHeight; if (pt !== portrait){ portrait = pt; svg.setAttribute('viewBox', pt ? '0 0 1200 1200' : '0 0 1200 1200'); } }
     fit(); window.addEventListener('resize', fit);
     if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ inView = es[0].isIntersecting;
       if (inView && !started){ started = true; apply(true); } else restartCycle(); }, {threshold: .25}).observe(svg);
@@ -748,7 +800,7 @@
     var rows = [].slice.call(sec.querySelectorAll('#apQs li')), txs = rows.map(function(r){ return r.querySelector('.tx'); });
     var chs = txs.map(function(t){ var s = t.dataset.t, out = []; t.textContent = ''; for (var i = 0; i < s.length; i++){ var c = document.createElement('i'); c.textContent = s[i]; c.style.setProperty('--i', i + 1); t.appendChild(c); out.push(c); } t.setAttribute('aria-label', s); return out; }), curC = [];
     var XS = [-2, -1, 0, 1, 2], ZS = [-1.5, -.5, .5, 1.5], EXT = .75, LV = [0, .95, 1.9, 2.75];   /* axes, overrun, floor levels */
-    var Q0 = .13, QD = .095, QT = .062;                                    /* question i types over [Q0 + i·QD, + QT] */
+    var Q0 = .11, QD = .09, QT = .055;                                    /* question i types over [Q0 + i·QD, + QT] */
     var gGrid = el('g', {}, svg), gFrame = el('g', {}, svg), gBub = el('g', {}, svg);
     var mk = function(g, cls){ return el('path', {'class': cls, 'vector-effect': 'non-scaling-stroke'}, g); };
     var axN = XS.map(function(){ return mk(gGrid, 'ap-ax'); }), axL = ZS.map(function(){ return mk(gGrid, 'ap-ax'); });
@@ -777,7 +829,7 @@
       var tilt = sm(sg(p, .6, .74)), dr = sg(p, .74, 1), narrow = W / H < .9;
       var yaw = lerp(0, -.62, tilt) - .16 * dr, pitch = lerp(Math.PI / 2 - .0001, .5, tilt) - .05 * dr, dist = lerp(20, 24, tilt);
       var zoom = Math.min(W * (narrow ? .9 : .56) / (5.6 / dist), H * (narrow ? .5 : .66) / (4.8 / dist)) * lerp(1, .9, tilt) * g;
-      CX = W / 2; CY = narrow ? H * .3 : H * lerp(.52, .56, tilt);
+      CX = narrow ? W / 2 : W * lerp(.6, .5, tilt); CY = narrow ? H * .3 : H * lerp(.52, .56, tilt);
       setCam(yaw, pitch, dist, lerp(0, 1.3, sm(sg(p, .7, .86))), zoom);
     }
     function fit(){
@@ -811,8 +863,11 @@
       var sz = window.innerWidth + 'x' + window.innerHeight; if (sz !== lastSz){ lastSz = sz; size(); fit(); }
       /* r3 (13.11, her frames 07 · 1 / 5 / 4): the title stands alone; its halves part, a photograph opens between them and
          grows to the whole screen; on it — "We begin with questions / not about style, but about life"; then the old scene. */
-      var pi = p, AI = .26; p = pi < AI ? .1 : .1 + (pi - AI) / (1 - AI) * .9;
-      if (apIn){ var out = sg(pi, AI - .035, AI), vals = [eio(sg(pi, .025, .085)), eio(sg(pi, .085, .16)), eo(sg(pi, .16, .19)), sg(pi, .03, .06), out], key = vals.map(function(v){ return v.toFixed(3); }).join('/');
+      /* r4 (the client's call 11.12: "take away the gap at the start — as it parts, let it appear"; the line about the questions
+         stands once, at the side): nothing waits — the halves part from the first scroll and the photograph is between them at once;
+         full, it dims and gives way to the scene while the side line is already coming */
+      var pi = p, AI = .15; p = pi < AI ? .1 : .1 + (pi - AI) / (1 - AI) * .9;
+      if (apIn){ var out = sg(pi, AI - .012, AI + .03), vals = [eio(sg(pi, 0, .05)), eio(sg(pi, .05, .115)), eo(sg(pi, .115, .145)), sg(pi, .006, .034), out], key = vals.map(function(v){ return v.toFixed(3); }).join('/');
         if (apIn.__k !== key){ apIn.__k = key; ['--sp', '--gr', '--qk', '--pho', '--out'].forEach(function(n, i){ apIn.style.setProperty(n, vals[i].toFixed(3)); }); apIn.style.visibility = out >= 1 ? 'hidden' : ''; } }
       phases.forEach(function(e){ phase(e, p); });
       /* the questions type themselves; the one being asked is bright, the answered ones settle */
@@ -1064,10 +1119,10 @@
     var T0 = performance.now();
     function draw(){
       var T = (performance.now() - T0) / 1000, p = P;
-      var e = sm(sg(p, .1, .36)), e2 = e * e * (3 - 2 * e);
+      var e = sm(clamp01(UT.v)), e2 = e * e * (3 - 2 * e);
       cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.clearRect(0, 0, W, H);
-      var op = 1 - sg(p, .36, .41); if (op <= 0) return; cx.globalAlpha = op;   /* straight, the knot's line hands over to the drawing's hairline */
-      var ay = T * (reduced ? 0 : .38) + p * 5.2, ax = 1.0 + .25 * Math.sin(T * .21 + p * 2), ca = Math.cos(ay), sa = Math.sin(ay), cb = Math.cos(ax), sb = Math.sin(ax), F = 7.5;
+      var op = 1 - sg(UT.v, 1, UTE); if (op <= 0) return; cx.globalAlpha = op;   /* straight, the knot's line hands over to the drawing's hairline */
+      var ay = T * (reduced ? 0 : .38) + e * 1.4 + p * 1.2, ax = 1.0 + .25 * Math.sin(T * .21 + p * 2), ca = Math.cos(ay), sa = Math.sin(ay), cb = Math.cos(ax), sb = Math.sin(ax), F = 7.5;
       var S = [];
       for (var i = 0; i <= N; i++){ var k = KN[i], x = k[0] * ca + k[2] * sa, z = -k[0] * sa + k[2] * ca, y = k[1] * cb - z * sb; z = k[1] * sb + z * cb;
         var f = F / (F - z), u = i / N, kx = KX + x * KR * f, ky = KY - y * KR * f, fx = X0 + u * (X1 - X0), fy = Y + u * (Y1 - Y);
@@ -1084,11 +1139,18 @@
       cx.globalAlpha = 1;
     }
     /* the drawing follows the scroll with a little inertia (a tenth of a second), so it glides instead of stepping with the wheel */
-    var vis = false, raf = 0, PT = 0, PS = -1, LT = 0;
+    /* r4 (the client's call 11.12: "less animation where it begins… we scroll and it unties at once"): the knot does not wait for
+       the scroll to straighten it. The first scroll inside the chapter starts it and it runs by its own clock (UT.v: 0 the knot,
+       1 the line, UTE handed over to the drawing); a fast scroll only pulls it ahead; back at the very top it ties again.
+       The six steps start at A0 of the pin instead of .42. */
+    var vis = false, raf = 0, PT = 0, PS = -1, LT = 0, UT = {v: 0, to: 0, clr: false}, UTE = 1.25, A0 = .09;
     function loop(){ raf = 0; if (!vis) return;
-      var n = performance.now(), dt = Math.min(.05, Math.max(0, (n - LT) / 1000)); LT = n;
-      if (PS !== PT){ PS += (PT - PS) * (1 - Math.exp(-dt / .1)); if (Math.abs(PT - PS) < .00002) PS = PT; render(PS); }
-      if (P < .42) draw(); raf = requestAnimationFrame(loop); }
+      var n = performance.now(), dt = Math.min(.05, Math.max(0, (n - LT) / 1000)), ch = false; LT = n;
+      if (UT.v !== UT.to){ UT.v = UT.to > UT.v ? Math.min(UT.to, UT.v + dt / 1.15) : Math.max(UT.to, UT.v - dt / .6); ch = true; }
+      if (PS !== PT){ PS += (PT - PS) * (1 - Math.exp(-dt / .1)); if (Math.abs(PT - PS) < .00002) PS = PT; ch = true; }
+      if (ch) render(PS);
+      if (UT.v < UTE || !UT.clr){ draw(); UT.clr = UT.v >= UTE; }
+      raf = requestAnimationFrame(loop); }
     if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop); }).observe(stage);
     function set(e, k, v){ if (e['__' + k] !== v){ e['__' + k] = v; e.style[k] = v; } }
     /* the strip's length depends on the width of the closing thought, and the phone's axis on the title's height: both change
@@ -1101,20 +1163,24 @@
     function update(p){ PT = p; if (!vis || !raf || reduced || PS < 0 || Math.abs(p - PS) > .2){ PS = p; render(p); } }   /* off screen, the first frame, a jump: at once */
     function render(p){
       var sz = window.innerWidth + 'x' + window.innerHeight; if (sz !== lastSz){ lastSz = sz; size(); }
-      P = p; if (!vis || p >= .42) draw();
+      P = p;
+      UT.to = PT > .012 ? UTE : (PT < .006 ? 0 : UT.to);
+      var fl = UTE * sg(p, .03, A0); if (UT.v < fl) UT.v = fl;               /* a fast scroll pulls the knot ahead of its clock */
+      if (!vis || reduced) UT.v = UT.to;                                     /* off screen, no clock: at once */
+      if (!vis){ draw(); UT.clr = UT.v >= UTE; }
       /* the opening line, over the knot */
-      var ko = sg(p, .3, .38); t1.style.opacity = (1 - ko).toFixed(3);
-      t1.style.transform = 'translateY(-50%) scale(' + (1.1 - .1 * eo(sg(p, 0, .12)) - .08 * ko).toFixed(4) + ')'; t1.style.filter = ko > 0 && !LITE ? 'blur(' + f1(12 * ko) + 'px)' : '';
+      var uc = clamp01(UT.v), ko = sg(uc, .2, .62); t1.style.opacity = (1 - ko).toFixed(3);
+      t1.style.transform = 'translateY(-50%) scale(' + (1.05 - .05 * eo(sg(uc, 0, .4)) - .08 * ko).toFixed(4) + ')'; t1.style.filter = ko > 0 && !LITE ? 'blur(' + f1(12 * ko) + 'px)' : '';
       t1.style.visibility = ko >= 1 ? 'hidden' : '';
-      var ga = sg(p, .36, .41), rise = (1 - eo(sg(p, .37, .42))) * 18;
+      var ga = sg(UT.v, 1, UTE), rise = (1 - eo(sg(UT.v, 1.02, UTE))) * 18;
       set(svg, 'opacity', ga.toFixed(3)); set(box, 'opacity', ga.toFixed(3)); set(box, 'visibility', ga > 0 ? '' : 'hidden');
       if (G){
         /* the square walks the whole axis; the camera keeps it at 42 % of the screen until the strip's end is in view */
-        var s = sg(p, .42, .93), px = X0 + s * (G.XE - X0), off = Math.max(0, Math.min(px - W * .42, G.L - W)), mv = 'translate3d(' + f1(-off) + 'px,0,0)', R = G.R, S = G.S;
+        var s = sg(p, A0, .93), px = X0 + s * (G.XE - X0), off = Math.max(0, Math.min(px - W * .42, G.L - W)), mv = 'translate3d(' + f1(-off) + 'px,0,0)', R = G.R, S = G.S;
         gM.setAttribute('transform', 'translate(' + f1(-off) + ' 0)'); set(box, 'transform', mv);
         axI.setAttribute('d', 'M' + f1(X0) + ' ' + f1(Y) + 'H' + f1(px));
         set(sq, 'opacity', ga.toFixed(3)); set(sq, 'transform', 'translate3d(' + f1(px - off) + 'px,' + f1(Y) + 'px,0)');
-        var k2 = sg(p, .37, .42); set(t2, 'opacity', k2.toFixed(3)); set(t2, 'visibility', k2 > 0 ? '' : 'hidden'); set(t2, 'transform', 'translate3d(' + f1(-off) + 'px,' + f1(rise) + 'px,0)');
+        var k2 = sg(UT.v, 1.02, UTE); set(t2, 'opacity', k2.toFixed(3)); set(t2, 'visibility', k2 > 0 ? '' : 'hidden'); set(t2, 'transform', 'translate3d(' + f1(-off) + 'px,' + f1(rise) + 'px,0)');
         /* a pair opens while the square walks from its node towards its circles; the text comes as the circle settles */
         var HP = G.c.map(function(c){ return sm(sg(px, c - S, c - R * .6)); }), RET = {2: 0, 4: 1, 5: 2};
         nds.forEach(function(n, q){ set(n, 'opacity', (q in RET ? sg(HP[RET[q]], .7, 1) : sg(px, G.nd[q] - 10, G.nd[q])).toFixed(3)); });   /* a node where the lines return is there when they land */
@@ -1124,11 +1190,11 @@
           var o = sm(sg(px, c - R * 1.25, c - R * .45)).toFixed(3); set(cl[i], 'opacity', o); set(tx[i], 'opacity', o); });
         var ke = ga * sg(px, G.xr + .25 * (G.XE - G.xr), G.xr + .8 * (G.XE - G.xr)); set(end, 'opacity', ke.toFixed(3)); set(end, 'visibility', ga > 0 ? '' : 'hidden'); set(end, 'transform', mv);
       } else {
-        var s2 = sg(p, .42, .86), t = s2 * 6, qx = X0, qy = Y + s2 * (Y1 - Y);
+        var s2 = sg(p, A0, .86), t = s2 * 6, qx = X0, qy = Y + s2 * (Y1 - Y);
         gM.removeAttribute('transform'); set(box, 'transform', 'none');
         axI.setAttribute('d', 'M' + f1(X0) + ' ' + f1(Y) + 'V' + f1(qy));
         set(sq, 'opacity', ga.toFixed(3)); set(sq, 'transform', 'translate3d(' + f1(qx) + 'px,' + f1(qy) + 'px,0)');
-        var k3 = sg(p, .37, .42) * (1 - sg(p, .87, .91)); set(t2, 'opacity', k3.toFixed(3)); set(t2, 'visibility', k3 > 0 ? '' : 'hidden'); set(t2, 'transform', 'translateY(' + f1(rise) + 'px)');
+        var k3 = sg(UT.v, 1.02, UTE) * (1 - sg(p, .87, .91)); set(t2, 'opacity', k3.toFixed(3)); set(t2, 'visibility', k3 > 0 ? '' : 'hidden'); set(t2, 'transform', 'translateY(' + f1(rise) + 'px)');
         nds.forEach(function(n, q){ set(n, 'opacity', sg(t, q - .06, q).toFixed(3)); });
         steps.forEach(function(_, i){ var l = clamp01(t - i), arc = sg(l, .27, .78);
           ink(i, sm(sg(l, 0, .3)), arc, arc, sm(sg(l, .75, 1)));

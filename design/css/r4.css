@@ -1,0 +1,302 @@
+/* r4 · the client call of December 2026 (Maria + Lola): less scroll, more photographs, bigger key words, pages in the header.
+   Everything of this round lives in this file, loaded last, so it can be read (and undone) in one place. */
+
+/* ---------- the hero story: the three squares come at once and merge in one move (js/site.js S_END 10.6 → 8.4) */
+.hpin{height:940vh}
+
+/* ---------- header: the site's key pages are visible at once and stay while scrolling (the client's call, 11.12: «ключевые пункты меню
+   сайта сразу наверх… и оно там остаётся»). A plate of the header's own height beside the button — its dark glass keeps the three
+   words readable over any block; the full menu is still under the square, the rail at the bottom is still the page's own blocks. */
+@media (min-width:901px){
+  html body .hdr .cell:first-child{display:flex!important;position:absolute;left:auto;top:calc(24 * var(--u));height:max(44px, calc(78 * var(--u)));
+    right:calc(48 * var(--u) + max(44px, calc(78 * var(--u))) + max(150px, calc(295 * var(--u))));
+    align-items:center;padding:0 calc(30 * var(--u));box-sizing:border-box;border:1px solid rgba(255,255,255,.2);background:rgba(10,14,18,.66);
+    -webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);transition:opacity .5s, background-color .4s}
+  html body .hdr .cell:first-child::before{display:none}
+  .hdr .nav{display:flex;gap:calc(34 * var(--u));align-items:center}
+  .hdr .nav a{color:#FFFFFF;text-decoration:none;position:relative;padding:6px 0;font-size:max(11px, calc(15 * var(--u)))!important;white-space:nowrap}
+  .hdr .nav a:nth-child(n+4){display:none}
+  .hdr .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.25,1,.5,1)}
+  .hdr .nav a:hover::after{transform:scaleX(1)}
+  body.is-intro .hdr .cell:first-child{opacity:0;pointer-events:none}
+  html.mn-open .hdr .cell:first-child{opacity:0;pointer-events:none}
+}
+
+/* ---------- hero: a soft dark field under «Redefining the art of living» so it always reads on the photograph */
+.hero-ui::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.42) 38%,rgba(0,0,0,0) 72%),linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,0) 40%)}
+
+/* ---------- the story: «поменьше чёрной страницы» — a dimmed photograph lies behind the squares, each square holds a photograph
+   under its words, the words are larger; on the layers' screen the three lines are larger and stand in one column */
+.story .st-bg::after{content:"";position:absolute;inset:0;background:url(../assets/r4/st-bg.webp) center/cover no-repeat;opacity:.2;filter:saturate(.7)}
+.story .st-bg::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 70% at 50% 50%,rgba(0,0,0,0) 30%,rgba(0,0,0,.72))}
+.story .st-ph,.story .st-tk{isolation:isolate;overflow:hidden}
+.story .st-im{position:absolute;inset:0;z-index:-1;background:var(--im) center/cover no-repeat;filter:brightness(.62) saturate(.9)}
+.story .st-im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.72))}
+.story .st-tk .st-im{filter:brightness(.55)}
+.story .st-ph p{font-size:max(15px, calc(var(--S) * .08))!important;line-height:.95!important}
+.story .st-tk p{font-size:max(26px, calc(var(--S) * .15))!important}
+.story .st-part p{font-size:max(15px, calc(26 * var(--u)))!important;line-height:1.12!important}
+.story .st-tkl{position:absolute;box-sizing:border-box;opacity:0;text-align:right}
+.story .st-tkl .lab{display:block;margin:0 0 calc(18 * var(--u))}
+.story .st-tkl p{margin:0;font-family:var(--fx);font-weight:400;font-size:max(28px, calc(76 * var(--u)));line-height:.88;letter-spacing:-.04em;text-transform:uppercase;color:#FFFFFF}
+.story .st-tkl .amber{color:#96A8BF}
+
+/* ---------- Services (was «Choose the Level of Support»; the client's call, 11.12): a block that says at once it is the services —
+   a large «Our Services» with the old title as the small line under it (nothing animates apart); the layers are plain sheets, smaller,
+   with their names larger beside them («сбоку какие сервисы сюда входят»); the level's photograph stands at the right; its text larger */
+#suite .su-pin{height:120vh}
+#suite .su-big{display:none!important}
+#suite .su-wrap,#suite .su-add{--i:1!important;opacity:1!important;transform:none!important}
+#suite .su-hd{position:absolute;z-index:3;left:calc(50 * var(--u));top:max(84px, calc(130 * var(--u)));pointer-events:none}
+#suite .su-ttl{margin:0;font-family:var(--fx);font-weight:400;font-size:max(34px, calc(84 * var(--u)));line-height:.9;letter-spacing:-.05em;text-transform:uppercase;color:#FFFFFF}
+#suite .su-sub{margin:calc(16 * var(--u)) 0 0;font-family:var(--fz);font-size:max(13px, calc(20 * var(--u)));line-height:1.15;letter-spacing:-.03em;color:#96A8BF}
+#suite .su-ph{position:absolute;z-index:1;pointer-events:none;overflow:hidden;background:#16222B}
+#suite .su-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .9s ease, transform 1.6s cubic-bezier(.16,1,.3,1)}
+#suite .su-ph img.on{opacity:1;transform:none}
+#suite .su-wrap,#suite .su-add{z-index:2}
+#suite .su-fill{fill:#2E4558!important;fill-opacity:calc(var(--k,0) * .5)!important}
+#suite .su-num{font-size:26px!important;fill:#96A8BF!important;letter-spacing:0!important}
+#suite .su-nm{font-size:38px!important;letter-spacing:-.02em;text-transform:uppercase;fill:rgba(255,255,255,.6)!important}
+#suite .su-lab.em .su-nm{fill:#FFFFFF!important}
+#suite .su-layer.add .su-lab .su-nm{fill:#96A8BF!important}
+#suite .su-cnt .v{font-family:var(--fx)!important;font-size:max(10px, calc(14 * var(--u)))!important;letter-spacing:0!important;line-height:1!important}
+#suite .su-cnt .mono{font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)))!important;letter-spacing:0;color:#96A8BF!important}
+@media (min-aspect-ratio: 1/1){
+  #suite .su-left{top:calc(50vh - 190 * var(--u))!important}
+  #suite .su-desc{margin-top:calc(36 * var(--u))!important}
+  #suite .su-desc .su-n{display:none!important}
+  #suite .su-desc .su-p{font-size:max(15px, calc(26 * var(--u)))!important;line-height:1.12!important}
+  #suite .su-btn{margin-top:calc(36 * var(--u))!important}
+  #suite .su-right{left:calc(650 * var(--u))!important;right:auto!important;top:calc(50vh - 330 * var(--u))!important;width:calc(560 * var(--u))!important;height:calc(560 * var(--u))!important}
+  #suite .su-cnt{display:flex!important;flex-direction:row!important;position:absolute;left:calc(12 * var(--u));right:auto;top:auto;bottom:calc(-30 * var(--u));gap:8px;align-items:baseline;color:#FFFFFF}
+  #suite .su-ph{left:calc(1250 * var(--u));right:calc(50 * var(--u));top:max(84px, calc(130 * var(--u)));bottom:calc(max(129 * var(--u), 84px) + 36px + 40 * var(--u))}
+}
+@media (max-aspect-ratio: 1/1){
+  #suite .su-pin{height:auto}                                   /* a phone reads the block in the flow, nothing is pinned */
+  #suite .su-lab{display:block!important}                       /* the layers keep their names on a phone too (the drawing is framed to hold them, js) */
+  #suite .su-num{font-size:30px!important} #suite .su-nm{font-size:42px!important}
+  #suite .su-stage{display:flex;flex-direction:column}
+  #suite .su-hd{position:static;padding:0 20px 22px;order:-1}   /* the name of the block first, then its photograph */
+  #suite .su-ph{position:relative;margin:0 20px 24px;height:62vw}
+  #suite .su-cnt{display:none!important}
+}
+
+/* ---------- Philosophy: the key lines larger; a little less scroll */
+@media (min-aspect-ratio: 1/1){
+  html body .ch-phil .ch-pin{height:540vh}
+  #philosophy .t34{font-size:max(20px, calc(46 * var(--u)))!important;line-height:1.02!important}
+  #philosophy .t34[style*="--w:660"]{--w:900!important;max-width:calc(900 * var(--u))!important;width:calc(900 * var(--u))!important}
+  #philosophy .t20.ph-day{font-size:max(14px, calc(26 * var(--u)))!important}
+}
+
+/* ---------- About CI (the client's call, 11.12.2026): the firms stand apart from the first frame and only come together; the two
+   models are named in one place, in one type, their texts the same size; the drawing is a plan seen from above; the time chart
+   plays by itself; one closing screen (both savings + «You stay involved…») on a photograph, no circles */
+#about .ch-pin{height:600vh}
+#about .ab-mt{margin:0}
+.ab-oph,.ab-eph{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;overflow:hidden}
+.ab-oph img,.ab-eph img{width:100%;height:100%;object-fit:cover;filter:brightness(.38) saturate(.9)}
+.ab-eph img{filter:brightness(.3) saturate(.85)}
+#about .ch-t{z-index:2}
+#about .ab-one{z-index:3}
+#about .ab-ob{display:none!important}
+#about .ab-dis .dt{font-size:17px!important;letter-spacing:.02em}
+#about .ab-time .tk{font-size:12.5px!important}
+#about .ab-time .tk.ci{fill:#96A8BF!important}
+#about .ab-time .gd.ci{stroke-width:1.5;stroke-opacity:1}
+#about .ab-time .gd{stroke-opacity:.5}
+@media (min-aspect-ratio: 1/1){
+  #about .ab-say{position:static!important;margin-top:calc(40 * var(--u))!important;width:calc(760 * var(--u))!important}
+  #about .ab-say.ab-s2{margin-top:0!important;width:calc(560 * var(--u))!important}
+  #about .ab-say.ab-s1{margin-top:0!important}
+  #about .ab-say.ab-s3{font-size:max(15px, calc(27 * var(--u)))!important;line-height:1.12!important;width:calc(540 * var(--u))!important}
+  /* the closing screen: the second saving at the left, the statement and its two texts at the right */
+  #about .r4own .ow-l{position:absolute;left:calc(48 * var(--u));top:calc(50vh - 150 * var(--u));width:calc(600 * var(--u))}
+  #about .r4own .ow-k{color:#96A8BF!important;margin:0 0 calc(26 * var(--u))!important}
+  #about .r4own .ow-n{font-size:max(26px, calc(66 * var(--u)))!important}
+  #about .r4own .ow-s{margin:calc(34 * var(--u)) 0 0!important;text-transform:uppercase;font-family:var(--fx)!important;font-size:max(11px, calc(18 * var(--u)))!important;letter-spacing:-.02em!important}
+  #about .r4own .oa{left:calc(760 * var(--u))!important;right:auto!important;top:calc(50vh - 150 * var(--u))!important;transform:none!important;text-align:left!important;font-size:max(26px, calc(66 * var(--u)))!important;line-height:.9!important}
+  #about .r4own .oc{left:calc(760 * var(--u))!important}
+  #about .r4own .od{left:calc(1200 * var(--u))!important}
+  #about .r4own::before{content:"";position:absolute;left:calc(700 * var(--u));top:calc(50vh - 150 * var(--u));width:1px;height:calc(260 * var(--u));background:rgba(255,255,255,.3)}
+}
+@media (max-aspect-ratio: 1/1){
+  /* the model's name stands at the top of the stage (both models in the same place), the drawing under it, the text at the bottom */
+  #about .ch-t > .r3p.ab-tt{bottom:auto!important;top:calc(var(--hdr) + 22px)!important;background:none!important;padding:0!important}
+  #about .ab-dis .dt{letter-spacing:.01em}
+  #about .r4own .ow-l{margin-bottom:22px}
+  #about .r4own .ow-k{color:#96A8BF!important;margin:0 0 10px!important}
+  #about .r4own .ow-s{margin:12px 0 0!important}
+}
+
+/* ---------- Approach: no pause at the start; «We begin with questions» stays at the side while the questions draw the plan;
+   «The answers become the foundation» stays longer */
+#approach .ch-pin{height:610vh}
+@media (max-aspect-ratio: 1/1){
+  /* the closing pair on a phone: both lines stood on the same spot and the second covered the first — the first now stands over it */
+  #approach .ch-t > .r3p[data-a=".88"]:not(.r3b){bottom:calc(64px + 28.5vw)}
+}
+
+/* ---------------------------------------------------------------- Process: the knot unties on the first scroll (js), so the pin is shorter */
+.pr4 .ch-pin{height:420vh}
+
+/* ---------- Our Projects (rebuilt; the client's call, 11.12.2026): the whole screen is the photograph; «Our Projects» large, the project's
+   name small; square arrows, a row of square frames as the index; nothing here is driven by the scroll */
+.pj5{position:relative;z-index:2;background:#000;color:#FFFFFF}
+.pj5-stage{position:relative;height:100vh;min-height:560px;overflow:hidden}
+.pj5-ph{position:absolute;inset:0}
+.pj5-im{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.1s ease;overflow:hidden}
+.pj5-im img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 8s linear}
+.pj5-im.on{opacity:1;z-index:1}
+.pj5-im.on img{transform:scale(1)}
+.pj5-veil{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.5) 30%,rgba(0,0,0,0) 62%),linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.25) 34%,rgba(0,0,0,0) 52%),linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 22%)}
+.pj5-hd{position:absolute;z-index:3;left:calc(48 * var(--u));top:max(96px, calc(150 * var(--u)));width:calc(620 * var(--u))}
+.pj5-ttl{margin:0;font-family:var(--fx);font-weight:700;font-size:max(40px, calc(124 * var(--u)));line-height:.86;letter-spacing:-.07em;text-transform:uppercase;color:#FFFFFF}
+.pj5-sub{margin:calc(34 * var(--u)) 0 0;font-family:var(--fx);font-weight:400;font-size:max(15px, calc(28 * var(--u)));line-height:1;letter-spacing:-.03em;text-transform:uppercase;color:#96A8BF;max-width:calc(470 * var(--u))}
+.pj5-lead{margin-top:calc(30 * var(--u));max-width:calc(440 * var(--u))}
+.pj5-lead p{margin:0 0 calc(14 * var(--u));font-family:var(--fz);font-size:max(13px, calc(20 * var(--u)));line-height:1.15;letter-spacing:-.05em;color:#FFFFFF}
+.pj5-bar{position:absolute;z-index:3;left:calc(48 * var(--u));right:calc(48 * var(--u));bottom:max(calc(50 * var(--u)), 58px);display:flex;align-items:flex-end;gap:calc(24 * var(--u))}
+.pj5-cs{position:relative;flex:1 1 auto;min-width:0;height:calc(140 * var(--u));min-height:96px}
+.pj5-c{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:calc(12 * var(--u));padding-top:calc(16 * var(--u));border-top:1px solid rgba(255,255,255,.4);color:#FFFFFF;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .5s, transform .7s cubic-bezier(.16,1,.3,1), visibility 0s .5s}
+.pj5-c.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s .25s, transform .8s cubic-bezier(.16,1,.3,1) .25s, visibility 0s}
+.pj5-c .k{font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)));line-height:1;color:#96A8BF}
+.pj5-c .n{font-family:var(--fx);font-weight:400;font-size:max(17px, calc(34 * var(--u)));line-height:1;letter-spacing:-.03em;text-transform:uppercase}
+.pj5-c .m{font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)));line-height:1.14;text-transform:uppercase;color:#FFFFFF}
+.pj5-th{flex:none;display:flex;gap:calc(10 * var(--u));margin:0;padding:0;list-style:none}
+.pj5-th button{position:relative;display:block;width:calc(140 * var(--u));height:calc(140 * var(--u));min-width:64px;min-height:64px;padding:0;border:1px solid rgba(255,255,255,.3);background:#111;color:#FFFFFF;cursor:pointer;overflow:hidden;transition:border-color .4s}
+.pj5-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;transition:opacity .5s, transform 1.2s cubic-bezier(.16,1,.3,1)}
+.pj5-th span{position:absolute;left:calc(10 * var(--u));top:calc(10 * var(--u));font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)));line-height:1}
+.pj5-th i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#FFFFFF;transform:scaleX(0);transform-origin:0 50%}
+.pj5-th button:hover img{opacity:.75;transform:scale(1.05)}
+.pj5-th button.on{border-color:#FFFFFF}
+.pj5-th button.on img{opacity:1}
+.pj5-th button.run i{animation:pj5-prog 7s linear forwards}
+.pj5.paused .pj5-th button.run i,.pj5.hold .pj5-th button.run i{animation-play-state:paused}
+@keyframes pj5-prog{to{transform:scaleX(1)}}
+.pj5-ctl{flex:none;display:flex;align-items:flex-end;gap:calc(10 * var(--u))}
+.pj5-ar{display:flex;align-items:center;justify-content:center;width:max(46px, calc(78 * var(--u)));height:max(46px, calc(78 * var(--u)));padding:0;border:1px solid rgba(255,255,255,.4);border-radius:0;background:rgba(10,14,18,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#FFFFFF;cursor:pointer;transition:background-color .35s, color .35s, border-color .35s}
+.pj5-ar svg{width:max(18px, calc(26 * var(--u)));height:max(18px, calc(26 * var(--u)));fill:none;stroke:currentColor;stroke-width:1.2}
+.pj5-ar:hover{background:#FFFFFF;color:#000;border-color:#FFFFFF}
+.pj5 .pj5-cta{flex:none}
+@media (prefers-reduced-motion:reduce){ .pj5-im img{transition:none;transform:none} .pj5-th button.run i{animation:none} }
+@media (max-aspect-ratio: 1/1), (max-width:900px){
+  .pj5-stage{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}
+  .pj5-veil{background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,.4) 55%,rgba(0,0,0,.88) 100%)}
+  .pj5-hd{position:relative;left:auto;top:auto;width:auto;padding:calc(var(--hdr) + 36px) 20px 0}
+  .pj5-ttl{font-size:10.2vw}   /* «Our Projects» keeps one line (the typograph never leaves a short word at a line's end) */
+  .pj5-sub{margin-top:16px;max-width:none;font-size:17px}
+  .pj5-lead{margin-top:14px;max-width:none} .pj5-lead p{font-size:14px;letter-spacing:-.03em;margin-bottom:8px}
+  .pj5-bar{position:relative;left:auto;right:auto;bottom:auto;flex-wrap:wrap;gap:14px;padding:40px 20px 28px}
+  .pj5-cs{flex:1 1 100%;height:92px;min-height:0}
+  .pj5-c{gap:8px;padding-top:12px} .pj5-c .n{font-size:22px}
+  .pj5-th{flex:1 1 100%;gap:6px} .pj5-th li{flex:1 1 0;min-width:0} .pj5-th button{width:100%;height:auto;aspect-ratio:1;min-width:0;min-height:0}
+  .pj5-ctl{flex:1 1 100%;justify-content:space-between} .pj5 .pj5-cta{margin-left:auto}
+}
+
+/* ---------- reveal on entry for the still blocks of r4 (js/r4.js adds .in once a block is a quarter on screen) */
+.r4rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease var(--rd, 0s), transform 1.1s cubic-bezier(.16,1,.3,1) var(--rd, 0s)}
+.in .r4rv, .r4rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){ .r4rv{opacity:1;transform:none;transition:none} }
+
+/* ---------- For Clients (rebuilt): one screen — the title and the text at the left, the office film at the right, the two closing
+   lines across the foot. Not pinned. */
+.cl6{position:relative;z-index:2;background:#283E4B;color:#FFFFFF}
+.cl6-in{position:relative;box-sizing:border-box;min-height:100vh;padding:max(104px, calc(150 * var(--u))) calc(48 * var(--u)) max(calc(64 * var(--u)), 70px);display:grid;grid-template-columns:minmax(0, 1fr) calc(880 * var(--u));column-gap:calc(64 * var(--u));row-gap:calc(56 * var(--u));align-content:space-between}
+.cl6-title{margin:0;font-family:var(--fx);font-weight:400;font-size:max(24px, calc(60 * var(--u)));line-height:.867;letter-spacing:-.0167em;text-transform:uppercase}
+.cl6-say{margin:calc(44 * var(--u)) 0 0;font-family:var(--fz);font-weight:400;font-size:max(17px, calc(32 * var(--u)));line-height:1.1;letter-spacing:-.04em;color:#F4F4F4;max-width:calc(840 * var(--u))}
+.cl6-p{margin:calc(26 * var(--u)) 0 0;font-family:var(--fz);font-size:max(13px, calc(20 * var(--u)));line-height:1.15;letter-spacing:-.05em;color:#BAC7D6;max-width:calc(620 * var(--u))}
+.cl6-film{position:relative;margin:0;align-self:start;aspect-ratio:16 / 9;overflow:hidden;background:#16222B}
+.cl6-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cl6-film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%)}
+.cl6-film .k{position:absolute;z-index:1;left:calc(18 * var(--u));top:calc(17 * var(--u));font-family:var(--fx);font-size:max(11px, calc(14 * var(--u)));line-height:1.14;text-transform:uppercase;color:#FFFFFF}
+.cl6-end{grid-column:1 / -1;display:flex;align-items:flex-end;justify-content:space-between;gap:calc(40 * var(--u));border-top:1px solid rgba(255,255,255,.3);padding-top:calc(30 * var(--u))}
+.cl6-l1{margin:0;font-family:var(--fx);font-weight:400;font-size:max(20px, calc(48 * var(--u)));line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:#BAC7D6}
+.cl6-l2{margin:0;font-family:var(--fx);font-weight:700;font-size:max(46px, calc(190 * var(--u)));line-height:.8;letter-spacing:-.072em;text-transform:uppercase;white-space:nowrap}
+@media (max-aspect-ratio: 1/1), (max-width:900px){
+  .cl6-in{min-height:0;display:block;padding:calc(var(--hdr) + 40px) 20px 44px}
+  .cl6-title{font-size:clamp(26px, 8vw, 40px)}
+  .cl6-say{margin-top:22px;font-size:19px;max-width:none} .cl6-p{margin-top:14px;font-size:14px;letter-spacing:-.03em;max-width:none}
+  .cl6-film{margin-top:28px}
+  .cl6-end{display:block;margin-top:34px;padding-top:20px}
+  .cl6-l1{font-size:22px} .cl6-l2{margin-top:14px;font-size:16.4vw}
+}
+
+/* ---------- The clients' films (rebuilt): a slider with square arrows; one screen, not pinned */
+.rv7{position:relative;z-index:2;background:#000;color:#FFFFFF}
+.rv7-in{position:relative;box-sizing:border-box;min-height:100vh;padding:max(104px, calc(150 * var(--u))) calc(48 * var(--u)) max(calc(70 * var(--u)), 76px);display:grid;grid-template-columns:minmax(0, 1fr) calc(960 * var(--u));column-gap:calc(64 * var(--u));align-items:stretch}
+.rv7-l{display:flex;flex-direction:column;min-width:0}
+.rv7-title{margin:0;font-family:var(--fx);font-weight:400;font-size:max(24px, calc(60 * var(--u)));line-height:.867;letter-spacing:-.0167em;text-transform:uppercase}
+.rv7-qs{position:relative;flex:1 1 auto;min-height:calc(300 * var(--u));margin-top:calc(60 * var(--u))}
+.rv7-q{position:absolute;left:0;right:0;bottom:0;margin:0;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .45s, transform .7s cubic-bezier(.16,1,.3,1), visibility 0s .45s}
+.rv7-q.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s .2s, transform .8s cubic-bezier(.16,1,.3,1) .2s, visibility 0s}
+.rv7-q .qm{display:block;fill:#96A8BF;width:max(24px, calc(41 * var(--u)));height:max(14px, calc(24 * var(--u)));margin-bottom:calc(34 * var(--u))}
+.rv7-q p{margin:0;font-family:var(--fx);font-weight:400;font-size:max(17px, calc(34 * var(--u)));line-height:.99;letter-spacing:-.0294em;color:#FFFFFF}
+.rv7-q footer{margin-top:calc(36 * var(--u));padding-top:calc(18 * var(--u));border-top:1px solid rgba(255,255,255,.33);font-family:var(--fx);font-size:max(11px, calc(14 * var(--u)));line-height:1.14;text-transform:uppercase;color:#FFFFFF}
+.rv7-ctl{display:flex;align-items:center;gap:calc(10 * var(--u));margin-top:calc(44 * var(--u))}
+.rv7-ar{display:flex;align-items:center;justify-content:center;width:max(46px, calc(78 * var(--u)));height:max(46px, calc(78 * var(--u)));padding:0;border:1px solid rgba(255,255,255,.4);border-radius:0;background:none;color:#FFFFFF;cursor:pointer;transition:background-color .35s, color .35s, border-color .35s}
+.rv7-ar svg{width:max(18px, calc(26 * var(--u)));height:max(18px, calc(26 * var(--u)));fill:none;stroke:currentColor;stroke-width:1.2}
+.rv7-ar:hover{background:#FFFFFF;color:#000;border-color:#FFFFFF}
+.rv7-n{margin-left:calc(20 * var(--u));font-family:var(--fx);font-size:max(11px, calc(14 * var(--u)));line-height:1;color:#96A8BF}
+.rv7-n b{font-weight:400;color:#FFFFFF}
+.rv7-fs{position:relative;align-self:center;aspect-ratio:16 / 9;overflow:hidden;background:#111}
+.rv7-f{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:none;color:#FFFFFF;font:inherit;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .8s ease, visibility 0s .8s}
+.rv7-f.on{opacity:1;visibility:visible;transition:opacity .8s ease, visibility 0s}
+.rv7-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.05);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.rv7-f.on img{transform:none}
+.rv7-f::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 66%,rgba(0,0,0,.5))}
+.rv7-f .k{position:absolute;z-index:1;left:calc(18 * var(--u));top:calc(17 * var(--u));font-family:var(--fx);font-size:max(11px, calc(14 * var(--u)));line-height:1.14;text-transform:uppercase;white-space:nowrap}
+.rv7-f .pl{position:absolute;z-index:1;right:calc(22 * var(--u));bottom:calc(22 * var(--u));display:flex;align-items:center;gap:calc(12 * var(--u));font-family:var(--fx);font-weight:500;font-size:max(12px, calc(18 * var(--u)));line-height:.889;letter-spacing:-.0556em;text-transform:uppercase}
+.rv7-f .pl .sq{display:block;width:max(6px, calc(9 * var(--u)));height:max(6px, calc(9 * var(--u)));background:#FFFFFF}
+@media (max-aspect-ratio: 1/1), (max-width:900px){
+  .rv7-in{min-height:0;display:flex;flex-direction:column;padding:calc(var(--hdr) + 40px) 20px 44px}
+  .rv7-title{font-size:clamp(26px, 8vw, 40px)}
+  .rv7-fs{order:2;align-self:stretch;margin-top:26px}
+  .rv7-l{display:contents}
+  .rv7-title{order:1} .rv7-qs{order:3;flex:none;min-height:190px;margin-top:26px} .rv7-ctl{order:4;margin-top:22px}
+  .rv7-q .qm{margin-bottom:16px} .rv7-q p{font-size:19px} .rv7-q footer{margin-top:18px;padding-top:12px}
+}
+
+/* ---------- The last block (rebuilt): a still screen — CI's lounge, the words, the button */
+.ct2{position:relative;z-index:2;background:#000;color:#FFFFFF;overflow:hidden}
+.ct2-bg{position:absolute;inset:0}
+.ct2-bg img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.62) saturate(.95)}
+.ct2-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.38) 46%,rgba(0,0,0,.22) 100%),linear-gradient(0deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,0) 46%)}
+.ct2-in{position:relative;box-sizing:border-box;min-height:100vh;padding:max(104px, calc(150 * var(--u))) calc(48 * var(--u)) max(calc(64 * var(--u)), 70px);display:flex;flex-direction:column;justify-content:space-between;gap:calc(60 * var(--u))}
+.ct2-h{margin:0;font-family:var(--fx);font-weight:700;font-size:max(34px, calc(111 * var(--u)));line-height:.856;letter-spacing:-.072em;text-transform:uppercase}
+.ct2-h .acc{color:#96A8BF}
+.ct2-side{display:grid;grid-template-columns:calc(700 * var(--u)) calc(360 * var(--u)) calc(360 * var(--u)) minmax(0, 1fr);column-gap:calc(50 * var(--u));align-items:end}
+.ct2-say{margin:0;font-family:var(--fz);font-weight:400;font-size:max(18px, calc(36.77 * var(--u)));line-height:1.08;letter-spacing:-.04em;color:#F4F4F4}
+.ct2-say .t2{color:#B9C6D6}
+.ct2-p{margin:0;font-family:var(--fz);font-size:max(13px, calc(20 * var(--u)));line-height:1.15;letter-spacing:-.05em;color:#F4F4F4}
+.ct2-btn{justify-self:end}
+@media (max-aspect-ratio: 1/1), (max-width:900px){
+  .ct2-in{padding:calc(var(--hdr) + 40px) 20px 44px;gap:40px;min-height:100svh}
+  .ct2-h{font-size:6.9vw;line-height:.9}   /* its last line («With a Conversation») is one unbreakable line for the typograph */
+  .ct2-side{display:block} .ct2-say{font-size:20px} .ct2-p{margin-top:14px;font-size:14px;letter-spacing:-.03em} .ct2-btn{margin-top:26px}
+}
+
+/* ---------- Footer (the client's call: «футер чуть-чуть не туда… может что-то с логотипом»): the logo larger, the address beside it in the
+   first column, the three lists in three even columns at the right; the line under it reads «Building You a Better Life» with its spaces */
+@media (min-aspect-ratio: 1/1) and (min-width: 901px){
+  /* the address stands beside the logo, not under it: the footer stays lower than a 16:9 screen, so at the end of the page its
+     first row is clear of the header (stacked, it ran under the header's logo and menu) */
+  html body .ch-ftr .ft-top{grid-template-columns:calc(720 * var(--u) - var(--m)) repeat(3, calc(400 * var(--u)));grid-template-rows:auto;column-gap:0}
+  html body .ch-ftr .ft-logo{grid-column:1;grid-row:1;justify-self:start}
+  html body .ch-ftr .ft-logo img{width:max(96px, calc(168 * var(--u)))}
+  html body .ch-ftr .ft-addr{grid-column:1;grid-row:1;align-self:start;margin-left:calc(max(96px, 168 * var(--u)) + 44 * var(--u))}
+  html body .ch-ftr .ft-col{grid-row:1}
+}
+
+
+/* ---------------------------------------------------------------- back on the first screen from inside the site: no film, no still (js/site.js `direct`) */
+html.direct .pre .poster{display:none!important}
+/* the logo on the homepage: back to the top under a short veil (js/r4.js) */
+.r4veil{position:fixed;inset:0;z-index:9000;background:#0b0b0c;opacity:0;pointer-events:none;transition:opacity .24s ease}
+.r4veil.on{opacity:1}
+
+/* ---------------------------------------------------------------- the rail has eight chapters now: on a narrow laptop window the open one
+   takes less of it, so «06 PHILOSOPHY» keeps its last letters */
+@media (min-width:981px) and (max-width:1280px){ html body .chap{gap:6px} html body .chap a{gap:5px} html body .chap a.on{flex:1.5} }
+@media (min-width:981px) and (max-width:1150px){ html body .chap a{font-size:9px!important} }

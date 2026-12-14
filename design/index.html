@@ -6,11 +6,11 @@
 <title>CI Design + Build — Homepage design</title>
 <meta name="description" content="CI Design + Build: high-end residential interiors in Chicago and South Florida, designed, built and furnished turnkey by one team.">
 <meta name="robots" content="noindex">
-<link rel="preload" as="image" href="assets/v15/poster_v2_1920.webp" imagesrcset="assets/v15/poster_v2_1280.webp 1280w, assets/v15/poster_v2_1920.webp 1920w, assets/v15/poster_v2_2560.webp 2560w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="assets/v15/poster_v3_1920.webp" imagesrcset="assets/v15/poster_v3_1280.webp 1280w, assets/v15/poster_v3_1920.webp 1920w, assets/v15/poster_v3_2560.webp 2560w" imagesizes="100vw" fetchpriority="high">
 <!-- the 3D intro starts sooner (user 09.11 "we still wait half a second or a second"): the import map comes first, the whole
      module graph is fetched in parallel instead of three waves, and the intro's textures start with the HTML instead of after three.js -->
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
-<link rel="modulepreload" href="js/pre3d.js?v=beabdf29">
+<link rel="modulepreload" href="js/pre3d.js?v=35956c24">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
 <link rel="modulepreload" href="assets/vendor/three/addons/postprocessing/EffectComposer.js">
 <link rel="modulepreload" href="assets/vendor/three/addons/postprocessing/RenderPass.js">
@@ -27,14 +27,15 @@
 <link rel="modulepreload" href="assets/vendor/three/addons/shaders/OutputShader.js">
 <link rel="preload" href="assets/fonts/tg-ext.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/tg-ext-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=beabdf29">
-<link rel="stylesheet" href="css/story.css?v=beabdf29">
-<link rel="stylesheet" href="css/chapters.css?v=beabdf29">
-<link rel="stylesheet" href="css/type.css?v=beabdf29">
-<link rel="stylesheet" href="css/polish.css?v=beabdf29">
-<link rel="stylesheet" href="css/v10.css?v=beabdf29">
-<link rel="stylesheet" href="css/r3.css?v=beabdf29">
-<link rel="stylesheet" href="css/form.css?v=beabdf29">
+<link rel="stylesheet" href="css/site.css?v=35956c24">
+<link rel="stylesheet" href="css/story.css?v=35956c24">
+<link rel="stylesheet" href="css/chapters.css?v=35956c24">
+<link rel="stylesheet" href="css/type.css?v=35956c24">
+<link rel="stylesheet" href="css/polish.css?v=35956c24">
+<link rel="stylesheet" href="css/v10.css?v=35956c24">
+<link rel="stylesheet" href="css/r3.css?v=35956c24">
+<link rel="stylesheet" href="css/form.css?v=35956c24">
+<link rel="stylesheet" href="css/r4.css?v=35956c24">
 <script>(function(){var h=location.hostname,q=location.search;if(/^ci-hero|^ci-preloader/.test(h)||/[?&]hero(=|&|$)/.test(q))document.documentElement.classList.add('hero-only');})();</script>
 <script>(function(){var d=document.documentElement,m=window.matchMedia,c=m&&m('(pointer: coarse)').matches,s=Math.max(screen.width||9999,screen.height||9999);if(c||s<1000||/[?&]lite/.test(location.search))d.classList.add('lite');})();</script>
 <script>(function(){if(!window.WebGL2RenderingContext)return;   /* the intro's textures, same picks as js/pre3d.js (hiDPI, room 1k/2k) */
@@ -81,7 +82,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
     </div>
     <div class="cell c" id="wmCell"><a class="wm" href="#"><img src="assets/brand/logo-white.png" alt="CI Design + Build"></a></div>
     <div class="cell r meta-r">
-      <a class="cta-blk" href="contact.html"><span class="t">Begin Building<br>Your<br>Better Life</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a>
+      <a class="cta-blk" href="contact.html"><span class="t">Build Your<br>Better Life</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a>
       <button class="menu-sq" type="button" aria-label="Menu"><i></i><i></i><span class="ms-tr" aria-hidden="true"><span></span></span></button>
     </div>
   </div>
@@ -109,7 +110,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
 
 
   <div class="pre" id="pre" aria-hidden="true">
-    <img class="poster" id="prePoster" src="assets/v15/poster_v2_1920.webp" srcset="assets/v15/poster_v2_1280.webp 1280w, assets/v15/poster_v2_1920.webp 1920w, assets/v15/poster_v2_2560.webp 2560w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
+    <img class="poster" id="prePoster" src="assets/v15/poster_v3_1920.webp" srcset="assets/v15/poster_v3_1280.webp 1280w, assets/v15/poster_v3_1920.webp 1920w, assets/v15/poster_v3_2560.webp 2560w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
   </div>
 
   <div class="hero-ui">
@@ -118,8 +119,8 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
     <!-- 25.11.2026: the positioning line the client's review offers («A higher standard is expected. We build around it.»); the designer: on the first screen -->
     <p class="t34 hero-pos" id="heroPos">A higher standard is expected<br>We build around it</p>
     <div class="hero-ctas" id="row">
-      <a class="blk fill" href="#about"><span class="t">Explore<br>CI</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a>
-      <a class="blk line" href="contact.html"><span class="t">Begin<br>Building<br>Your<br>Better<br>Life</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a>
+      <a class="blk fill" href="#difference"><span class="t">Explore<br>CI</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a>
+      <a class="blk line" href="contact.html"><span class="t">Build<br>Your<br>Better<br>Life</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a>
     </div>
   </div>
   <button class="skip mono" id="skip" type="button"><span class="ln"></span>SKIP</button>
@@ -135,10 +136,12 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
       <path class="sq gold" id="sqC" pathLength="1"/>
       <rect class="hd" id="hdL" width="7" height="7"/><rect class="hd" id="hdR" width="7" height="7"/>
     </svg>
-    <div class="st-ph" id="ph0"><p>Your home should reflect how you want to live</p></div>
-    <div class="st-ph" id="ph1"><p>Support how you feel</p></div>
-    <div class="st-ph" id="ph2"><p>Perform as beautifully as it appears</p></div>
-    <div class="st-tk" id="stTk"><span class="lab">CI Design + Build</span><p>This is<br><span class="amber">turnkey</span></p></div>
+    <div class="st-ph" id="ph0"><i class="st-im" style="--im:url(../assets/r4/sq0.webp)"></i><p>Your home should reflect how you want to live</p></div>
+    <div class="st-ph" id="ph1"><i class="st-im" style="--im:url(../assets/r4/sq1.webp)"></i><p>Support how you feel</p></div>
+    <div class="st-ph" id="ph2"><i class="st-im" style="--im:url(../assets/r4/sq2.webp)"></i><p>Perform as beautifully as it appears</p></div>
+    <div class="st-tk" id="stTk"><i class="st-im" style="--im:url(../assets/r4/sq3.webp)"></i><span class="lab">CI Design + Build</span><p>This is<br><span class="amber">turnkey</span></p></div>
+    <!-- r4: the words of the finale stay beside the layers, so the three lines at the right read as what turnkey is (the client, 11.12: «непонятно, к чему оно повязано») -->
+    <div class="st-tkl" id="stTkl"><span class="lab">CI Design + Build</span><p>This is<br><span class="amber">turnkey</span></p></div>
     <div class="st-part" id="pt0"><p>CI Design + Build brings architecture, interior design, construction, furnishings, art, wellness, and project management together <b>under one roof</b></p></div>
     <div class="st-part" id="pt1"><p>One integrated team handling every step</p></div>
     <div class="st-part" id="pt2"><p>One seamless process, from concept through the night our team onboards + moves you in</p></div>
@@ -146,49 +149,6 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
   </div>
 </section>
 </div>
-<!-- ================================================================== 02 PHILOSOPHY · a day passes over the plan of a home (v8) -->
-<section class="ch ch-phil" id="philosophy">
-  <div class="ch-pin" id="philPin">
-    <div class="ch-stage">
-      <div class="ph-t">
-        <div data-a="-1" data-b=".11" class="r3p" style="--x:48;--y:155"><h2 class="t60">Building You<br><span class="cb">a Better Life</span></h2></div>
-        <div data-a=".11" data-b=".25" class="r3p" style="--x:48;--y:155"><p class="t34" style="--w:660">75% of&nbsp;your life is lived at home. Design it accordingly. <span class="cb">The quality of&nbsp;that environment shapes everything: your lifestyle, your health, your longevity goals</span></p></div>
-        <div data-a=".25" data-b=".35" class="r3p" style="--x:48;--y:155"><h3 class="t34 up">We believe the best<br>homes <span class="cb">begin with life,</span><br>not a look</h3></div>
-        <div data-a=".35" data-b=".86" class="r3p ph-vs row1" style="--x:48;--y:175"><p class="t34 up cb ph-vin">How you want to</p><p class="ph-verbs ph-vl"><span class="vr"><span class="vt"><span class="vb">wake up</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">recharge</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">collect</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">recover</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">entertain</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">gather</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">sleep</span></span><i></i></span></p></div>
-        <div data-a=".35" data-b=".86" class="r3p r3b row2" style="--x:48;--yb:178"><p class="t20 ph-day" style="--w:362"><span class="ph-ms"><span class="ph-m on" data-k="wake up">how you want light to move through your morning</span><span class="ph-m wc" data-k="recharge">where the middle of the day gives your energy back</span><span class="ph-m wc" data-k="collect">how the art you live with is placed, lit, and seen</span><span class="ph-m wc" data-k="recover">how heat, water, and stillness restore you by evening</span><span class="ph-m wc" data-k="entertain">how the table and the light welcome the people you invite</span><span class="ph-m wc" data-k="gather">where those closest to you end the day together</span><span class="ph-m wc" data-k="sleep">how the home dims, cools, and goes quiet for the night</span></span><span class="cb">What you want your life to feel like and be in five, ten, or twenty years from now</span></p></div>
-        <div data-a=".86" data-b=".93" class="r3p" style="--x:48;--y:163"><p class="t20">This is part of the<br>CI concierge-level service</p><p class="t34" style="--w:650;--mt:59">Rather than designing around a&nbsp;predetermined aesthetic, we design around your lifestyle. Architecture, <span class="cb">materials, lighting, furnishings, technology, art, and wellness become part of&nbsp;one considered environment</span></p></div>
-        <div data-a=".93" data-b="9" class="st r3fin"><p class="t20 fa">Because</p><h3 class="t60 fb">good design<br>should<br>change <span class="cm">more<br>than the<br>home</span></h3><p class="t20 fc">It should change the experience<br>of living in it</p></div>
-      </div>
-      <div class="r3-ph" aria-hidden="true"><img src="assets/r3/phil.webp" srcset="assets/r3/phil_m.webp 1280w, assets/r3/phil.webp 2560w" sizes="100vw" alt="" loading="lazy" decoding="async"><i class="rh"></i><i class="rv"></i></div>
-      <svg class="ph-plan" id="phPlan" viewBox="-150 -175 1300 1010" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-      <div class="ph-pct"><span class="lb t20">OF YOUR LIFE<i class="sqd"></i>LIVED AT HOME</span><span class="v"><span id="phPct">0</span><sup>%</sup></span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================== 03 ABOUT · five firms, five misregistered layers → one section under one roof (v8) -->
-<section class="ch ch-about" id="about">
-  <div class="ch-pin" id="abPin">
-    <div class="ch-stage">
-      <div class="ch-t">
-        <div data-a=".26" data-b=".38" class="r3p" style="--x:48;--y:155"><p class="t20 ab-lb ey">The Traditional Model</p><p class="ab-say">The traditional renovation model fragments responsibility across architects, designers, contractors, vendors, and installers, <span class="cb">each accountable for only one piece of the outcome</span></p></div>
-        <div data-a=".38" data-b=".52" class="r3p" style="--x:48;--y:155"><h3 class="t60">CI is built<br>differently</h3><p class="t20" style="--w:275;--mt:50">We bring the disciplines together from the beginning</p></div>
-        <div data-a=".52" data-b=".62" class="r3p r3b" style="--x:48;--yb:254"><p class="t20" style="--w:360">Every factor and every step: architecture, interior design, construction, furnishings, art, wellness, procurement, installation, and project management, under one roof, one team, curated by the CI process from day one</p></div>
-        <div data-a=".62" data-b=".72" class="r3p r3c" style="--y:132"><h3 class="t60">Your time<br>is irreplaceable</h3><p class="t20" style="--mt:50">Our curated CI process is built to protect it</p></div>
-        <div data-a=".72" data-b=".80" class="r3p r3b" style="--x:48;--yb:120"><p class="t34" style="--w:880">Our clients move in 20% sooner<br class="r3br"> <span class="cb">Time you don't get back, unless you have<br class="r3br"> the right team from the beginning</span></p></div>
-        <!-- 26.11.2026, evening: the second saving (the client's note 13 of 23.11: the client's personal time, a separate saving). The designer: no card —
-             text, set apart; once the chart has left it stands alone in the middle of the screen. Working copy (.wc): the wording is ours. -->
-        <div data-a=".80" data-b=".83" class="r3p r3m"><h3 class="t60 wc">And <span id="abOwnN">20</span>% of your<br><span class="cb">personal time saved</span></h3><p class="t20 wc" style="--mt:50">Two separate savings</p></div>
-        <div data-a=".83" data-b="9" class="st r3own"><h3 class="t34 up oa">You stay involved<br>where your<br>vision matters<br>most</h3><p class="t20 oc">The result is what concierge-level service<br class="r3br"> actually looks like: you remain involved<br class="r3br"> where your perspective matters most, while<br class="r3br"> CI handles everything else</p><p class="t20 od">The seamless CI process, clear<br class="r3br"> communication, and a home where<br class="r3br"> every detail was considered<br class="r3br"> before you ever had to ask</p><a class="r3btn oe" href="about.html"><span class="t">Discover<br>CI Design +<br>Build</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a></div>
-      </div>
-      <h3 class="t60 cb ab-ob" id="abOb">We own<br>everything<br>in between</h3>
-      <div class="ab-one" id="abOne" aria-label="One Vision. One Team. One Turnkey Experience."><span class="o">One</span><span class="ws" aria-hidden="true"><b>Vision</b><b>Team</b><b>Turnkey Experience</b></span></div>
-      <svg class="ab-draw" id="abDraw" viewBox="-340 -180 1660 1200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-      <div class="ch-pct"><span class="v"><span id="abPct">0</span><sup>%</sup></span><span class="mono"><span class="sqr"><span>PROJECT TIME SAVED</span><span>AVERAGE</span></span></span></div>
-    </div>
-  </div>
-</section>
-
 <!-- ================================================================== 05 DIFFERENCE · v10 = the user's Figma frame 289:8972 (09.11 14:41), to the pixel:
      a 4 × 480 grid under a 553 head (hairlines white 10 % at x 480/960/1440, y 553/1033), CI DIFFERENCE 18 / WHAT TURNKEY SHOULD
      REALLY MEAN 66 (Zalando Sans Expanded, −8 %, centred), six discipline cells (26, −8 %) that open as white cards (number 18,
@@ -202,7 +162,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
       <div class="df2-bg"><img src="assets/df/d1.webp" srcset="assets/df/d1_m.webp 1200w, assets/df/d1.webp 2000w" sizes="100vw" alt="" decoding="async"></div>
       <div class="df2-bg"><img src="assets/df/d2.webp" srcset="assets/df/d2_m.webp 1200w, assets/df/d2.webp 2000w" sizes="100vw" alt="" decoding="async"></div>
       <div class="df2-bg"><img src="assets/df/d3.webp" srcset="assets/df/d3_m.webp 1200w, assets/df/d3.webp 2000w" sizes="100vw" alt="" decoding="async"></div>
-      <div class="df2-bg on"><img src="assets/df/d4.webp" srcset="assets/df/d4_m.webp 1200w, assets/df/d4.webp 2000w" sizes="100vw" alt="" decoding="async"></div>
+      <div class="df2-bg on"><img src="assets/df/d4r.webp" srcset="assets/df/d4r_m.webp 1200w, assets/df/d4r.webp 2000w" sizes="100vw" alt="" decoding="async"></div>
       <div class="df2-bg"><img src="assets/df/d5.webp" srcset="assets/df/d5_m.webp 1200w, assets/df/d5.webp 2000w" sizes="100vw" alt="" decoding="async"></div>
       <div class="df2-bg"><img src="assets/df/d6.webp" srcset="assets/df/d6_m.webp 1200w, assets/df/d6.webp 2000w" sizes="100vw" alt="" decoding="async"></div>
     </div>
@@ -221,7 +181,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
       <button style="--k:5" class="df2-cell c6" type="button" data-i="5" aria-expanded="false" aria-label="One Team"><span class="df2-nm">One Team</span><span class="df2-card"><span class="df2-cn">06</span><span class="df2-ct">One Team</span><span class="df2-cd">One coordinated experience, concept through completion</span></span><span class="df2-pm" aria-hidden="true"><i></i><i></i></span></button>
     </div>
     <div class="df2-panel">
-      <p class="df2-big">TURNKEY IS NOT<br>A SERVICE LIST.<br>IT IS A DIFFERENT WAY<br>OF MANAGING THE ENTIRE<br>PROJECT</p>
+      <p class="df2-big wc">TURNKEY IS<br>A WHOLE DIFFERENT<br>SYSTEM. ONE HOLISTIC<br>APPROACH FROM START<br>TO FINISH</p>
       <p class="df2-s1">At CI, the people designing your residence<br> work directly with the people building it.<br> Budgets, materials, engineering,<br> procurement, and field conditions<br> are considered together, <b>never handed<br> off between separate firms</b></p>
       <p class="df2-s2"><b>That connection creates clarity.</b><br> Fewer gaps. Better decisions.<br> A home that performs as well as it looks</p>
     </div>
@@ -229,7 +189,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
            photograph (the grid's own first one, d4) stands under it, over the foot of the letters, and opens to the whole screen -->
       <div class="df2-nx" aria-hidden="true">
         <h2 class="df2-nx-ttl t111">The CI<br>Difference</h2>
-        <div class="df2-nx-ph"><img src="assets/df/d4.webp" srcset="assets/df/d4_m.webp 1200w, assets/df/d4.webp 2000w" sizes="100vw" alt="" decoding="async"></div>
+        <div class="df2-nx-ph"><img src="assets/df/d4r.webp" srcset="assets/df/d4r_m.webp 1200w, assets/df/d4r.webp 2000w" sizes="100vw" alt="" decoding="async"></div>
       </div>
   </div>
   <div class="df2-sp" aria-hidden="true"></div>
@@ -239,7 +199,8 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
 <!-- ================================================================== 07 SUITE · row of words as tabs -->
 <section class="ch ch-suite" id="suite">
   <div class="su-pin" id="suPin"><div class="su-stage">
-  <h2 class="su-big t60">Choose the Level<br>of Support<br>That Fits Your<br>Project</h2>
+  <div class="su-ph" aria-hidden="true"><img class="on" src="assets/r4/sv0.webp" alt="" loading="lazy" decoding="async"><img src="assets/r4/sv1.webp" alt="" loading="lazy" decoding="async"><img src="assets/r4/sv2.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="su-hd"><h2 class="su-ttl">Our Services</h2><p class="su-sub">Choose the level of support that fits your project</p></div>
   <div class="su-wrap">
     <div class="su-left">
       <div class="su-tabs" id="suTabs" role="tablist">
@@ -271,21 +232,117 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
   </div></div>
 </section>
 
+<!-- ================================================================== 03 ABOUT · five firms, five misregistered layers → one section under one roof (v8) -->
+<section class="ch ch-about" id="about">
+  <div class="ch-pin" id="abPin">
+    <div class="ch-stage">
+      <div class="ch-t">
+        <!-- r4 (the client's call, 11.12.2026): the two models are named in the same place, in the same type, so one is seen to replace the
+             other («The Traditional Model» → «The CI Design + Build Model»); the CI title stays while its two texts follow each other -->
+        <div data-a=".2" data-b=".38" class="r3p ab-tt" style="--x:48;--y:155"><h3 class="t60 ab-mt">The Traditional<br>Model</h3></div>
+        <div data-a=".2" data-b=".38" class="r3p" style="--x:48;--y:315"><p class="ab-say ab-s1">The traditional renovation model fragments responsibility across architects, designers, contractors, vendors, and installers, <span class="cb">each accountable for only one piece of the outcome</span></p></div>
+        <div data-a=".38" data-b=".62" class="r3p ab-tt" style="--x:48;--y:155"><h3 class="t60 ab-mt">The CI Design<br>+ Build Model</h3></div>
+        <div data-a=".38" data-b=".52" class="r3p" style="--x:48;--y:315"><p class="ab-say ab-s2">CI is built differently<br><span class="cb">We bring the disciplines together from the beginning</span></p></div>
+        <div data-a=".52" data-b=".62" class="r3p" style="--x:48;--y:315"><p class="ab-say ab-s2 ab-s3">Every factor and every step: architecture, interior design, construction, furnishings, art, wellness, procurement, installation, and project management, <span class="cb">under one roof, one team, curated by the CI process from day one</span></p></div>
+        <div data-a=".62" data-b=".72" class="r3p r3c" style="--y:132"><h3 class="t60">Your time<br>is irreplaceable</h3><p class="t20" style="--mt:50">Our curated CI process is built to protect it</p></div>
+        <div data-a=".72" data-b=".80" class="r3p r3b" style="--x:48;--yb:120"><p class="t34" style="--w:880">Our clients move in 20% sooner<br class="r3br"> <span class="cb">Time you don't get back, unless you have<br class="r3br"> the right team from the beginning</span></p></div>
+        <!-- r4: one closing screen instead of two (the client: «если мы можем это на одну страницу поставить, it would be nice») — the second saving
+             and «You stay involved…» together, on a photograph, no circles. The second saving's words are working copy (.wc): Lola's «we build
+             faster and you move in faster» is set as she said it, until her document arrives. -->
+        <div data-a=".83" data-b="9" class="st r3own r4own">
+          <div class="ow-l"><p class="t20 wc ow-k">Two separate savings</p><h3 class="t60 wc ow-n">And <span id="abOwnN">20</span>% of your<br><span class="cb">personal time saved</span></h3><p class="t20 wc ow-s"><span class="sqr"><span>We build faster</span><span>You move in faster</span></span></p></div>
+          <h3 class="t34 up oa">You stay involved<br>where your<br>vision matters<br>most</h3><p class="t20 oc">The result is what concierge-level service<br class="r3br"> actually looks like: you remain involved<br class="r3br"> where your perspective matters most, while<br class="r3br"> CI handles everything else</p><p class="t20 od">The seamless CI process, clear<br class="r3br"> communication, and a home where<br class="r3br"> every detail was considered<br class="r3br"> before you ever had to ask</p><a class="r3btn oe" href="about.html"><span class="t">Discover<br>CI Design +<br>Build</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a></div>
+      </div>
+      <div class="ab-oph" aria-hidden="true"><img src="assets/r4/ab-one.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="ab-eph" aria-hidden="true"><img src="assets/r4/ab-end.webp" alt="" loading="lazy" decoding="async"></div>
+      <h3 class="t60 cb ab-ob" id="abOb">We own<br>everything<br>in between</h3>
+      <div class="ab-one" id="abOne" aria-label="One Vision. One Team. One Turnkey Experience."><span class="o">One</span><span class="ws" aria-hidden="true"><b>Vision</b><b>Team</b><b>Turnkey Experience</b></span></div>
+      <svg class="ab-draw" id="abDraw" viewBox="-340 -180 1660 1200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      <div class="ch-pct"><span class="v"><span id="abPct">0</span><sup>%</sup></span><span class="mono"><span class="sqr"><span>PROJECT TIME SAVED</span><span>AVERAGE</span></span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- r3 (13.11 19:21, the designer): her frame runs 03 About → 05 Difference → 06 Suite → 07 Approach → 08 Process with no Projects
+     between; Projects is not drawn yet, so it waits here, after Process, with the other blocks that wait for her mockup. -->
+<!-- ================================================================== 04 PROJECTS · v10 (user 09.11 10:58: v9 "выглядит стрёмно" — darkened photos,
+     photos on photos, outlines, too many type sizes). Refs: Mkaan (full-bleed photo, the name on a hairline, a window), the
+     Miami/NY studio (a Bright Gray panel inset over the photo, lettered meta), the hotel index (image + a column of project links).
+     One photograph, natural, full bleed; one display size (92, the hero face); one Bright Gray panel under the header's buttons with the
+     intro, the index and the way to the portfolio. v11 (12:51): a slider, not the scroll — arrows, pagination (01–05, the active
+     line fills while it plays, 7 s), the index rows, swipe; the next photograph opens out of a window. -->
+<!-- r4 (the client's call, 11.12.2026: «его прям полностью пересобрать»): the block says OUR PROJECTS in large type, the project's name is
+     small; the old title is the small line under it; square controls (no circles); a row of square frames is the index. Still a
+     slider over the whole screen («мне нравится визуал на всей странице»), not scroll-driven. Higher on the page: right after About CI. -->
+<section class="pj5" id="projects" aria-roledescription="carousel" aria-label="Our Projects">
+  <div class="pj5-stage">
+    <div class="pj5-ph">
+        <figure class="pj5-im on" data-i="0"><img src="assets/pj/collectors.webp" srcset="assets/pj/collectors_m.webp 1200w, assets/pj/collectors.webp 2560w" sizes="100vw" alt="Collectors Home" decoding="async"></figure>
+        <figure class="pj5-im" data-i="1"><img src="assets/pj/urban.webp" srcset="assets/pj/urban_m.webp 1200w, assets/pj/urban.webp 1800w" sizes="100vw" alt="Urban Sanctuary" decoding="async" loading="lazy"></figure>
+        <figure class="pj5-im" data-i="2"><img src="assets/pj/breathe.webp" srcset="assets/pj/breathe_m.webp 1200w, assets/pj/breathe.webp 1800w" sizes="100vw" alt="Room To Breathe" decoding="async" loading="lazy"></figure>
+        <figure class="pj5-im" data-i="3"><img src="https://cidesignbuild.com/wp-content/uploads/2021/08/Deco-Home-01-1.jpg" sizes="100vw" alt="Modern Deco Home" decoding="async" loading="lazy"></figure>
+        <figure class="pj5-im" data-i="4"><img src="assets/pj/grant.webp" srcset="assets/pj/grant_m.webp 1200w, assets/pj/grant.webp 1800w" sizes="100vw" alt="Showpiece Home" decoding="async" loading="lazy"></figure>
+    </div>
+    <div class="pj5-veil" aria-hidden="true"></div>
+    <div class="pj5-hd">
+      <h2 class="pj5-ttl">Our<br>Projects</h2>
+      <p class="pj5-sub">Designed Around the People Who Live There</p>
+      <div class="pj5-lead"><p>Every CI home begins with a different client, a different residence, a different way of living</p><p>What connects them is the standard of thinking behind every decision: proportion, craftsmanship, precision, and an uncompromising commitment to the finished whole</p></div>
+    </div>
+    <div class="pj5-bar">
+      <div class="pj5-cs">
+          <a class="pj5-c on" data-i="0" href="collectors-home.html"><span class="k lab">01 / 05</span><span class="n">Collectors Home</span><span class="m lab"><span class="sqr"><span>Streeterville</span><span>Chicago</span><span>One Bennett Park</span></span></span></a>
+          <a class="pj5-c" data-i="1" href="urban-sanctuary.html"><span class="k lab">02 / 05</span><span class="n">Urban Sanctuary</span><span class="m lab"><span class="sqr"><span>Gold Coast</span><span>Chicago</span><span>Condominium</span></span></span></a>
+          <a class="pj5-c" data-i="2" href="room-to-breathe.html"><span class="k lab">03 / 05</span><span class="n">Room To Breathe</span><span class="m lab"><span class="sqr"><span>Lincoln Park</span><span>Chicago</span><span>Residence</span></span></span></a>
+          <a class="pj5-c" data-i="3" href="modern-deco-home.html"><span class="k lab">04 / 05</span><span class="n">Modern Deco Home</span><span class="m lab"><span class="sqr"><span>Gold Coast</span><span>Chicago</span><span>Condominium</span></span></span></a>
+          <a class="pj5-c" data-i="4" href="showpiece-home.html"><span class="k lab">05 / 05</span><span class="n">Showpiece Home</span><span class="m lab"><span class="sqr"><span>Lincoln Park</span><span>Chicago</span><span>Residence</span></span></span></a>
+      </div>
+      <ol class="pj5-th"><li><button type="button" class="on run" data-i="0" aria-label="Collectors Home"><img src="assets/r4/pj-t0.webp" alt="" loading="lazy" decoding="async"><span>01</span><i></i></button></li><li><button type="button" class="" data-i="1" aria-label="Urban Sanctuary"><img src="assets/r4/pj-t1.webp" alt="" loading="lazy" decoding="async"><span>02</span><i></i></button></li><li><button type="button" class="" data-i="2" aria-label="Room To Breathe"><img src="assets/r4/pj-t2.webp" alt="" loading="lazy" decoding="async"><span>03</span><i></i></button></li><li><button type="button" class="" data-i="3" aria-label="Modern Deco Home"><img src="https://cidesignbuild.com/wp-content/uploads/2021/08/Deco-Home-01-1.jpg" alt="" loading="lazy" decoding="async"><span>04</span><i></i></button></li><li><button type="button" class="" data-i="4" aria-label="Showpiece Home"><img src="assets/r4/pj-t4.webp" alt="" loading="lazy" decoding="async"><span>05</span><i></i></button></li></ol>
+      <div class="pj5-ctl">
+        <button class="pj5-ar prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="pj5-ar next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a class="r3btn pj5-cta" href="portfolio.html"><span class="t">View Full<br>Portfolio</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== 02 PHILOSOPHY · a day passes over the plan of a home (v8) -->
+<section class="ch ch-phil" id="philosophy">
+  <div class="ch-pin" id="philPin">
+    <div class="ch-stage">
+      <div class="ph-t">
+        <div data-a="-1" data-b=".11" class="r3p" style="--x:48;--y:155"><h2 class="t60">Building You<br><span class="cb">a Better Life</span></h2></div>
+        <div data-a=".11" data-b=".25" class="r3p" style="--x:48;--y:155"><p class="t34" style="--w:660">75% of&nbsp;your life is lived at home. Design it accordingly. <span class="cb">The quality of&nbsp;that environment shapes everything: your lifestyle, your health, your longevity goals</span></p></div>
+        <div data-a=".25" data-b=".35" class="r3p" style="--x:48;--y:155"><h3 class="t34 up">We believe the best<br>homes <span class="cb">begin with life,</span><br>not a look</h3></div>
+        <div data-a=".35" data-b=".86" class="r3p ph-vs row1" style="--x:48;--y:175"><p class="t34 up cb ph-vin">How you want to</p><p class="ph-verbs ph-vl"><span class="vr"><span class="vt"><span class="vb">wake up</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">recharge</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">collect</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">recover</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">entertain</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">gather</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">sleep</span></span><i></i></span></p></div>
+        <div data-a=".35" data-b=".86" class="r3p r3b row2" style="--x:48;--yb:178"><p class="t20 ph-day" style="--w:362"><span class="ph-ms"><span class="ph-m on" data-k="wake up">how you want light to move through your morning</span><span class="ph-m wc" data-k="recharge">where the middle of the day gives your energy back</span><span class="ph-m wc" data-k="collect">how the art you live with is placed, lit, and seen</span><span class="ph-m wc" data-k="recover">how heat, water, and stillness restore you by evening</span><span class="ph-m wc" data-k="entertain">how the table and the light welcome the people you invite</span><span class="ph-m wc" data-k="gather">where those closest to you end the day together</span><span class="ph-m wc" data-k="sleep">how the home dims, cools, and goes quiet for the night</span></span><span class="cb">What you want your life to feel like and be in five, ten, or twenty years from now</span></p></div>
+        <div data-a=".86" data-b=".93" class="r3p" style="--x:48;--y:163"><p class="t20">This is part of the<br>CI concierge-level service</p><p class="t34" style="--w:650;--mt:59">Rather than designing around a&nbsp;predetermined aesthetic, we design around your lifestyle. Architecture, <span class="cb">materials, lighting, furnishings, technology, art, and wellness become part of&nbsp;one considered environment</span></p></div>
+        <div data-a=".93" data-b="9" class="st r3fin"><p class="t20 fa">Because</p><h3 class="t60 fb">good design<br>should<br>change <span class="cm">more<br>than the<br>home</span></h3><p class="t20 fc">It should change the experience<br>of living in it</p></div>
+      </div>
+      <div class="r3-ph" aria-hidden="true"><img src="assets/r3/phil.webp" srcset="assets/r3/phil_m.webp 1280w, assets/r3/phil.webp 2560w" sizes="100vw" alt="" loading="lazy" decoding="async"><i class="rh"></i><i class="rv"></i></div>
+      <svg class="ph-plan" id="phPlan" viewBox="-150 -175 1300 1010" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      <div class="ph-pct"><span class="lb t20">OF YOUR LIFE<i class="sqd"></i>LIVED AT HOME</span><span class="v"><span id="phPct">0</span><sup>%</sup></span></div>
+    </div>
+  </div>
+</section>
+
 <!-- ================================================================== 08 APPROACH · typed questions -->
 <section class="ch ch-appr" id="approach">
   <div class="ch-pin" id="apPin">
     <div class="ch-stage">
       <div class="ch-t">
-        <div data-a=".62" data-b=".8" class="r3p row1" style="--x:48;--y:155"><p class="t60" style="--w:700">The answers<br>become the<br>foundation</p></div>
-        <div data-a=".62" data-b=".8" class="r3p r3b row2" style="--x:48;--yb:50"><p class="t20" style="--w:306">From architecture and circulation to lighting, materials, wellness systems, and art, every decision earns its place</p></div>
-        <div data-a=".8" data-b="9" class="r3p" style="--x:48;--y:155"><h3 class="t60">Personalized<br>is not a finish</h3></div>
-        <div data-a=".8" data-b="9" class="r3p r3b r3r" style="--xr:50;--yb:50"><h3 class="t60 cb">It is the CI<br>process</h3></div>
+        <div data-a=".1" data-b=".6" class="r3p ap-side" style="--x:48;--y:155"><p class="t20">We begin with questions</p><p class="t60" style="--mt:24">not about<br>style,<br>but about life</p></div>
+        <div data-a=".6" data-b=".88" class="r3p row1" style="--x:48;--y:155"><p class="t60" style="--w:700">The answers<br>become the<br>foundation</p></div>
+        <div data-a=".6" data-b=".88" class="r3p r3b row2" style="--x:48;--yb:50"><p class="t20" style="--w:306">From architecture and circulation to lighting, materials, wellness systems, and art, every decision earns its place</p></div>
+        <div data-a=".88" data-b="9" class="r3p" style="--x:48;--y:155"><h3 class="t60">Personalized<br>is not a finish</h3></div>
+        <div data-a=".88" data-b="9" class="r3p r3b r3r" style="--xr:50;--yb:50"><h3 class="t60 cb">It is the CI<br>process</h3></div>
       </div>
       <div class="ap-in" id="apIn" aria-hidden="false">
         <div class="ap-ph"><img src="assets/r3/appr.webp" srcset="assets/r3/appr_m.webp 1280w, assets/r3/appr.webp 2560w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
         <i class="rh"></i><i class="rv"></i>
         <h2 class="ap-ttl t111"><span class="a">Designed<br>Around</span><span class="b">How<br>You Live</span></h2>
-        <div class="ap-q"><p class="t20">We begin with questions</p><p class="t60">not about<br>style,<br>but about life</p></div>
+        <!-- r4 (the client's call 11.12): the line "We begin with questions…" is said once — at the side, beside the questions -->
       </div>
       <!-- v13 (user 09.11 15:16): the drawing leads, centred; each question hangs on its own axis of the plan, at the end of the
            lettered line it draws (A, C on the left, B, D on the right, 5 by its bubble top right) -->
@@ -329,95 +386,45 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
   </div>
 </section>
 
-<!-- r3 (13.11 19:21, the designer): her frame runs 03 About → 05 Difference → 06 Suite → 07 Approach → 08 Process with no Projects
-     between; Projects is not drawn yet, so it waits here, after Process, with the other blocks that wait for her mockup. -->
-<!-- ================================================================== 04 PROJECTS · v10 (user 09.11 10:58: v9 "выглядит стрёмно" — darkened photos,
-     photos on photos, outlines, too many type sizes). Refs: Mkaan (full-bleed photo, the name on a hairline, a window), the
-     Miami/NY studio (a Bright Gray panel inset over the photo, lettered meta), the hotel index (image + a column of project links).
-     One photograph, natural, full bleed; one display size (92, the hero face); one Bright Gray panel under the header's buttons with the
-     intro, the index and the way to the portfolio. v11 (12:51): a slider, not the scroll — arrows, pagination (01–05, the active
-     line fills while it plays, 7 s), the index rows, swipe; the next photograph opens out of a window. -->
-<section class="pj4" id="projects" aria-roledescription="carousel" aria-label="Projects">
-  <div class="pj4-pin">
-    <div class="pj4-stage">
-      <div class="pj4-ph">
-        <figure class="pj4-im on" data-i="0"><div class="kb"><img src="assets/pj/collectors.webp" srcset="assets/pj/collectors_m.webp 1200w, assets/pj/collectors.webp 2560w" sizes="100vw" alt="Collectors Home" decoding="async"></div></figure>
-        <figure class="pj4-im" data-i="1"><div class="kb"><img src="assets/pj/urban.webp" srcset="assets/pj/urban_m.webp 1200w, assets/pj/urban.webp 1800w" sizes="100vw" alt="Urban Sanctuary" decoding="async"></div></figure>
-        <figure class="pj4-im" data-i="2"><div class="kb"><img src="assets/pj/breathe.webp" srcset="assets/pj/breathe_m.webp 1200w, assets/pj/breathe.webp 1800w" sizes="100vw" alt="Room To Breathe" decoding="async"></div></figure>
-        <figure class="pj4-im" data-i="3"><div class="kb"><img src="https://cidesignbuild.com/wp-content/uploads/2021/08/Deco-Home-01-1.jpg" alt="Modern Deco Home" decoding="async" loading="lazy"></div></figure>
-        <figure class="pj4-im" data-i="4"><div class="kb"><img src="assets/pj/grant.webp" srcset="assets/pj/grant_m.webp 1200w, assets/pj/grant.webp 1800w" sizes="100vw" alt="Showpiece Home" decoding="async"></div></figure>
-      </div>
-      <div class="pj4-veil" aria-hidden="true"></div>
-      <i class="pj4-rh" aria-hidden="true"></i><i class="pj4-rv" aria-hidden="true"></i>
-      <div class="pj4-cap">
-        <span class="pj4-rule" aria-hidden="true"></span>
-        <div class="pj4-cs">
-          <div class="pj4-c on" data-i="0"><div class="pj4-k lab"><span>01 / 05</span><span>Featured</span></div><h3 class="pj4-nm" aria-label="Collectors Home"><span class="l" style="--i:0"><span>Collectors</span></span><span class="l" style="--i:1"><span>Home</span></span></h3><div class="pj4-mt lab"><span><span class="sqr"><span>Streeterville</span><span>Chicago</span></span></span><span>One Bennett Park</span></div></div>
-          <div class="pj4-c" data-i="1"><div class="pj4-k lab"><span>02 / 05</span></div><h3 class="pj4-nm" aria-label="Urban Sanctuary"><span class="l" style="--i:0"><span>Urban</span></span><span class="l" style="--i:1"><span>Sanctuary</span></span></h3><div class="pj4-mt lab"><span><span class="sqr"><span>Gold Coast</span><span>Chicago</span></span></span><span>Condominium</span></div></div>
-          <div class="pj4-c" data-i="2"><div class="pj4-k lab"><span>03 / 05</span></div><h3 class="pj4-nm" aria-label="Room To Breathe"><span class="l" style="--i:0"><span>Room To</span></span><span class="l" style="--i:1"><span>Breathe</span></span></h3><div class="pj4-mt lab"><span><span class="sqr"><span>Lincoln Park</span><span>Chicago</span></span></span><span>Residence</span></div></div>
-          <div class="pj4-c" data-i="3"><div class="pj4-k lab"><span>04 / 05</span></div><h3 class="pj4-nm" aria-label="Modern Deco Home"><span class="l" style="--i:0"><span>Modern</span></span><span class="l" style="--i:1"><span>Deco Home</span></span></h3><div class="pj4-mt lab"><span><span class="sqr"><span>Gold Coast</span><span>Chicago</span></span></span><span>Condominium</span></div></div>
-          <div class="pj4-c" data-i="4"><div class="pj4-k lab"><span>05 / 05</span></div><h3 class="pj4-nm" aria-label="Showpiece Home"><span class="l" style="--i:0"><span>Showpiece</span></span><span class="l" style="--i:1"><span>Home</span></span></h3><div class="pj4-mt lab"><span><span class="sqr"><span>Lincoln Park</span><span>Chicago</span></span></span><span>Residence</span></div></div>
-        </div>
-      </div>
-      <div class="pj4-ctl">
-        <button class="pj4-ar prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="lb" aria-hidden="true">Prev</span></button>
-        <button class="pj4-ar next" type="button" aria-label="Next project"><span class="lb" aria-hidden="true">Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <ol class="pj4-pg"><li><button type="button" class="on run" data-i="0" aria-label="Collectors Home"><span>01</span><i></i></button></li><li><button type="button" class="" data-i="1" aria-label="Urban Sanctuary"><span>02</span><i></i></button></li><li><button type="button" class="" data-i="2" aria-label="Room To Breathe"><span>03</span><i></i></button></li><li><button type="button" class="" data-i="3" aria-label="Modern Deco Home"><span>04</span><i></i></button></li><li><button type="button" class="" data-i="4" aria-label="Showpiece Home"><span>05</span><i></i></button></li></ol>
-      </div>
-      <aside class="pj4-pn">
-        <i class="pj4-card" aria-hidden="true"></i>
-        <h2 class="pj4-ttl">Designed Around<br> the People<br> Who Live There</h2>
-        <div class="pj4-lead"><p>Every CI home begins with a<br class="pjbr"> different client, a different<br class="pjbr"> residence, a different way of living</p><p>What connects them is the standard of thinking behind every decision: proportion, craftsmanship, precision, and an uncompromising commitment to the finished whole</p></div>
-        <ol class="pj4-ix">
-          <li><button type="button" class="pj4-r on" data-i="0"><i class="sq"></i><span class="n">01</span><span class="nm">Collectors Home</span></button></li>
-          <li><button type="button" class="pj4-r" data-i="1"><i class="sq"></i><span class="n">02</span><span class="nm">Urban Sanctuary</span></button></li>
-          <li><button type="button" class="pj4-r" data-i="2"><i class="sq"></i><span class="n">03</span><span class="nm">Room To Breathe</span></button></li>
-          <li><button type="button" class="pj4-r" data-i="3"><i class="sq"></i><span class="n">04</span><span class="nm">Modern Deco Home</span></button></li>
-          <li><button type="button" class="pj4-r" data-i="4"><i class="sq"></i><span class="n">05</span><span class="nm">Showpiece Home</span></button></li>
-        </ol>
-        <a class="pj4-cta" href="portfolio.html"><span class="t">View Full<br>Portfolio</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a>
-      </aside>
-    </div>
-  </div>
-</section>
-
 <!-- ================================================================== 09 CLIENT · v11: a statement read on the scroll, then "a high standard" — the datum line rises and the home is under it -->
-<section class="cl5" id="client">
-  <div class="cl5-pin">
-    <div class="cl5-stage">
-      <div class="cl5-read">
-        <h2 class="cl5-title">For Clients Who<br> Value the Experience<br> as Much as the Result</h2>
-        <p class="cl5-say" id="cl5Say">Our clients are accomplished people with demanding lives. They appreciate exceptional design, and they expect communication, transparency, and the confidence that comes from knowing the right team is managing the details</p>
-        <p class="cl5-p"><span class="wc cl5-who">They seek a holistic change, value their time and their health, expect a high-touch, concierge experience, and are drawn to turnkey living, <span style="white-space:nowrap">in-home</span> wellness, and longevity</span>CI is built for clients who trust expertise, value collaboration, and want one accountable team responsible for the whole</p>
-      </div>
-      <div class="cl5-ph"><img src="assets/cl/a_living.webp" srcset="assets/cl/a_living_m.webp 900w, assets/cl/a_living.webp 1800w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" alt="" loading="lazy" decoding="async"></div>
-      <i class="cl5-rh" aria-hidden="true"></i><i class="cl5-rv" aria-hidden="true"></i>
-      <div class="cl5-veil" aria-hidden="true"></div>
-      <div class="cl5-bar" aria-hidden="true"><i class="cl5-mk"></i></div>
-      <h3 class="cl5-l1">They<br> expect<br> a high<br> standard</h3>
-      <h3 class="cl5-l2"><span>So do we</span></h3>
+<!-- r4 (the client's call, 11.12.2026): one screen instead of a pinned film — the title, the text (shorter), the place of the office film
+     (CI will send the video of the team with clients; the team's photograph stands in until then), and the closing pair of lines.
+     Nothing is driven by the scroll. -->
+<section class="cl6" id="client">
+  <div class="cl6-in">
+    <div class="cl6-l">
+      <h2 class="cl6-title">For Clients Who<br> Value the Experience<br> as Much as the Result</h2>
+      <p class="cl6-say">Our clients are accomplished people with demanding lives. They appreciate exceptional design, and they expect communication, transparency, and the confidence that comes from knowing the right team is managing the details</p>
+      <p class="cl6-p wc">They seek a holistic change, value their time and their health, expect a high-touch, concierge experience, and are drawn to turnkey living, <span style="white-space:nowrap">in-home</span> wellness, and longevity</p>
     </div>
+    <figure class="cl6-film"><img src="assets/r4/cl-team.webp" alt="The CI Design + Build team" loading="lazy" decoding="async"><span class="k"><span class="sqr"><span>Film</span><span>Play</span></span></span></figure>
+    <div class="cl6-end"><h3 class="cl6-l1">They expect<br> a high standard</h3><h3 class="cl6-l2">So do we</h3></div>
   </div>
 </section>
 
 <!-- ================================================================== 10 REVIEWS · r3 (13.11 23:21): "the clients' windows" — a hairline facade; each client is a lit window that grows into a tall frame while the quote is inked beside it -->
-<section class="rv6" id="reviews" aria-label="The CI Experience, Told by Our Clients">
-  <div class="rv6-pin">
-    <div class="rv6-stage">
-      <h2 class="rv6-title">The CI <br class="rvbr">Experience,<br>Told by <br class="rvbr">Our <br class="rvbr">Clients</h2>
-      <svg class="rv6-svg" id="rv6Svg" aria-hidden="true"></svg>
-      <article class="rv6-c" data-i="0">
-        <button class="rv6-w" type="button" aria-label="Client film 01"><img src="assets/img2/dining_w.jpg" srcset="assets/img2/dining_w_m.webp 1200w, assets/img2/dining_w.jpg 2000w" sizes="(max-aspect-ratio: 1/1) 92vw, 30vw" alt="" loading="lazy" decoding="async"><span class="k"><span>01</span><i class="sq" aria-hidden="true"></i><span>Film</span></span><span class="pl">Play<i class="sq" aria-hidden="true"></i></span></button>
-        <blockquote class="rv6-q"><svg class="qm" viewBox="0 0 41 24" aria-hidden="true"><path d="M4.69 0H20.5L10.38 24H0z M25.19 0H41L30.9 24H20.5z"/></svg><p>Client testimonial: two or three sentences in the client's own words will stand here once it is approved</p><footer><i class="ln" aria-hidden="true"></i><span>Client name</span><i class="sq" aria-hidden="true"></i><span>Project</span></footer></blockquote>
-      </article>
-      <article class="rv6-c" data-i="1">
-        <button class="rv6-w" type="button" aria-label="Client film 02"><img src="assets/cl/b_foyer.webp" srcset="assets/cl/b_foyer_m.webp 500w, assets/cl/b_foyer.webp 1000w" sizes="(max-aspect-ratio: 1/1) 92vw, 30vw" alt="" loading="lazy" decoding="async"><span class="k"><span>02</span><i class="sq" aria-hidden="true"></i><span>Film</span></span><span class="pl">Play<i class="sq" aria-hidden="true"></i></span></button>
-        <blockquote class="rv6-q"><svg class="qm" viewBox="0 0 41 24" aria-hidden="true"><path d="M4.69 0H20.5L10.38 24H0z M25.19 0H41L30.9 24H20.5z"/></svg><p>Client testimonial: two or three sentences in the client's own words will stand here once it is approved</p><footer><i class="ln" aria-hidden="true"></i><span>Client name</span><i class="sq" aria-hidden="true"></i><span>Project</span></footer></blockquote>
-      </article>
-      <article class="rv6-c" data-i="2">
-        <button class="rv6-w" type="button" aria-label="Client film 03"><img src="assets/img2/hall_w.jpg" srcset="assets/img2/hall_w_m.webp 1200w, assets/img2/hall_w.jpg 2000w" sizes="(max-aspect-ratio: 1/1) 92vw, 30vw" alt="" loading="lazy" decoding="async"><span class="k"><span>03</span><i class="sq" aria-hidden="true"></i><span>Film</span></span><span class="pl">Play<i class="sq" aria-hidden="true"></i></span></button>
-        <blockquote class="rv6-q"><svg class="qm" viewBox="0 0 41 24" aria-hidden="true"><path d="M4.69 0H20.5L10.38 24H0z M25.19 0H41L30.9 24H20.5z"/></svg><p>Client testimonial: two or three sentences in the client's own words will stand here once it is approved</p><footer><i class="ln" aria-hidden="true"></i><span>Client name</span><i class="sq" aria-hidden="true"></i><span>Project</span></footer></blockquote>
-      </article>
+<!-- r4 (the client's call, 11.12.2026: «не по скроллу… это как слайдер, стрелками»; whoever does not want the films scrolls on): the
+     clients' films are a slider with square arrows. The block is one screen and is not pinned. The quotes and names are still the
+     placeholders — every testimonial comes from CI. -->
+<section class="rv7" id="reviews" aria-roledescription="carousel" aria-label="The CI Experience, Told by Our Clients">
+  <div class="rv7-in">
+    <div class="rv7-l">
+      <h2 class="rv7-title">The CI Experience,<br>Told by Our Clients</h2>
+      <div class="rv7-qs">
+        <blockquote class="rv7-q on" data-i="0"><svg class="qm" viewBox="0 0 41 24" aria-hidden="true"><path d="M4.69 0H20.5L10.38 24H0z M25.19 0H41L30.9 24H20.5z"/></svg><p>Client testimonial: two or three sentences in the client's own words will stand here once it is approved</p><footer><span class="sqr"><span>Client name</span><span>Project</span></span></footer></blockquote>
+        <blockquote class="rv7-q" data-i="1"><svg class="qm" viewBox="0 0 41 24" aria-hidden="true"><path d="M4.69 0H20.5L10.38 24H0z M25.19 0H41L30.9 24H20.5z"/></svg><p>Client testimonial: two or three sentences in the client's own words will stand here once it is approved</p><footer><span class="sqr"><span>Client name</span><span>Project</span></span></footer></blockquote>
+        <blockquote class="rv7-q" data-i="2"><svg class="qm" viewBox="0 0 41 24" aria-hidden="true"><path d="M4.69 0H20.5L10.38 24H0z M25.19 0H41L30.9 24H20.5z"/></svg><p>Client testimonial: two or three sentences in the client's own words will stand here once it is approved</p><footer><span class="sqr"><span>Client name</span><span>Project</span></span></footer></blockquote>
+      </div>
+      <div class="rv7-ctl">
+        <button class="rv7-ar prev" type="button" aria-label="Previous film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="rv7-ar next" type="button" aria-label="Next film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <span class="rv7-n" aria-hidden="true"><b id="rv7N">01</b> / 03</span>
+      </div>
+    </div>
+    <div class="rv7-fs">
+        <button class="rv7-f on" type="button" data-i="0" aria-label="Client film 01"><img src="assets/r4/rv-0.webp" alt="" loading="lazy" decoding="async"><span class="k"><span class="sqr"><span>01</span><span>Film</span></span></span><span class="pl">Play<i class="sq" aria-hidden="true"></i></span></button>
+        <button class="rv7-f" type="button" data-i="1" aria-label="Client film 02"><img src="assets/r4/rv-1.webp" alt="" loading="lazy" decoding="async"><span class="k"><span class="sqr"><span>02</span><span>Film</span></span></span><span class="pl">Play<i class="sq" aria-hidden="true"></i></span></button>
+        <button class="rv7-f" type="button" data-i="2" aria-label="Client film 03"><img src="assets/r4/rv-2.webp" alt="" loading="lazy" decoding="async"><span class="k"><span class="sqr"><span>03</span><span>Film</span></span></span><span class="pl">Play<i class="sq" aria-hidden="true"></i></span></button>
     </div>
   </div>
 </section>
@@ -443,20 +450,18 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
 </section>
 
 <!-- ================================================================== 12 CTA · the bookend: back to the facade at night, and in through the same window (v8) -->
-<section class="ch ch-cta" id="cta">
-  <div class="ch-pin" id="ctPin">
-    <div class="ch-stage">
-      <div class="ct-gl" id="ctGl"><img class="ct-fb" src="assets/night/facade.jpg" srcset="assets/night/facade_m.webp 1200w, assets/night/facade.jpg 2851w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
-      <div class="ct-veil"></div>
-      <div class="ct-tx" id="ctTx">
-        <h2 class="ct-h">Your Next Chapter<br>Starts With a<br><span class="acc">Conversation</span></h2>
-        <div class="ct-side">
-          <p class="ch-lead ct-say">A better home begins with understanding <span class="t2">the life you want to build inside it</span></p>
-          <p class="ch-lead sub">Tell us what you're considering. We'll define what comes next</p>
-        <p class="ch-lead sub">CI Turnkey, CI Core, or CI Curated: a complete renovation, a design + build core, or a personal layer of interior design. To holistically create an impact on your life, our projects typically begin at $500K</p>
-          <a class="pill solid ch-pill" href="contact.html"><span class="dot"></span><span class="t lab">Begin Building Your Better Life</span></a>
-        </div>
-      </div>
+<!-- r4 (the client's call, 11.12.2026: «последний блок я бы тоже переделал… плюсом лагает»; «эту часть нужно очень сократить»): the
+     last block is one still screen — a photograph of CI's own lounge, the words, the button. No pin, no flight, no WebGL: nothing to lag. -->
+<section class="ct2" id="cta">
+  <div class="ct2-bg" aria-hidden="true"><img src="assets/r4/ct-bg.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="ct2-veil" aria-hidden="true"></div>
+  <div class="ct2-in">
+    <h2 class="ct2-h">Your Next Chapter<br>Starts With a<br><span class="acc">Conversation</span></h2>
+    <div class="ct2-side">
+      <p class="ct2-say">A better home begins with understanding <span class="t2">the life you want to build inside it</span></p>
+      <p class="ct2-p">Tell us what you're considering. We'll define what comes next</p>
+      <p class="ct2-p">CI Turnkey, CI Core, or CI Curated: a complete renovation, a design + build core, or a personal layer of interior design. To holistically create an impact on your life, our projects typically begin at $500K</p>
+      <a class="r3btn ct2-btn" href="contact.html"><span class="t">Build Your<br>Better Life</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
@@ -474,7 +479,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
     <nav class="ft-col"><span class="mono lab">Solutions</span><a href="solutions.html">All Solutions</a><a href="ci-turnkey.html">CI Turnkey</a><a href="ci-core.html">CI Core</a><a href="ci-curated.html">CI Curated</a><a href="ci-wellness.html">CI Wellness</a></nav>
     <nav class="ft-col"><span class="mono lab">Social</span><a href="https://www.instagram.com/cidesignbuild" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/cidesignbuild" target="_blank" rel="noopener">LinkedIn</a><a href="#">Pinterest</a><a href="https://www.facebook.com/cidesignbuild" target="_blank" rel="noopener">Facebook</a></nav>
   </div>
-  <p class="ft-big">Building You<br class="bm"> a Better Life</p>
+  <p class="ft-big no-typo">Building <br class="bm">You a Better Life</p>
   <svg class="ft-city" id="ftCity" viewBox="0 0 1600 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <div class="ft-bot mono"><span>CI DESIGN + BUILD</span><span class="sqr"><span>CHICAGO</span><span>SOUTH FLORIDA</span></span></div>
 </footer>
@@ -482,20 +487,22 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
 <div class="grain" aria-hidden="true"></div>
 <nav class="chap mono" id="chap" aria-label="Chapters">
   <a href="#hpin" data-ch="hpin"><span>01</span><span class="t">Home</span><i></i></a>
-  <a href="#philosophy" data-ch="philosophy"><span>02</span><span class="t">Philosophy</span><i></i></a>
-  <a href="#about" data-ch="about"><span>03</span><span class="t">About CI</span><i></i></a>
-  <a href="#suite" data-ch="suite"><span>04</span><span class="t">Solutions</span><i></i></a>
-  <a href="#process" data-ch="process"><span>05</span><span class="t">Process</span><i></i></a>
-  <a href="#projects" data-ch="projects"><span>06</span><span class="t">Projects</span><i></i></a>
-  <a href="#cta" data-ch="cta"><span>07</span><span class="t">Contact</span><i></i></a>
+  <a href="#difference" data-ch="difference"><span>02</span><span class="t">Turnkey</span><i></i></a>
+  <a href="#suite" data-ch="suite"><span>03</span><span class="t">Services</span><i></i></a>
+  <a href="#about" data-ch="about"><span>04</span><span class="t">About CI</span><i></i></a>
+  <a href="#projects" data-ch="projects"><span>05</span><span class="t">Projects</span><i></i></a>
+  <a href="#philosophy" data-ch="philosophy"><span>06</span><span class="t">Philosophy</span><i></i></a>
+  <a href="#process" data-ch="process"><span>07</span><span class="t">Process</span><i></i></a>
+  <a href="#cta" data-ch="cta"><span>08</span><span class="t">Contact</span><i></i></a>
 </nav>
 
-<script type="module" src="js/pre3d.js?v=beabdf29"></script>
-<script src="js/typo.js?v=beabdf29"></script>
-<script src="js/site.js?v=beabdf29"></script>
-<script src="js/chapters.js?v=beabdf29"></script>
-<script src="js/v10.js?v=beabdf29"></script>
-<script src="js/r3.js?v=beabdf29"></script>
-<script src="js/form.js?v=beabdf29"></script>
+<script type="module" src="js/pre3d.js?v=35956c24"></script>
+<script src="js/typo.js?v=35956c24"></script>
+<script src="js/site.js?v=35956c24"></script>
+<script src="js/chapters.js?v=35956c24"></script>
+<script src="js/v10.js?v=35956c24"></script>
+<script src="js/r3.js?v=35956c24"></script>
+<script src="js/r4.js?v=35956c24"></script>
+<script src="js/form.js?v=35956c24"></script>
 </body>
 </html>
