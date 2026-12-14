@@ -63,14 +63,15 @@
   /* ---------------------------------------------------------------- the logo: back to the first screen, without the film
      (the client's call 11.12). The page is long and pinned, so it does not ride back up: a short veil, the top, the veil off. */
   (function(){
-    var wm = document.querySelector('.hdr a.wm[href="#"]'); if (!wm) return;
+    var wms = document.querySelectorAll('.hdr a.wm[href="#"], .ch-ftr a.ft-logo[href="#"]'); if (!wms.length) return;   /* the header's mark and the footer's */
     var busy = false;
-    wm.addEventListener('click', function(e){
+    function home(e){
       e.preventDefault(); if (busy || window.scrollY < 4) return; busy = true;
       var v = document.createElement('div'); v.className = 'r4veil'; v.setAttribute('aria-hidden', 'true'); document.body.appendChild(v);
       v.getBoundingClientRect(); v.classList.add('on');
       setTimeout(function(){ window.scrollTo(0, 0);
         setTimeout(function(){ v.classList.remove('on'); setTimeout(function(){ if (v.parentNode) v.parentNode.removeChild(v); busy = false; }, 320); }, 120); }, 260);
-    });
+    }
+    Array.prototype.forEach.call(wms, function(a){ a.addEventListener('click', home); });
   })();
 })();
