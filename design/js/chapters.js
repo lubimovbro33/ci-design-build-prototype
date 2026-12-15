@@ -423,7 +423,7 @@
     var cA = mkC(0), cB = mkC(0), cS1 = mkC(-EX), cS2 = mkC(EX);
     var cQ = [0, 1, 2, 3].map(function(){ return el('rect', {x: -4, y: -4, width: 8, height: 8, 'class': 'cq', opacity: 0}, gC); });
     var obEl = sec.querySelector('#abOb');
-    var one = sec.querySelector('#abOne'), ows = one ? [].slice.call(one.querySelectorAll('.ws b')) : [], oneW = -1, IN = .14, wsBox = one && one.querySelector('.ws');
+    var one = sec.querySelector('#abOne'), ows = one ? [].slice.call(one.querySelectorAll('.ws b')) : [], oneW = -1, IN = .065, wsBox = one && one.querySelector('.ws');
     function oneFit(){}   /* the word sits on its own centred line now: nothing to measure */
     var LY = null, last = -1, OWN_DS = 1;
     var SOLO = 0, SA = IN + (1 - IN) * .817, ownN = sec.querySelector('#abOwnN');
@@ -510,12 +510,12 @@
       /* r3: the chapter opens on "One ___": the word changes with the scroll, then the old timeline runs from its start */
       /* r3 (her note 13.11 19:01: the words jumped — they changed on a threshold, by a timer). Now the change is scrubbed by the scroll:
          under "One" the line is a slot — the old word rolls up out of it while the next rolls in from below; stop the scroll and it stops. */
-      var t = clamp01(pi / IN), D = .13, oph = sec.querySelector('.ab-oph'), eph = sec.querySelector('.ab-eph'), A = [-1, .25, .56], B = [.25, .56, 9];
-      ows.forEach(function(b, i){ var e = sm(sg(t, A[i], A[i] + D)), x = sm(sg(t, B[i], B[i] + D)), key = e.toFixed(3) + '/' + x.toFixed(3);
-        if (b.__k === key) return; b.__k = key;
-        b.style.transform = 'translate(-50%,' + ((1 - e) * 1.05 - x * 1.05).toFixed(3) + 'em)'; b.style.opacity = (e * (1 - x)).toFixed(3);
-        if (!LITE){ var bl = ((1 - e) + x) * 5; b.style.filter = bl > .05 ? 'blur(' + bl.toFixed(2) + 'px)' : ''; } });
-      if (one){ var oo = 1 - sg(t, .9, 1); if (oph) oph.style.opacity = oo.toFixed(3); one.style.opacity = oo.toFixed(3); one.style.visibility = oo > 0 ? '' : 'hidden'; if (!LITE) one.style.filter = oo < 1 ? 'blur(' + ((1 - oo) * 6).toFixed(1) + 'px)' : ''; }
+      /* r4 (the user, 15.12 22:26: «мы сделали скролл, появился этот блок, текст сам меняется. Вот эти три фразы … Оно само меняется как
+         анимация, останавливается на третьей фразе, и мы можем скроллить ниже. Меняется довольно быстро, чтобы не нужно было постоянно
+         скроллить»; 22:27: «слово One не меняется»): the words roll by their own clock now (oneNear, below), not on the scroll — the roll
+         itself is the same soft one. The scroll only takes the whole line away at the end of its stretch, which is short now (IN). */
+      var t = clamp01(pi / IN), oph = sec.querySelector('.ab-oph'), eph = sec.querySelector('.ab-eph');
+      if (one){ var oo = 1 - sg(t, .62, 1); if (oph) oph.style.opacity = oo.toFixed(3); one.style.opacity = oo.toFixed(3); one.style.visibility = oo > 0 ? '' : 'hidden'; if (!LITE) one.style.filter = oo < 1 ? 'blur(' + ((1 - oo) * 6).toFixed(1) + 'px)' : ''; }
       /* r4 (client call): the five firms stand apart from the first frame (no «house → apart → together»): the chapter starts where they used to part */
       var p = lerp(.2, 1, sg(pi, IN, 1));
       if (eph) eph.style.opacity = sg(p, .83, .87).toFixed(3);
@@ -563,7 +563,32 @@
       dots.forEach(function(d, i){ d.style.opacity = sg(p, .83 + i * .014, .85 + i * .014).toFixed(3); });
       hat.forEach(function(h, i){ var w = f1(h.w * eo(sg(p, .87 + i * .018, .93 + i * .018))); if (h.cw !== w){ h.cw = w; h.e.setAttribute('width', w); } });
     }
-    return { sec: sec, pin: pin, update: update };
+    /* «One ___» by the clock: the first word is there as the block arrives; when the block holds the screen the clock starts — a word
+       stands for three quarters of a second, rolls to the next in half a second, and the third stays. Left by the top, the line is
+       wound back, so it plays again the next time the block arrives; reached from below, it simply shows the third word. */
+    var OT = [.75, 2], OR = .5, OEND = OT[1] + OR, oneK = {tau: reduced ? OEND : 0, on: false, raf: 0, lt: 0};
+    function oneDraw(){
+      var tau = oneK.tau;
+      ows.forEach(function(b, i){ var e = i ? sm(sg(tau, OT[i - 1], OT[i - 1] + OR)) : 1, x = i < 2 ? sm(sg(tau, OT[i], OT[i] + OR)) : 0, key = e.toFixed(3) + '/' + x.toFixed(3);
+        if (b.__k === key) return; b.__k = key;
+        b.style.transform = 'translate(-50%,' + ((1 - e) * 1.05 - x * 1.05).toFixed(3) + 'em)'; b.style.opacity = (e * (1 - x)).toFixed(3);
+        if (!LITE){ var bl = ((1 - e) + x) * 5; b.style.filter = bl > .05 ? 'blur(' + bl.toFixed(2) + 'px)' : ''; } });
+    }
+    function oneLoop(now){
+      oneK.raf = 0; if (!oneK.on) return;
+      oneK.tau = Math.min(OEND, oneK.tau + Math.min(.05, Math.max(0, (now - oneK.lt) / 1000))); oneK.lt = now; oneDraw();
+      if (oneK.tau < OEND) oneK.raf = requestAnimationFrame(oneLoop); else oneK.on = false;
+    }
+    function oneNear(v){
+      if (!v || !ows.length || reduced) return;
+      var r = pin.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.top > vh * .9){ if (oneK.tau || oneK.on){ oneK.tau = 0; oneK.on = false; oneDraw(); } return; }
+      if (oneK.on || oneK.tau >= OEND || r.top > vh * .12) return;
+      if (-r.top > Math.max(1, r.height - vh) * IN){ oneK.tau = OEND; oneDraw(); return; }   /* reached from below, or the page was opened further down */
+      oneK.on = true; oneK.lt = performance.now(); if (!oneK.raf) oneK.raf = requestAnimationFrame(oneLoop);
+    }
+    oneDraw();
+    return { sec: sec, pin: pin, update: update, near: oneNear };
   }
 
   /* ================================================================== 04 PROJECTS · lit windows in a facade drawing; each opens into its home */
@@ -913,7 +938,12 @@
       if (!narrow) rows.forEach(function(r, i){ var u = W / 1920, w = Math.max(220, 330 * u), x, y, side;
         if (i < 4){ var z = ZS[i], left = i % 2 === 0, e = left ? pr(XS[0] - EXT - .32, 0, z) : pr(XS[4] + EXT, 0, z);
           x = left ? e[0] - 30 * Math.max(u, .75) - w : e[0] + 26 * Math.max(u, .75); y = e[1]; side = left ? 'l' : 'r'; }
-        else { var b5 = pr(XS[4], 0, ZS[0] - EXT - .32); x = b5[0] + 30 * Math.max(u, .75); y = b5[1]; side = 'r'; }   /* the fifth beside its own bubble, top right */
+        /* the fifth has no lettered axis of its own. It stood on the row of the numbered bubbles, right beside bubble 5. r4 (the user,
+           15.12 22:38: «пятый пункт должен быть наравне с пунктом 2 и пунктом 4 … по сетке начинаться с той же линии, где и остальные
+           пункты справа»; 22:39: «некрасиво, когда вопрос пункта номер 5 стоит рядом с линией 5, которая от чертежа идет … расположить
+           таким образом, чтобы оно не стояло рядом»): it stands in the right column, on the same vertical as the second and the
+           fourth, one row under the fourth — away from the bubbles' row */
+        else { var b5 = pr(XS[4] + EXT, 0, ZS[3] + 1); x = b5[0] + 26 * Math.max(u, .75); y = b5[1]; side = 'r'; }
         if (r.__s !== side){ r.__s = side; r.classList.toggle('l', side === 'l'); r.classList.toggle('c', side === 'c'); }
         r.style.transform = 'translate(' + f1(x) + 'px,' + f1(y) + 'px) translateY(-50%)';
         r.style.opacity = (+r.style.opacity * qo).toFixed(3); });
@@ -923,7 +953,10 @@
          а эти цифры и буквы в кружочках должны быть серыми на заднем фоне»): as the last words come the frame's lines go to full white
          (--fin, css/r4.css) and the bubbles step back to grey */
       var fin = sg(p, .86, .9), fk = fin.toFixed(3); if (svg.__fin !== fk){ svg.__fin = fk; svg.style.setProperty('--fin', fk); }
-      var xa = XS[0] - EXT, xb = XS[4] + EXT, za = ZS[0] - EXT, zb = ZS[3] + EXT, bs = narrow ? ' scale(.72)' : '', bf = 1 - .64 * fin;   /* polish: the bubble labels are text: they stay full — until the last screen */
+      var xa = XS[0] - EXT, xb = XS[4] + EXT, za = ZS[0] - EXT, zb = ZS[3] + EXT, bs = narrow ? ' scale(.72)' : '', bf = 1 - .64 * sg(p, .66, .72);
+      /* the bubble labels are text: they stay full while the plan is drawn. r4 (the user, 15.12 22:40: «где числа в кружке, они уже на этом
+         этапе должны быть серыми … когда их начинают перекрывать линии, они уже должны становиться серыми, потому что иначе выглядит
+         очень грязно»): they step back to grey as the footings come, before the first column rises through them — not only on the last screen */
       XS.forEach(function(x, i){ var a = Q0 + i * QD, k = eo(sg(p, a + .01, a + QT)); axN[i].setAttribute('d', k > 0 ? part([x, 0, za], [x, 0, zb], k) : '');
         var b = pr(x, 0, za - .32); bN[i].setAttribute('transform', 'translate(' + f1(b[0]) + ' ' + f1(b[1]) + ')' + bs); bN[i].style.opacity = (sg(p, a + QT * .7, a + QT) * bf).toFixed(3); });
       ZS.forEach(function(z, i){ var a = Q0 + i * QD + .02, k = eo(sg(p, a + .01, a + QT)); axL[i].setAttribute('d', k > 0 ? part([xa, 0, z], [xb, 0, z], k) : '');
