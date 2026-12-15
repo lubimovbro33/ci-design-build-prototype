@@ -108,23 +108,55 @@ body.ab3 .hdr{opacity:1}
 /* ---------- 06 "Yours" on the photograph, where the homepage's hero title stands */
 .sc .p-yours{left:calc(421 * var(--u));bottom:max(calc(50 * var(--u)), 58px);color:#FFFFFF}
 
-/* ---------- 07 the people under the roof: portrait cards that turn to their story */
-.tm{position:absolute;left:0;top:0;display:flex;gap:calc(25 * var(--u));visibility:hidden;pointer-events:auto;will-change:transform,opacity}
-.tc{position:relative;flex:none;width:calc(285 * var(--u));height:calc(380 * var(--u));perspective:1400px;outline:none;cursor:none}
-.tc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.16,1,.3,1)}
-.tc-f, .tc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-sizing:border-box;padding:calc(25 * var(--u))}
-.tc-f{background:#1D1D1D;color:#FFFFFF;display:flex;flex-direction:column;justify-content:flex-end}
-.tc-f .tc-ph{position:absolute;left:0;right:0;top:42%;text-align:center}
-.tc-nm b, .tc-b b{display:block;font-family:var(--fx);font-weight:400;font-size:max(15px, calc(26 * var(--u)));line-height:1;letter-spacing:-.077em;text-transform:uppercase}
-.tc-nm .lab3{display:block;margin-top:calc(12 * var(--u))}
-.tc-b{background:#FFFFFF;color:#000;transform:rotateY(180deg)}
-.tc-b p{margin:calc(25 * var(--u)) 0 0;font-family:var(--fz);font-weight:400;font-size:var(--t-run);line-height:1.15;letter-spacing:-.05em;color:#000}
-.tc-b .ph{background:rgba(0,0,0,.08)}
-.tc-b .sqd{position:absolute;right:calc(8 * var(--u));top:calc(8 * var(--u));width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));background:#000}
-@media (hover:hover){ .tc:hover .tc-in, .tc:focus-visible .tc-in{transform:rotateY(180deg)} }
-.tc.flip .tc-in{transform:rotateY(180deg)}
-/* the row steps: every second card stands half a step lower (never a row of identical blocks) */
-.tc:nth-child(even){margin-top:calc(50 * var(--u))}
+/* ---------- 07 the people (15.12.2026, the client's reference yodezeen.com/about · team): a grid of portraits in one tone with air between
+   them, the name and the title under each; two rows of six. The portrait takes its colour under the pointer; a press opens the biography */
+#phTeam img{filter:contrast(1.03) brightness(.84)}
+#phTeam::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg, rgba(0,0,0,.34) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 52%, rgba(0,0,0,.62) 100%);pointer-events:none}
+.tg{position:absolute;left:0;right:0;top:calc(50% - 350 * var(--u));display:flex;flex-direction:column;align-items:center;row-gap:calc(40 * var(--u));visibility:hidden;pointer-events:none}
+.tg-p{display:grid;grid-template-columns:repeat(6, calc(225 * var(--u)));column-gap:calc(78 * var(--u));align-items:start}
+.tg-c{display:block;margin:0;padding:0;border:0;background:none;color:#FFFFFF;text-align:left;font:inherit;cursor:none;outline:none;visibility:hidden;pointer-events:auto;will-change:opacity,transform;-webkit-tap-highlight-color:transparent}
+.tg-ph{display:block;position:relative;aspect-ratio:3 / 4;overflow:hidden;background:#1D1D1D}
+.tg-ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05) brightness(.95);transition:filter .7s cubic-bezier(.16,1,.3,1), transform 1.4s cubic-bezier(.16,1,.3,1)}
+.tg-n{display:block;margin-top:calc(14 * var(--u));font-family:var(--fx);font-weight:400;font-size:max(11px, calc(20 * var(--u)));line-height:1;letter-spacing:-.04em;text-transform:uppercase}
+.ab3 .tg-r{display:block;margin-top:calc(7 * var(--u));font-size:max(8px, calc(12 * var(--u)));line-height:1.2;color:#96A8BF}
+.tg-r .sqr{--sw:max(4px, calc(6 * var(--u)));--sg:calc(7 * var(--u))}
+@media (hover:hover){ .tg-c:hover .tg-ph img{filter:none;transform:scale(1.04)} }
+.tg-c:focus-visible .tg-ph{outline:1px solid #FFFFFF;outline-offset:3px} .tg-c:focus-visible .tg-ph img{filter:none}
+@media (max-aspect-ratio: 1/1){
+  /* a phone: three in a row, the two rows of six stand in one place and follow one another as the page is scrolled */
+  .tg{left:var(--m, 20px);right:var(--m, 20px);top:calc(var(--hdr, 64px) + 20px + 8vw + 26px);display:block}
+  .tg-p{grid-template-columns:repeat(3, minmax(0, 1fr));column-gap:10px;row-gap:18px}
+  .tg-p + .tg-p{position:absolute;left:0;right:0;top:0}
+  .tg-n{margin-top:8px;font-size:clamp(10px, 2.9vw, 20px)} .ab3 .tg-r{margin-top:4px;font-size:clamp(8px, 2.2vw, 14px)}
+}
+
+/* the biography: a sheet over the page — the whole photograph in colour on the left, the name, the title and the client's text beside it */
+.tb{position:fixed;left:0;top:0;width:100%;height:100%;z-index:9400;display:flex;background:#000;color:#FFFFFF;opacity:0;visibility:hidden;cursor:auto;transition:opacity .5s cubic-bezier(.16,1,.3,1), visibility 0s .5s}
+.tb *{cursor:auto} .tb button{cursor:pointer}
+html.tb-open .tb{opacity:1;visibility:visible;transition:opacity .5s cubic-bezier(.16,1,.3,1)}
+html.tb-open, html.tb-open body{overflow:hidden}
+.tb-ph{flex:none;position:relative;height:100%;aspect-ratio:2 / 3;max-width:46%;overflow:hidden;background:#1D1D1D}
+.tb-ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;transition:opacity .5s}
+.tb-ph img.ld{opacity:0}
+.tb-tx{flex:1;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(150 * var(--u)) calc(150 * var(--u)) max(calc(50 * var(--u)), 28px) calc(100 * var(--u));overflow-y:auto;overscroll-behavior:contain}
+.ab3 .tb-k{color:#96A8BF}
+.tb-n{margin-top:calc(25 * var(--u))!important}
+.tb-r{display:block;margin-top:calc(18 * var(--u))}
+.tb-b{margin:calc(50 * var(--u)) 0 0;max-width:calc(660 * var(--u));font-family:var(--fz);font-weight:400;font-size:var(--t-run);line-height:1.3;letter-spacing:-.04em;color:#FFFFFF;text-wrap:pretty}
+.tb-nav{display:flex;gap:calc(12 * var(--u));margin-top:calc(50 * var(--u))}
+.tb-nav button{margin:0;padding:calc(16 * var(--u)) calc(22 * var(--u));min-height:40px;background:none;border:1px solid rgba(255,255,255,.3);color:#FFFFFF;font-family:var(--fx);font-weight:400;font-size:max(10px, calc(14 * var(--u)));line-height:1;text-transform:uppercase;transition:background-color .3s, color .3s}
+.tb-nav button:hover, .tb-nav button:focus-visible{background:#FFFFFF;color:#000;outline:none}
+.tb-x{position:absolute;right:calc(24 * var(--u));top:calc(24 * var(--u));z-index:2;width:max(44px, calc(78 * var(--u)));height:max(44px, calc(78 * var(--u)));background:none;border:1px solid rgba(255,255,255,.3);padding:0;transition:background-color .3s}
+.tb-x i{position:absolute;left:50%;top:50%;width:42%;height:1.5px;margin:-.75px 0 0 -21%;background:#FFFFFF;transform:rotate(45deg);transition:background-color .3s}
+.tb-x i + i{transform:rotate(-45deg)}
+.tb-x:hover, .tb-x:focus-visible{background:#FFFFFF;outline:none} .tb-x:hover i, .tb-x:focus-visible i{background:#000}
+@media (max-aspect-ratio: 1/1){
+  .tb{display:block;overflow-y:auto;overscroll-behavior:contain}
+  .tb-ph{height:auto;width:100%;max-width:none;aspect-ratio:4 / 5}
+  .tb-tx{display:block;overflow:visible;padding:28px var(--m, 20px) 48px}
+  .tb-n{margin-top:14px!important} .tb-r{margin-top:12px} .tb-b{margin-top:28px;max-width:none} .tb-nav{margin-top:32px;gap:8px}
+  .tb-x{right:var(--m, 20px);top:20px;background:rgba(0,0,0,.45)}
+}
 
 /* ---------- 08 the figure, as the homepage's "40%" */
 .sc .p-x20{left:80%;bottom:calc(50% - var(--lo, 0px) + 50 * var(--u))}
@@ -169,5 +201,3 @@ body.ab3 .ch-ftr{position:relative;z-index:5;background:#000}
   .sc[data-id="a-principles"] .p-tcs{top:calc(var(--hdr, 64px) + 20px + 17.4vw);bottom:auto}   /* 09: under the two lines of the title — the foot belongs to the tower */
 }
 
-/* the team (15.11): the portraits of the current site, in one tone; the name stands under the picture */
-.tc-img{position:absolute;left:0;top:0;width:100%;height:calc(100% - 130 * var(--u));object-fit:cover;object-position:50% 16%;display:block;filter:grayscale(1) contrast(1.05) brightness(.92)}
