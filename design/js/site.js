@@ -315,7 +315,7 @@
        with square ends. Everything is a pure function of s (scrolling back plays it backwards). */
   var hpin = $('hpin'), story = $('story'), stBg = $('stBg'), stLay = $('stLay'), sqC = $('sqC'), sqL = $('sqL'), sqR = $('sqR'),
       hdL = $('hdL'), hdR = $('hdR'), ldL = $('ldL'), ldR = $('ldR'), ldqL = $('ldqL'), ldqR = $('ldqR'),
-      phs = [$('ph0'), $('ph1'), $('ph2')], stTk = $('stTk'), pts = [$('pt0'), $('pt1'), $('pt2')], stSlog = $('stSlog'), stTkl = $('stTkl');
+      phs = [$('ph0'), $('ph1'), $('ph2')], stTk = $('stTk'), pts = [$('pt0'), $('pt1'), $('pt2')], stSlog = $('stSlog');
   var ST = {on:false, s:-1, push:0, R:null, words:[], lay:[], ld:[]}, S_END = 8.4;   /* r4 (client call, Dec 2026): the three squares come at once and merge in one move — 2.2 screens less scroll */
   var NS = 'http://www.w3.org/2000/svg';
   function sg(s, a, b){ return clamp01((s - a) / (b - a)); }
@@ -442,9 +442,15 @@
     var a = czz * sc, b = szz * cxx * sc, c = -szz * sc, d = czz * cxx * sc;
     var hs = S / 2, corners = [[-hs, -hs], [hs, -hs], [hs, hs], [-hs, hs]], ext = [];
     var labQ = sg(sL, 6.3, 6.7);
+    /* r4, 15.12.2026 (the user: «абсолютно нелогично, что… сразу же в карточке писалось "This is Turnkey", и потом опять пишется вот
+       тут слева "This is Turnkey" так крупно… полностью убрать этот текст слева и поменять композицию описания»). The words at the
+       left are gone: the square has just said them. The stack and its three lines are now one group in the middle of the screen —
+       as the square splits into layers it moves left by half of the lines' width; the lines are wider and set larger (css/r4.css). */
+    var m = Math.max(20, Math.min(48, vw * .035)), uu = Math.min(vw / 1920, vh / 1080), gp = 26 * uu;
+    var wP = horiz ? Math.max(180, Math.min(560 * uu, vw - 2 * m - S * Math.SQRT2 * .72 - 71 - gp)) : 0, shx = horiz ? (71 + gp + wP) / 2 * isoE : 0;
     stLay.style.opacity = isoE > 0 ? 1 : 0;
     for (var i = 0; i < 3; i++) {
-      var L = ST.lay[i], h = (1 - i) * D, ox = cx, oy = cy - h * sxx * sc;
+      var L = ST.lay[i], h = (1 - i) * D, ox = cx - shx, oy = cy - h * sxx * sc;
       var ptsL = corners.map(function(q){ return [a * q[0] + c * q[1] + ox, b * q[0] + d * q[1] + oy]; });
       L.path.setAttribute('d', 'M' + ptsL.map(function(q){ return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L') + 'Z');
       L.tg.setAttribute('transform', 'matrix(' + [a, b, c, d, ox, oy].map(function(v){ return v.toFixed(4); }).join(' ') + ')');
@@ -455,13 +461,11 @@
       ptsL.forEach(function(q){ if (q[0] < lft[0]) lft = q; if (q[0] > rgt[0]) rgt = q; });
       ext[i] = {l:lft, r:rgt};
     }
-    var m = Math.max(20, Math.min(48, vw * .035));
     /* r4 (the client's call, 11.12.2026: a line ran from «Support how you feel» to «One integrated team…» — «непонятно, к чему оно
        повязано»). The three lines no longer hang on a layer each: one leader leaves the stack as a whole and carries all three, in a
-       column at the right; «This is turnkey» stays at the left. Three wishes, one stack: this is turnkey, and turnkey is these three. */
+       column at the right. */
     if (horiz) {
-      var uu = Math.min(vw / 1920, vh / 1080), hx = S / 2 * Math.SQRT2 * .72, xF = cx + hx + 64, gp = 26 * uu;
-      var wP = Math.max(180, Math.min(440 * uu, vw - m - xF - 7 - gp)), key = vw + '|' + vh + '|' + (document.fonts ? document.fonts.status : '');
+      var key = vw + '|' + vh + '|' + (document.fonts ? document.fonts.status : '');
       if (ST.pk !== key) { ST.pk = key; ST.pH = pts.map(function(P){ P.style.width = wP + 'px'; return P.offsetHeight; }); }
       var gy = 40 * uu, tot = ST.pH[0] + ST.pH[1] + ST.pH[2] + 2 * gy, yy = cy - tot / 2, ys = [];
       for (var i3 = 0; i3 < 3; i3++) { ys[i3] = yy + ST.pH[i3] / 2; yy += ST.pH[i3] + gy; }
@@ -478,13 +482,7 @@
         P.style.width = wP + 'px'; P.style.left = (x1 + 7 + gp) + 'px'; P.style.top = ys[i2] + 'px';
         P.style.opacity = tq; P.style.transform = 'translateY(calc(-50% + ' + ((1 - tq) * 14).toFixed(1) + 'px))';
       }
-      if (stTkl) {
-        var eL = ext[1].l, kq = eo(sg(sL, 6.45, 6.9));
-        stTkl.style.left = m + 'px'; stTkl.style.width = Math.max(0, eL[0] - 64 - gp - m) + 'px'; stTkl.style.top = cy + 'px';
-        stTkl.style.opacity = kq; stTkl.style.transform = 'translateY(calc(-50% + ' + ((1 - kq) * 14).toFixed(1) + 'px))';
-      }
     } else {
-      if (stTkl) stTkl.style.opacity = 0;
       for (var i2 = 0; i2 < 3; i2++) {
         var tq = eo(sg(sL, 6.75 + i2 * .15, 7.15 + i2 * .15)), P = pts[i2], LD = ST.ld[i2];
         LD.l.style.opacity = LD.q.style.opacity = 0;

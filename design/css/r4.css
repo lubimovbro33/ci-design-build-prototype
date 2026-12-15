@@ -29,13 +29,13 @@
 /* ---------- the story: the words of the squares are larger; on the layers' screen the three lines are larger and stand in one column.
    The photographs of this block (one in each square and a dimmed one behind them — the client's call, 11.12) are taken off again:
    the user, 14.12: «уберём фотки со второго блока». The squares stand on black, as on the approved page. */
-.story .st-ph p{font-size:max(15px, calc(var(--S) * .08))!important;line-height:.95!important}
-.story .st-tk p{font-size:max(26px, calc(var(--S) * .15))!important}
-.story .st-part p{font-size:max(15px, calc(26 * var(--u)))!important;line-height:1.12!important}
-.story .st-tkl{position:absolute;box-sizing:border-box;opacity:0;text-align:right}
-.story .st-tkl .lab{display:block;margin:0 0 calc(18 * var(--u))}
-.story .st-tkl p{margin:0;font-family:var(--fx);font-weight:400;font-size:max(28px, calc(76 * var(--u)));line-height:.88;letter-spacing:-.04em;text-transform:uppercase;color:#FFFFFF}
-.story .st-tkl .amber{color:#96A8BF}
+.story .st-ph p{font-size:max(15px, calc(var(--S) * .08))!important;line-height:.95!important;margin-bottom:calc(var(--S) * -.0067)!important}   /* 15.12: the letters' feet stand one field from the square's foot, as their left edge does from its side (the line box left 3 px more) */
+.story .st-tk p{font-size:max(24px, calc(var(--S) * .1418))!important;margin-bottom:calc(var(--S) * -.0094)!important}   /* 15.12 (the user: «слово turnkey слишком впивается справа в край… одинаковые поля… справа, слева, сверху и снизу»): at .15 the word ran into the right field; at .1418 it ends where the field begins, as the words of the three squares do */
+.story .st-part p{font-size:max(15px, calc(30 * var(--u)))!important;line-height:1.12!important}   /* 15.12: the three lines stand alone beside the layers now — larger, in a wider column */
+
+/* ---------- Turnkey (The CI Difference), phones: the title of the opening is one line of 17 letters; at 11vw it was wider than the
+   screen and lost its last letters at the right edge (so on the approved page too). 15.12: it fits, with the page's side fields. */
+@media (max-aspect-ratio: 1/1), (max-width:900px){ html body .df2-nx-ttl.t111{font-size:min(11vw, calc((100vw - 40px) / 10.8))!important} }
 
 /* ---------- Services (was «Choose the Level of Support»; the client's call, 11.12): a block that says at once it is the services —
    a large «Our Services» with the old title as the small line under it (nothing animates apart); the layers are plain sheets, smaller,
