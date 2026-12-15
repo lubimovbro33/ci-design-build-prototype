@@ -183,7 +183,8 @@ html body .hdr .cta-blk .t{left:calc(max(44px, calc(78 * var(--u))) / 2 - .99em)
 #about .ab-mt{margin:0}
 .ab-oph,.ab-eph{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;overflow:hidden}
 .ab-oph img,.ab-eph img{width:100%;height:100%;object-fit:cover;filter:brightness(.38) saturate(.9)}
-.ab-eph img{filter:brightness(.3) saturate(.85)}
+.ab-eph img{filter:brightness(.66) saturate(.9);object-position:50% 58%}
+.ab-eph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(8,9,10,.6) 0%, rgba(8,9,10,.28) 40%, rgba(8,9,10,0) 66%, rgba(8,9,10,.2) 100%), linear-gradient(0deg, rgba(8,9,10,.74) 0%, rgba(8,9,10,.22) 44%, rgba(8,9,10,0) 70%, rgba(8,9,10,.36) 100%)}
 #about .ch-t{z-index:2}
 #about .ab-one{z-index:3}
 #about .ab-ob{display:none!important}
@@ -197,23 +198,34 @@ html body .hdr .cta-blk .t{left:calc(max(44px, calc(78 * var(--u))) / 2 - .99em)
   #about .ab-say.ab-s2{margin-top:0!important;width:calc(560 * var(--u))!important}
   #about .ab-say.ab-s1{margin-top:0!important}
   #about .ab-say.ab-s3{font-size:max(15px, calc(27 * var(--u)))!important;line-height:1.12!important;width:calc(540 * var(--u))!important}
-  /* the closing screen: the second saving at the left, the statement and its two texts at the right */
-  #about .r4own .ow-l{position:absolute;left:calc(48 * var(--u));top:calc(50vh - 150 * var(--u));width:calc(600 * var(--u))}
-  #about .r4own .ow-k{color:#96A8BF!important;margin:0 0 calc(26 * var(--u))!important}
-  #about .r4own .ow-n{font-size:max(26px, calc(66 * var(--u)))!important}
-  #about .r4own .ow-s{margin:calc(34 * var(--u)) 0 0!important;text-transform:uppercase;font-family:var(--fx)!important;font-size:max(11px, calc(18 * var(--u)))!important;letter-spacing:-.02em!important}
-  #about .r4own .oa{left:calc(760 * var(--u))!important;right:auto!important;top:calc(50vh - 150 * var(--u))!important;transform:none!important;text-align:left!important;font-size:max(26px, calc(66 * var(--u)))!important;line-height:.9!important}
-  #about .r4own .oc{left:calc(760 * var(--u))!important}
-  #about .r4own .od{left:calc(1200 * var(--u))!important}
-  #about .r4own::before{content:"";position:absolute;left:calc(700 * var(--u));top:calc(50vh - 150 * var(--u));width:1px;height:calc(260 * var(--u));background:rgba(255,255,255,.3)}
+  /* the closing screen (the user, 15.12: «расположение текста, размер текстов, иерархию, композицию изменить и картинку на фон
+     вставить, которой еще не было»). One thought leads: «You stay involved…», 100 units, from the left edge at the foot of the
+     screen, its middle line stepped in by two columns. The second saving is a small block at the top: a label, one line of 34,
+     a line of capitals. A hairline; the two texts under it, the button at the right. --bt the screen's foot, --tx the texts' height */
+  #about .r4own{--bt:max(calc(50 * var(--u)), 58px);--tx:calc(4.6 * var(--t-run))}
+  #about .r4own .ow-l{position:absolute;left:calc(48 * var(--u));top:calc(155 * var(--u));width:calc(700 * var(--u))}
+  #about .r4own .ow-k, #about .r4own .ow-s{font-family:var(--fx)!important;font-size:max(10px, calc(14 * var(--u)))!important;line-height:1.136!important;letter-spacing:0!important;text-transform:uppercase!important}
+  #about .r4own .ow-k{color:#96A8BF!important;margin:0 0 calc(22 * var(--u))!important}
+  #about .r4own .ow-s{margin:calc(24 * var(--u)) 0 0!important}
+  #about .r4own .oa{left:calc(48 * var(--u))!important;right:auto!important;top:auto!important;bottom:calc(var(--bt) + var(--tx) + 76 * var(--u))!important;transform:none!important;text-align:left!important;font-size:max(30px, calc(96 * var(--u)))!important;line-height:.86!important;letter-spacing:-.035em!important;white-space:nowrap!important}
+  #about .r4own .oa > span{display:block}
+  #about .r4own .oa > span:nth-child(2){padding-left:calc(304 * var(--u))}
+  #about .r4own .ow-hr{position:absolute;left:calc(48 * var(--u));right:calc(50 * var(--u));bottom:calc(var(--bt) + var(--tx) + 34 * var(--u));height:1px;background:rgba(255,255,255,.4);transform-origin:0 50%;transform:scaleX(var(--kin, 0));opacity:calc(1 - var(--kout, 0))}
 }
 @media (max-aspect-ratio: 1/1){
   /* the model's name stands at the top of the stage (both models in the same place), the drawing under it, the text at the bottom */
   #about .ch-t > .r3p.ab-tt{bottom:auto!important;top:calc(var(--hdr) + 22px)!important;background:none!important;padding:0!important}
   #about .ab-dis .dt{letter-spacing:.01em}
-  #about .r4own .ow-l{margin-bottom:22px}
-  #about .r4own .ow-k{color:#96A8BF!important;margin:0 0 10px!important}
-  #about .r4own .ow-s{margin:12px 0 0!important}
+  /* the closing screen on a phone: the second saving at the top, small; the large line and the two texts at the foot */
+  #about .ch-t > .r4own{top:calc(var(--hdr) + 26px)!important;bottom:60px!important;height:auto!important;align-self:stretch!important;justify-content:flex-start!important}
+  #about .r4own .ow-l{margin-bottom:auto!important}
+  #about .r4own .ow-k, #about .r4own .ow-s{font-family:var(--fx)!important;font-size:10px!important;line-height:1.136!important;letter-spacing:0!important;text-transform:uppercase!important}
+  #about .r4own .ow-k{color:#96A8BF!important;margin:0 0 12px!important}
+  #about .r4own .ow-s{margin:14px 0 0!important}
+  #about .r4own .oa{margin:0!important;font-size:min(7.3vw, 40px)!important;line-height:.88!important;letter-spacing:-.03em!important;white-space:nowrap!important}
+  #about .r4own .oa > span{display:block}
+  #about .r4own .ow-hr{display:block;height:1px;margin:18px 0 6px;background:rgba(255,255,255,.4);transform-origin:0 50%;transform:scaleX(var(--kin, 0))}
+  .ab-eph img{object-position:50% 50%}
 }
 
 /* ---------- Approach: no pause at the start; «We begin with questions» stays at the side while the questions draw the plan;
@@ -259,12 +271,16 @@ html body .hdr .cta-blk .t{left:calc(max(44px, calc(78 * var(--u))) / 2 - .99em)
 .pr8-s.in .pr8-ph{clip-path:inset(0);transition:clip-path 1s var(--e-out) .32s}
 .pr8-s.in .pr8-ph img{transform:none;transition:transform 1.6s var(--e-out) .32s}
 .pr8-s.in .pr8-tx{opacity:1;transform:none;transition:opacity .7s ease .66s,transform .9s var(--e-out) .66s}
-/* the last words: over the line's free end, where the square stops */
-.pr8-end{position:absolute;left:0;bottom:calc(100% - var(--y) + var(--sg));opacity:0;transform:translateY(calc(18 * var(--u)));transition:opacity .7s ease,transform .9s var(--e-out)}
-.pr8-end.in{opacity:1;transform:none}
-.pr8-cap{display:block;margin-bottom:calc(26 * var(--u));color:#96A8BF;font-size:max(9px, calc(13 * var(--u)));letter-spacing:.06em;white-space:nowrap}
-.pr8-end .r{display:block;font-family:var(--fx);font-weight:400;font-size:max(13px, calc(24 * var(--u)));line-height:1;letter-spacing:-.02em;text-transform:uppercase;color:#96A8BF;white-space:nowrap}
-.pr8-end b{display:block;margin-top:calc(16 * var(--u));font-family:var(--fx);font-weight:400;font-size:max(28px, calc(84 * var(--u)));line-height:.9;letter-spacing:-.05em;text-transform:uppercase;color:#FFFFFF;white-space:nowrap}
+/* the last words (the user, 15.12: not on the process's line, and not as one more thing hanging from it): the line has ended at
+   the sixth step and left the screen; the words stand alone in the middle, large, each line rising from its own edge */
+.pr8-end{position:absolute;left:0;right:0;top:var(--y);z-index:4;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+.pr8-end .r{display:block;font-family:var(--fx);font-weight:400;font-size:max(12px, calc(22 * var(--u)));line-height:1;letter-spacing:-.02em;text-transform:uppercase;color:#96A8BF;white-space:nowrap;opacity:0;transform:translateY(calc(14 * var(--u)));transition:opacity .4s ease,transform .5s var(--e-out)}
+.pr8-end b{display:block;margin-top:calc(34 * var(--u));font-family:var(--fx);font-weight:400;font-size:max(30px, calc(128 * var(--u)));line-height:.88;letter-spacing:-.05em;text-transform:uppercase;color:#FFFFFF;white-space:nowrap}
+.pr8-end b span{display:block;overflow:hidden;padding:.04em .06em 0}
+.pr8-end b i{display:block;font-style:normal;transform:translateY(104%);transition:transform .5s var(--e-out)}
+.pr8-end.in .r{opacity:1;transform:none;transition:opacity .8s ease .1s,transform 1s var(--e-out) .1s}
+.pr8-end.in b i{transform:none;transition:transform 1.1s var(--e-out) .2s}
+.pr8-end.in b span + span i{transition-delay:.32s}
 .pr8-sq{position:absolute;left:0;top:0;z-index:5;width:max(7px, calc(12 * var(--u)));height:max(7px, calc(12 * var(--u)));margin:calc(max(7px, 12 * var(--u)) / -2) 0 0 calc(max(7px, 12 * var(--u)) / -2);background:#FFFFFF;opacity:0;pointer-events:none;will-change:transform}
 @media (max-aspect-ratio: 1/1){
   /* phones: the same line; a picture stands over it, its words under it; the title over the line, its sentence under */
@@ -279,8 +295,7 @@ html body .hdr .cta-blk .t{left:calc(max(44px, calc(78 * var(--u))) / 2 - .99em)
   .pr8-ph{position:absolute;left:0;bottom:var(--sg);width:var(--pw)}
   .pr8-tx{position:absolute;left:0;top:var(--sg);width:var(--pw)}
   .pr8-n{font-size:10px} .pr8-nm{margin-top:8px;font-size:22px} .pr8-d{margin-top:10px;font-size:14px;letter-spacing:-.03em}
-  .pr8-end{bottom:calc(100% - var(--y) + 26px)}
-  .pr8-cap{margin-bottom:14px;font-size:9px} .pr8-end .r{font-size:13px} .pr8-end b{margin-top:10px;font-size:min(9.4vw, 40px)}
+  .pr8-end{top:50%} .pr8-end .r{font-size:12px} .pr8-end b{margin-top:18px;font-size:min(8.3vw, 44px)}
   .pr8-sq{width:9px;height:9px;margin:-4.5px 0 0 -4.5px}
 }
 /* no motion asked: no pin and no knot — the line lies straight, the row is there whole and is moved by hand (a sideways scroll) */
@@ -288,6 +303,7 @@ html body .hdr .cta-blk .t{left:calc(max(44px, calc(78 * var(--u))) / 2 - .99em)
   .pr8-pin{height:auto!important} .pr8-stage{position:relative;overflow-x:auto;overflow-y:hidden}
   .pr8-t1, .pr8-cv, .pr8-sq{display:none}
   .pr8-strip{opacity:1!important;visibility:visible!important;transform:none!important}
+  .pr8-end{right:auto;align-items:flex-start;text-align:left} .pr8-end b{font-size:max(28px, calc(84 * var(--u)))}
 }
 
 /* ---------- Approach, the last screen («Personalized is not a finish / It is the CI process»). The user, 15.12 22:08: «На этом этапе

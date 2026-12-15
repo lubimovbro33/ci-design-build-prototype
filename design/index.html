@@ -10,7 +10,7 @@
 <!-- the 3D intro starts sooner (user 09.11 "we still wait half a second or a second"): the import map comes first, the whole
      module graph is fetched in parallel instead of three waves, and the intro's textures start with the HTML instead of after three.js -->
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
-<link rel="modulepreload" href="js/pre3d.js?v=477bcdf3">
+<link rel="modulepreload" href="js/pre3d.js?v=cbd860a3">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
 <link rel="modulepreload" href="assets/vendor/three/addons/postprocessing/EffectComposer.js">
 <link rel="modulepreload" href="assets/vendor/three/addons/postprocessing/RenderPass.js">
@@ -27,15 +27,15 @@
 <link rel="modulepreload" href="assets/vendor/three/addons/shaders/OutputShader.js">
 <link rel="preload" href="assets/fonts/tg-ext.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/tg-ext-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=477bcdf3">
-<link rel="stylesheet" href="css/story.css?v=477bcdf3">
-<link rel="stylesheet" href="css/chapters.css?v=477bcdf3">
-<link rel="stylesheet" href="css/type.css?v=477bcdf3">
-<link rel="stylesheet" href="css/polish.css?v=477bcdf3">
-<link rel="stylesheet" href="css/v10.css?v=477bcdf3">
-<link rel="stylesheet" href="css/r3.css?v=477bcdf3">
-<link rel="stylesheet" href="css/form.css?v=477bcdf3">
-<link rel="stylesheet" href="css/r4.css?v=477bcdf3">
+<link rel="stylesheet" href="css/site.css?v=cbd860a3">
+<link rel="stylesheet" href="css/story.css?v=cbd860a3">
+<link rel="stylesheet" href="css/chapters.css?v=cbd860a3">
+<link rel="stylesheet" href="css/type.css?v=cbd860a3">
+<link rel="stylesheet" href="css/polish.css?v=cbd860a3">
+<link rel="stylesheet" href="css/v10.css?v=cbd860a3">
+<link rel="stylesheet" href="css/r3.css?v=cbd860a3">
+<link rel="stylesheet" href="css/form.css?v=cbd860a3">
+<link rel="stylesheet" href="css/r4.css?v=cbd860a3">
 <script>(function(){var h=location.hostname,q=location.search;if(/^ci-hero|^ci-preloader/.test(h)||/[?&]hero(=|&|$)/.test(q))document.documentElement.classList.add('hero-only');})();</script>
 <script>(function(){var d=document.documentElement,m=window.matchMedia,c=m&&m('(pointer: coarse)').matches,s=Math.max(screen.width||9999,screen.height||9999);if(c||s<1000||/[?&]lite/.test(location.search))d.classList.add('lite');})();</script>
 <script>(function(){if(!window.WebGL2RenderingContext)return;   /* the intro's textures, same picks as js/pre3d.js (hiDPI, room 1k/2k) */
@@ -316,7 +316,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
      clock (the client, 11.12: «мы скроллим, и оно сразу развязывается»), and lies across the middle of the screen. Then the page's
      scroll carries the line from right to left. On it, in place of the circles, the six pictures of one home (Room To Breathe, Lincoln
      Park) — rectangles, black and white — hang from the line's nodes, one over the line, the next under it, each with its number, its
-     name and its sentence beside it. A white square walks the line; the last words stand over the line's free end. Phones: the same
+     name and its sentence beside it. A white square walks the line and stops at its end, at the sixth step; the last words stand alone after it. Phones: the same
      line, the picture over it and the words under it. The words are the block's approved copy, word for word. js/r4.js, css/r4.css. -->
 <section class="pr8" id="process">
   <div class="pr8-pin" id="prPin">
@@ -332,9 +332,13 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
         <div class="pr8-s dn" data-i="3" style="--w:240"><i class="pr8-nd" aria-hidden="true"></i><div class="pr8-bx"><figure class="pr8-ph"><img src="assets/r4/pr-3.webp" srcset="assets/r4/pr-3_m.webp 760w, assets/r4/pr-3.webp 1100w" sizes="(max-aspect-ratio: 1/1) 76vw, 17vw" style="object-position:50% 34%" alt="" loading="lazy" decoding="async"></figure><div class="pr8-tx"><span class="pr8-n">04</span><h4 class="pr8-nm">Build</h4><p class="pr8-d">Our field team executes with the design intent already understood</p></div></div></div>
         <div class="pr8-s up" data-i="4" style="--w:420"><i class="pr8-nd" aria-hidden="true"></i><div class="pr8-bx"><figure class="pr8-ph"><img src="assets/r4/pr-4.webp" srcset="assets/r4/pr-4_m.webp 1000w, assets/r4/pr-4.webp 1500w" sizes="(max-aspect-ratio: 1/1) 130vw, 27vw" style="object-position:46% 50%" alt="" loading="lazy" decoding="async"></figure><div class="pr8-tx"><span class="pr8-n">05</span><h4 class="pr8-nm">Curate</h4><p class="pr8-d">Furnishings, art, technology, and finishing layers complete the residence</p></div></div></div>
         <div class="pr8-s dn" data-i="5" style="--w:400"><i class="pr8-nd" aria-hidden="true"></i><div class="pr8-bx"><figure class="pr8-ph"><img src="assets/r4/pr-5.webp" srcset="assets/r4/pr-5_m.webp 1100w, assets/r4/pr-5.webp 1700w" sizes="(max-aspect-ratio: 1/1) 110vw, 25vw" style="object-position:50% 60%" alt="" loading="lazy" decoding="async"></figure><div class="pr8-tx"><span class="pr8-n">06</span><h4 class="pr8-nm">Deliver</h4><p class="pr8-d">Installation, final detailing, and move-in readiness. A home ready to be lived in</p></div></div></div>
-        <div class="pr8-end"><span class="mono pr8-cap"><span class="sqr"><span>ROOM TO BREATHE</span><span>LINCOLN PARK</span></span></span><span class="r"><span class="sqr"><span>One team</span><span>One process</span></span></span><b>Complete<br> responsibility</b></div>
       </div>
       <i class="pr8-sq" aria-hidden="true"></i>
+      <!-- the user, 15.12: «это не должно идти той же линией, которой идет процесс. Этот текст нужно расположить либо вне этой линии
+           (то есть на [Deliver] линия должна закончиться), либо этот текст расположить до линии и точно не в такой композиции».
+           The line ends at the sixth step. The last words are no longer a thing on the line: they stand alone in the middle of
+           the screen once the line has left it. The caption of a picture that is not here went away with it. -->
+      <div class="pr8-end"><span class="r"><span class="sqr"><span>One team</span><span>One process</span></span></span><b><span><i>Complete</i></span> <span><i>responsibility</i></span></b></div>
     </div>
   </div>
 </section>
@@ -408,13 +412,19 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
         <div data-a=".72" data-b=".80" class="r3p r3b" style="--x:48;--yb:120"><p class="t34" style="--w:880">Our clients move in 20% sooner<br class="r3br"> <span class="cb">Time you don't get back, unless you have<br class="r3br"> the right team from the beginning</span></p></div>
         <!-- r4: one closing screen instead of two (the client: «если мы можем это на одну страницу поставить, it would be nice») — the second saving
              and «You stay involved…» together, on a photograph, no circles. The second saving's words are working copy (.wc): Lola's «we build
-             faster and you move in faster» is set as she said it, until her document arrives. -->
+             faster and you move in faster» is set as she said it, until her document arrives.
+             The user, 15.12: «для этого блока нужно поменять тут дизайн… Мы делаем одну страницу, но нужно расположение текста, размер
+             текстов, иерархию, композицию изменить и картинку на фон вставить, которой еще не было. У нас эта фотография повторяется уже
+             раз пятый». One thought leads now: «You stay involved…» is the screen's large line, set from the left edge at the foot of
+             the screen, its middle line stepped in; the second saving is a small block at the top (label, one line of 34, a line of
+             capitals); a hairline; the two texts under it and the button at the right. The photograph is the bedroom at sunset
+             (assets/r4/ab-end2.webp), not seen on this page before. The words are the same, word for word. -->
         <div data-a=".83" data-b="9" class="st r3own r4own">
-          <div class="ow-l"><p class="t20 wc ow-k">Two separate savings</p><h3 class="t60 wc ow-n">And <span id="abOwnN">20</span>% of your<br><span class="cb">personal time saved</span></h3><p class="t20 wc ow-s"><span class="sqr"><span>We build faster</span><span>You move in faster</span></span></p></div>
-          <h3 class="t34 up oa">You stay involved<br>where your<br>vision matters<br>most</h3><p class="t20 oc">The result is what concierge-level service<br class="r3br"> actually looks like: you remain involved<br class="r3br"> where your perspective matters most, while<br class="r3br"> CI handles everything else</p><p class="t20 od">The seamless CI process, clear<br class="r3br"> communication, and a home where<br class="r3br"> every detail was considered<br class="r3br"> before you ever had to ask</p><a class="r3btn oe" href="about.html"><span class="t">Discover<br>CI Design +<br>Build</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a></div>
+          <div class="ow-l"><p class="t20 wc ow-k">Two separate savings</p><h3 class="t34 up wc ow-n">And <span id="abOwnN">20</span>% of your<br><span class="cb">personal time saved</span></h3><p class="t20 wc ow-s"><span class="sqr"><span>We build faster</span><span>You move in faster</span></span></p></div>
+          <h3 class="t60 oa no-typo"><span>You stay involved</span> <span>where your vision</span> <span>matters most</span></h3><i class="ow-hr" aria-hidden="true"></i><p class="t20 oc">The result is what concierge-level service<br class="r3br"> actually looks like: you remain involved<br class="r3br"> where your perspective matters most, while<br class="r3br"> CI handles everything else</p><p class="t20 od">The seamless CI process, clear<br class="r3br"> communication, and a home where<br class="r3br"> every detail was considered<br class="r3br"> before you ever had to ask</p><a class="r3btn oe" href="about.html"><span class="t">Discover<br>CI Design +<br>Build</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a></div>
       </div>
       <div class="ab-oph" aria-hidden="true"><img src="assets/r4/ab-one.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="ab-eph" aria-hidden="true"><img src="assets/r4/ab-end.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="ab-eph" aria-hidden="true"><img src="assets/r4/ab-end2.webp" srcset="assets/r4/ab-end2_m.webp 1100w, assets/r4/ab-end2.webp 2200w" sizes="(max-aspect-ratio: 1/1) 160vw, 100vw" alt="" loading="lazy" decoding="async"></div>
       <h3 class="t60 cb ab-ob" id="abOb">We own<br>everything<br>in between</h3>
       <div class="ab-one" id="abOne" aria-label="One Vision. One Team. One Turnkey Experience."><span class="o">One</span><span class="ws" aria-hidden="true"><b>Vision</b><b>Team</b><b>Turnkey Experience</b></span></div>
       <svg class="ab-draw" id="abDraw" viewBox="-340 -180 1660 1200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
@@ -533,13 +543,13 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
   <a href="#cta" data-ch="cta"><span>08</span><span class="t">Contact</span><i></i></a>
 </nav>
 
-<script type="module" src="js/pre3d.js?v=477bcdf3"></script>
-<script src="js/typo.js?v=477bcdf3"></script>
-<script src="js/site.js?v=477bcdf3"></script>
-<script src="js/chapters.js?v=477bcdf3"></script>
-<script src="js/v10.js?v=477bcdf3"></script>
-<script src="js/r3.js?v=477bcdf3"></script>
-<script src="js/r4.js?v=477bcdf3"></script>
-<script src="js/form.js?v=477bcdf3"></script>
+<script type="module" src="js/pre3d.js?v=cbd860a3"></script>
+<script src="js/typo.js?v=cbd860a3"></script>
+<script src="js/site.js?v=cbd860a3"></script>
+<script src="js/chapters.js?v=cbd860a3"></script>
+<script src="js/v10.js?v=cbd860a3"></script>
+<script src="js/r3.js?v=cbd860a3"></script>
+<script src="js/r4.js?v=cbd860a3"></script>
+<script src="js/form.js?v=cbd860a3"></script>
 </body>
 </html>

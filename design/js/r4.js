@@ -166,8 +166,8 @@
     /* the knot: a (2,5) torus knot, a little irregular, seen in perspective; where it passes in front of itself the strand behind breaks */
     var N = 320, KN = [], i; for (i = 0; i < N; i++){ var t = i / N * Math.PI * 2, kr = 2 + .9 * Math.cos(5 * t); KN.push([kr * Math.cos(2 * t), kr * Math.sin(2 * t), -.9 * Math.sin(5 * t)]); }
     KN.push(KN[0]);
-    var SPD = 1.7;                                                       /* the strip's pixels for one pixel of the page's scroll */
-    var W = 1, H = 1, U = 1, POR = false, DPR = 1, X0 = 0, Y = 0, KR = 1, KX = 0, KY = 0, LEN = 1, ENDX = 0, HD = 0, TR = 0, ND = [], SW = [], OFFS = [0], SQX = [0], lastSz = '';
+    var SPD = 1.7, SPD2 = 3.2;                                           /* the strip's pixels for one pixel of the page's scroll; and on the last way, where only the line's end is left to pass */
+    var W = 1, H = 1, U = 1, POR = false, DPR = 1, X0 = 0, Y = 0, KR = 1, KX = 0, KY = 0, LEN = 1, ENDX = 0, ENDL = 0, HD = 0, TR = 0, O1 = 0, ND = [], SW = [], OFFS = [0], SQX = [0], lastSz = '';
     var UT = {v: 0, to: 0}, PS = -1, vis = false, raf = 0, LT = 0, first = true, T0 = performance.now(), blank = true;
     function size(){
       var rc = stage.getBoundingClientRect(), sw = SW, k, j, o; W = rc.width; H = rc.height; POR = W <= H;
@@ -182,10 +182,11 @@
         /* a step leaves the line a little before the one on the other side has ended; two on the same side keep a gap */
         ND[0] = reduced ? X0 + t2.offsetWidth + 120 * U : W * 1.08;
         for (k = 1; k < 6; k++) ND[k] = Math.max(ND[k - 1] + sw[k - 1] * .58, k > 1 ? ND[k - 2] + sw[k - 2] + 90 * U : 0);
-        /* the last screen: the line runs on alone, the last words stand over its middle */
-        var ew = end.offsetWidth, tail = ND[5] + sw[5] + 90 * U;
-        LEN = tail + (reduced ? ew + 2 * X0 : W); ENDX = reduced ? tail : LEN - W / 2 - ew / 2;
-        /* the rests: the title; then, each time, the first step not yet seen whole stands near the left edge; the last words */
+        /* the line ends at the sixth step's far edge. The last words are not on it: the strip goes on until the line has left
+           the screen, and they stand alone in the middle (no motion asked: they follow the line's end in the row) */
+        ENDL = ND[5] + sw[5]; ENDX = ENDL + 140 * U;
+        LEN = reduced ? ENDX + end.offsetWidth + X0 : ENDL + 60 * U + W;
+        /* the rests: the title; then, each time, the first step not yet seen whole stands near the left edge; the last words, alone */
         OFFS = [0]; SQX = [X0]; k = 0;
         while (k < 6){ o = ND[k] - W * .08; OFFS.push(o); SQX.push(W * .08);
           j = k; while (j < 6 && ND[j] + sw[j] <= o + W - 30 * U) j++; k = j > k ? j : k + 1; }
@@ -195,18 +196,21 @@
         stage.style.setProperty('--y', Y + 'px');
         var pw = ph[0].offsetWidth || W * .68, step = pw + 26;
         for (k = 0; k < 6; k++){ ND[k] = (reduced ? X0 + W : W + X0) + k * step; sw[k] = pw; }
-        LEN = ND[5] + step + W; ENDX = LEN - W + X0;
+        ENDL = ND[5] + pw; ENDX = ENDL + 40; LEN = reduced ? ENDX + end.offsetWidth + X0 : ENDL + 30 + W;
         OFFS = [0]; SQX = [X0]; for (k = 0; k < 6; k++){ OFFS.push(ND[k] - X0); SQX.push(X0); } OFFS.push(LEN - W); SQX.push(X0);
       }
       for (k = 0; k < 6; k++) S[k].style.left = f1(ND[k]) + 'px';
-      ax.style.left = f1(X0) + 'px'; ax.style.width = f1(LEN + 40 - X0) + 'px'; end.style.left = f1(ENDX) + 'px';
+      ax.style.left = f1(X0) + 'px'; ax.style.width = f1(ENDL - X0) + 'px'; end.style.left = reduced ? f1(ENDX) + 'px' : '';
       if (reduced){ strip.style.width = f1(LEN) + 'px'; cls(t2, true); cls(end, true); S.forEach(function(e){ cls(e, true); }); pin.removeAttribute('data-stops'); return; }
       /* the pin: a little room for the knot, the strip's way, a short hold on the last words */
-      HD = H * .35; TR = (LEN - W) / SPD; var span = HD + TR + H * .1;
+      HD = H * .35; O1 = OFFS[OFFS.length - 2]; TR = O1 / SPD + (LEN - W - O1) / SPD2; var span = HD + TR + H * .1;
       pin.style.height = Math.round(H + span) + 'px';
-      pin.setAttribute('data-stops', [0].concat(OFFS.map(function(v){ return HD + v / SPD; })).map(function(v){ return (v / span).toFixed(4); }).join(' '));
+      pin.setAttribute('data-stops', [0].concat(OFFS.map(function(v){ return HD + (v <= O1 ? v / SPD : TR); })).map(function(v){ return (v / span).toFixed(4); }).join(' '));
     }
     function sqx(off){
+      /* the last way: the square runs ahead to the line's end, stops there and leaves the screen with it */
+      var n = OFFS.length - 1, o0 = OFFS[n - 1];
+      if (n > 1 && off > o0){ var s0 = o0 + SQX[n - 1]; return s0 + (ENDL - s0) * sm(c01((off - o0) / ((OFFS[n] - o0) * .4))) - off; }
       for (var k = 1; k < OFFS.length; k++) if (off <= OFFS[k]){ var d = OFFS[k] - OFFS[k - 1], f = d > 0 ? sm(c01((off - OFFS[k - 1]) / d)) : 1; return SQX[k - 1] + (SQX[k] - SQX[k - 1]) * f; }
       return SQX[SQX.length - 1];
     }
@@ -241,15 +245,15 @@
       set(t1, 'opacity', o1.toFixed(3)); set(t1, 'visibility', o1 > 0 ? 'visible' : 'hidden'); set(t1, 'transform', 'scale(' + (1 - .06 * (1 - o1)).toFixed(4) + ')');
       set(strip, 'opacity', ga.toFixed(3)); set(strip, 'visibility', ga > 0 ? 'visible' : 'hidden');
       /* the strip follows the scroll with a tenth of a second of inertia, so it glides and does not step with the wheel */
-      var s = TR > 0 ? c01((sc - HD) / TR) : 0;
-      if (PS < 0 || Math.abs(s - PS) > .25) PS = s; else if (PS !== s){ PS += (s - PS) * (1 - Math.exp(-dt / .1)); if (Math.abs(s - PS) < .00003) PS = s; }
-      var off = PS * (LEN - W);
+      var sp = Math.max(0, sc - HD), s1 = O1 / SPD, s = Math.min(LEN - W, sp <= s1 ? sp * SPD : O1 + (sp - s1) * SPD2);
+      if (PS < 0 || Math.abs(s - PS) > .25 * (LEN - W)) PS = s; else if (PS !== s){ PS += (s - PS) * (1 - Math.exp(-dt / .1)); if (Math.abs(s - PS) < .05) PS = s; }
+      var off = PS;
       set(strip, 'transform', 'translate3d(' + f1(-off) + 'px,0,0)');
       set(sq, 'opacity', ga.toFixed(3)); set(sq, 'transform', 'translate3d(' + f1(sqx(off)) + 'px,' + Y + 'px,0)');
       cls(t2, on);
       var tol = POR ? 10 : 16 * U;
       for (k = 0; k < 6; k++){ var x = ND[k] - off, was = S[k].__in; cls(S[k], on && (was ? x > -3 * tol && x + SW[k] < W + 3 * tol : x > -tol && x + SW[k] < W - tol)); }
-      var xe = ENDX - off; cls(end, on && xe < W * (end.__in ? .86 : .7));
+      var xe = ENDL - off; cls(end, on && xe < W * (end.__in ? .3 : .17));
     }
     function loop(){ raf = 0; if (!vis) return; var n = performance.now(), dt = Math.min(.05, Math.max(0, (n - LT) / 1000)); LT = n; frame(dt); raf = requestAnimationFrame(loop); }
     function wake(){ if (vis && !raf){ LT = performance.now(); raf = requestAnimationFrame(loop); } }
