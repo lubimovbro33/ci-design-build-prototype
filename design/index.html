@@ -10,7 +10,7 @@
 <!-- the 3D intro starts sooner (user 09.11 "we still wait half a second or a second"): the import map comes first, the whole
      module graph is fetched in parallel instead of three waves, and the intro's textures start with the HTML instead of after three.js -->
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
-<link rel="modulepreload" href="js/pre3d.js?v=6f3c9362">
+<link rel="modulepreload" href="js/pre3d.js?v=3ad4b116">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
 <link rel="modulepreload" href="assets/vendor/three/addons/postprocessing/EffectComposer.js">
 <link rel="modulepreload" href="assets/vendor/three/addons/postprocessing/RenderPass.js">
@@ -27,15 +27,15 @@
 <link rel="modulepreload" href="assets/vendor/three/addons/shaders/OutputShader.js">
 <link rel="preload" href="assets/fonts/tg-ext.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/tg-ext-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=6f3c9362">
-<link rel="stylesheet" href="css/story.css?v=6f3c9362">
-<link rel="stylesheet" href="css/chapters.css?v=6f3c9362">
-<link rel="stylesheet" href="css/type.css?v=6f3c9362">
-<link rel="stylesheet" href="css/polish.css?v=6f3c9362">
-<link rel="stylesheet" href="css/v10.css?v=6f3c9362">
-<link rel="stylesheet" href="css/r3.css?v=6f3c9362">
-<link rel="stylesheet" href="css/form.css?v=6f3c9362">
-<link rel="stylesheet" href="css/r4.css?v=6f3c9362">
+<link rel="stylesheet" href="css/site.css?v=3ad4b116">
+<link rel="stylesheet" href="css/story.css?v=3ad4b116">
+<link rel="stylesheet" href="css/chapters.css?v=3ad4b116">
+<link rel="stylesheet" href="css/type.css?v=3ad4b116">
+<link rel="stylesheet" href="css/polish.css?v=3ad4b116">
+<link rel="stylesheet" href="css/v10.css?v=3ad4b116">
+<link rel="stylesheet" href="css/r3.css?v=3ad4b116">
+<link rel="stylesheet" href="css/form.css?v=3ad4b116">
+<link rel="stylesheet" href="css/r4.css?v=3ad4b116">
 <script>(function(){var h=location.hostname,q=location.search;if(/^ci-hero|^ci-preloader/.test(h)||/[?&]hero(=|&|$)/.test(q))document.documentElement.classList.add('hero-only');})();</script>
 <script>(function(){var d=document.documentElement,m=window.matchMedia,c=m&&m('(pointer: coarse)').matches,s=Math.max(screen.width||9999,screen.height||9999);if(c||s<1000||/[?&]lite/.test(location.search))d.classList.add('lite');})();</script>
 <script>(function(){if(!window.WebGL2RenderingContext)return;   /* the intro's textures, same picks as js/pre3d.js (hiDPI, room 1k/2k) */
@@ -453,26 +453,35 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
 <!-- r4 (the client's call, 11.12.2026: «не по скроллу… это как слайдер, стрелками»; whoever does not want the films scrolls on): the
      clients' films are a slider with square arrows. The block is one screen and is not pinned. The quotes and names are still the
      placeholders — every testimonial comes from CI. -->
-<section class="rv7" id="reviews" aria-roledescription="carousel" aria-label="The CI Experience, Told by Our Clients">
+<!-- the user, 15.12: «Там, где блок с отзывами, давай сделаем композицию таким образом, чтобы у нас видео было посередине, то есть
+     композиция центральная: видео посередине, маленькое. Когда мы нажимаем play, оно открывается не на весь экран, а таким образом,
+     чтобы у нас еще текст оставался: что это за проект, и цитата заказчика тоже оставалась… маленького размера становилось чуть
+     больше. Когда оно находится в маленьком размере, у нас тоже оставалась возможность переключения между отзывами. Когда человек
+     открыл, посмотрел отзыв и хочет дальше листать страницу, этот отзыв становится маленьким, и дальше скролится экран… если
+     человек не открывал отзыв, видео становится все меньше и меньше».
+     One axis: the title, a small film between its two arrows, the client's words and name under it, the count. Play makes the film
+     larger (never the whole screen): the title steps away, the words and the name stay. A scroll makes an open film small again and
+     the page goes on; a film never opened grows smaller as the page carries it away. A film plays from its data-src (none yet: the
+     films are CI's to send; until then the still grows). js/r4.js, css/r4.css -->
+<section class="rv7 rv8" id="reviews" aria-roledescription="carousel" aria-label="The CI Experience, Told by Our Clients">
   <div class="rv7-in">
-    <div class="rv7-l">
-      <h2 class="rv7-title">The CI Experience,<br>Told by Our Clients</h2>
-      <div class="rv7-qs">
+    <h2 class="rv7-title">The CI Experience,<br>Told by Our Clients</h2>
+    <div class="rv8-mid">
+      <button class="rv7-ar prev" type="button" aria-label="Previous film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div class="rv7-fs">
+        <button class="rv7-f on" type="button" data-i="0" aria-label="Client film 01"><img src="assets/r4/rv-0.webp" alt="" loading="lazy" decoding="async"><span class="k"><span class="sqr"><span>01</span><span>Film</span></span></span><span class="pl">Play<i class="sq" aria-hidden="true"></i></span></button>
+        <button class="rv7-f" type="button" data-i="1" aria-label="Client film 02"><img src="assets/r4/rv-1.webp" alt="" loading="lazy" decoding="async"><span class="k"><span class="sqr"><span>02</span><span>Film</span></span></span><span class="pl">Play<i class="sq" aria-hidden="true"></i></span></button>
+        <button class="rv7-f" type="button" data-i="2" aria-label="Client film 03"><img src="assets/r4/rv-2.webp" alt="" loading="lazy" decoding="async"><span class="k"><span class="sqr"><span>03</span><span>Film</span></span></span><span class="pl">Play<i class="sq" aria-hidden="true"></i></span></button>
+        <button class="rv8-x" type="button" aria-label="Close the film" tabindex="-1"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+      </div>
+      <button class="rv7-ar next" type="button" aria-label="Next film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="rv7-qs">
         <blockquote class="rv7-q on" data-i="0"><svg class="qm" viewBox="0 0 41 24" aria-hidden="true"><path d="M4.69 0H20.5L10.38 24H0z M25.19 0H41L30.9 24H20.5z"/></svg><p>Client testimonial: two or three sentences in the client's own words will stand here once it is approved</p><footer><span class="sqr"><span>Client name</span><span>Project</span></span></footer></blockquote>
         <blockquote class="rv7-q" data-i="1"><svg class="qm" viewBox="0 0 41 24" aria-hidden="true"><path d="M4.69 0H20.5L10.38 24H0z M25.19 0H41L30.9 24H20.5z"/></svg><p>Client testimonial: two or three sentences in the client's own words will stand here once it is approved</p><footer><span class="sqr"><span>Client name</span><span>Project</span></span></footer></blockquote>
         <blockquote class="rv7-q" data-i="2"><svg class="qm" viewBox="0 0 41 24" aria-hidden="true"><path d="M4.69 0H20.5L10.38 24H0z M25.19 0H41L30.9 24H20.5z"/></svg><p>Client testimonial: two or three sentences in the client's own words will stand here once it is approved</p><footer><span class="sqr"><span>Client name</span><span>Project</span></span></footer></blockquote>
       </div>
-      <div class="rv7-ctl">
-        <button class="rv7-ar prev" type="button" aria-label="Previous film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button class="rv7-ar next" type="button" aria-label="Next film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <span class="rv7-n" aria-hidden="true"><b id="rv7N">01</b> / 03</span>
-      </div>
-    </div>
-    <div class="rv7-fs">
-        <button class="rv7-f on" type="button" data-i="0" aria-label="Client film 01"><img src="assets/r4/rv-0.webp" alt="" loading="lazy" decoding="async"><span class="k"><span class="sqr"><span>01</span><span>Film</span></span></span><span class="pl">Play<i class="sq" aria-hidden="true"></i></span></button>
-        <button class="rv7-f" type="button" data-i="1" aria-label="Client film 02"><img src="assets/r4/rv-1.webp" alt="" loading="lazy" decoding="async"><span class="k"><span class="sqr"><span>02</span><span>Film</span></span></span><span class="pl">Play<i class="sq" aria-hidden="true"></i></span></button>
-        <button class="rv7-f" type="button" data-i="2" aria-label="Client film 03"><img src="assets/r4/rv-2.webp" alt="" loading="lazy" decoding="async"><span class="k"><span class="sqr"><span>03</span><span>Film</span></span></span><span class="pl">Play<i class="sq" aria-hidden="true"></i></span></button>
-    </div>
+    <span class="rv7-n" aria-hidden="true"><b id="rv7N">01</b> / 03</span>
   </div>
 </section>
 
@@ -547,13 +556,13 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
   <a href="#cta" data-ch="cta"><span>08</span><span class="t">Contact</span><i></i></a>
 </nav>
 
-<script type="module" src="js/pre3d.js?v=6f3c9362"></script>
-<script src="js/typo.js?v=6f3c9362"></script>
-<script src="js/site.js?v=6f3c9362"></script>
-<script src="js/chapters.js?v=6f3c9362"></script>
-<script src="js/v10.js?v=6f3c9362"></script>
-<script src="js/r3.js?v=6f3c9362"></script>
-<script src="js/r4.js?v=6f3c9362"></script>
-<script src="js/form.js?v=6f3c9362"></script>
+<script type="module" src="js/pre3d.js?v=3ad4b116"></script>
+<script src="js/typo.js?v=3ad4b116"></script>
+<script src="js/site.js?v=3ad4b116"></script>
+<script src="js/chapters.js?v=3ad4b116"></script>
+<script src="js/v10.js?v=3ad4b116"></script>
+<script src="js/r3.js?v=3ad4b116"></script>
+<script src="js/r4.js?v=3ad4b116"></script>
+<script src="js/form.js?v=3ad4b116"></script>
 </body>
 </html>

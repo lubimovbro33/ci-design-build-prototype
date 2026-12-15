@@ -101,22 +101,45 @@
   (function(){
     var sec = document.querySelector('.rv7'); if (!sec) return;
     var fs = qa(sec, '.rv7-f'), qs = qa(sec, '.rv7-q'), n = sec.querySelector('#rv7N'), N = fs.length, cur = 0;
+    var box = sec.querySelector('.rv7-fs'), title = sec.querySelector('.rv7-title'), xb = sec.querySelector('.rv8-x'), open = false, vid = null, y0 = 0;
+    /* a film plays from its data-src, inside the frame; with none (the films are CI's to send) the still itself grows */
+    function stop(){ if (vid){ try { vid.pause(); } catch (e){} if (vid.parentNode) vid.parentNode.removeChild(vid); vid = null; } }
+    function play(){ stop(); var src = fs[cur].getAttribute('data-src'); if (!src) return;
+      vid = document.createElement('video'); vid.className = 'rv8-v'; vid.src = src; vid.controls = true; vid.playsInline = true; vid.setAttribute('playsinline', '');
+      box.insertBefore(vid, xb); var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
+    function setOpen(v){ if (open === v) return; open = v; sec.classList.toggle('open', v); if (xb) xb.tabIndex = v ? 0 : -1;
+      if (v){ y0 = window.pageYOffset; if (title) sec.style.setProperty('--th', title.offsetHeight + 'px'); play(); } else stop(); }
     function go(s){ s = (s + N) % N; if (s === cur) return; cur = s;
       fs.forEach(function(e, k){ e.classList.toggle('on', k === s); e.tabIndex = k === s ? 0 : -1; }); qs.forEach(function(e, k){ e.classList.toggle('on', k === s); });
-      if (n) n.textContent = (s < 9 ? '0' : '') + (s + 1); }
+      if (n) n.textContent = (s < 9 ? '0' : '') + (s + 1);
+      if (open) play(); }
     sec.querySelector('.rv7-ar.prev').addEventListener('click', function(){ go(cur - 1); });
     sec.querySelector('.rv7-ar.next').addEventListener('click', function(){ go(cur + 1); });
-    sec.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1); });
-    var sx = null, sy = 0, box = sec.querySelector('.rv7-fs');
-    box.addEventListener('pointerdown', function(e){ if (e.pointerType === 'mouse') return; sx = e.clientX; sy = e.clientY; });
-    box.addEventListener('pointerup', function(e){ if (sx === null) return; var dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1)); });
+    fs.forEach(function(e){ e.addEventListener('click', function(){ setOpen(!open); }); });
+    if (xb) xb.addEventListener('click', function(){ setOpen(false); });
+    sec.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1); else if (e.key === 'Escape') setOpen(false); });
+    var sx = null, sy = 0;
+    if (box){
+      box.addEventListener('pointerdown', function(e){ if (e.pointerType === 'mouse') return; sx = e.clientX; sy = e.clientY; });
+      box.addEventListener('pointerup', function(e){ if (sx === null) return; var dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1)); });
+    }
     fs.forEach(function(e, k){ e.tabIndex = k === 0 ? 0 : -1; });
+    /* the page moves on: an open film grows small again; a film never opened grows smaller as the page carries it away
+       (and comes to its size as the page brings it) */
+    var near = false, raf = 0, lastSc = '';
+    function tick(){ raf = 0; if (!near) return;
+      var r = sec.getBoundingClientRect(), H = window.innerHeight || 1, p = -r.top / H;
+      if (open && Math.abs(window.pageYOffset - y0) > Math.max(40, H * .06)) setOpen(false);
+      var sc = p > 0 ? 1 - .5 * Math.min(1, p) : 1 - .22 * Math.min(1, -p), k = sc.toFixed(3);
+      if (k !== lastSc){ lastSc = k; box.style.setProperty('--sc', k); }
+      raf = requestAnimationFrame(tick); }
+    if (box && 'IntersectionObserver' in window) new IntersectionObserver(function(es){ near = es[es.length - 1].isIntersecting; if (!near && open) setOpen(false); if (near && !raf) raf = requestAnimationFrame(tick); }, {rootMargin: '20% 0px'}).observe(sec);
   })();
 
   /* ---------------------------------------------------------------- the still blocks come in once, as they enter the screen */
   (function(){
     var secs = qa(document, '.cl6, .rv7, .ct2'); if (!secs.length) return;
-    secs.forEach(function(sec){ qa(sec, '.cl6-title, .cl6-say, .cl6-p, .cl6-film, .cl6-l1, .cl6-l2, .rv7-title, .rv7-qs, .rv7-ctl, .rv7-fs, .ct2-h, .ct2-say, .ct2-p, .ct2-btn')
+    secs.forEach(function(sec){ qa(sec, '.cl6-title, .cl6-say, .cl6-p, .cl6-film, .cl6-l1, .cl6-l2, .rv7-title, .rv8-mid, .rv7-qs, .rv7-n, .ct2-h, .ct2-say, .ct2-btn, .ct3-ft')
       .forEach(function(e, i){ e.classList.add('r4rv'); e.style.setProperty('--rd', (i * .08).toFixed(2) + 's'); }); });
     if (!('IntersectionObserver' in window)){ secs.forEach(function(s){ s.classList.add('in'); }); return; }
     var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); }, {threshold: .22});
