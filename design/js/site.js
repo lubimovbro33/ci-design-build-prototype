@@ -683,6 +683,8 @@
       if (document.documentElement.classList.contains('mn-open')) return;   /* v10: the page holds still under the open menu */
       var d = e.deltaY; if (e.deltaMode === 1) d *= 16; else if (e.deltaMode === 2) d *= window.innerHeight;
       d = Math.max(-140, Math.min(140, d));
+      /* r4, 15.12: the hooks (js/r4.js) — one push carries the page to its next rest; where they are not at work the wheel scrolls as before */
+      if (window.__hooks && window.__hooks.wheel(d)) { sm.on = false; return; }
       if (!sm.on) { sm.on = true; sm.c = sm.t = window.scrollY; }
       var max = document.documentElement.scrollHeight - window.innerHeight;
       sm.t = Math.max(0, Math.min(max, sm.t + d * 1.15));

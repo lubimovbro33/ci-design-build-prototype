@@ -10,7 +10,7 @@
 <!-- the 3D intro starts sooner (user 09.11 "we still wait half a second or a second"): the import map comes first, the whole
      module graph is fetched in parallel instead of three waves, and the intro's textures start with the HTML instead of after three.js -->
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
-<link rel="modulepreload" href="js/pre3d.js?v=3ad4b116">
+<link rel="modulepreload" href="js/pre3d.js?v=4fae2750">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
 <link rel="modulepreload" href="assets/vendor/three/addons/postprocessing/EffectComposer.js">
 <link rel="modulepreload" href="assets/vendor/three/addons/postprocessing/RenderPass.js">
@@ -27,15 +27,15 @@
 <link rel="modulepreload" href="assets/vendor/three/addons/shaders/OutputShader.js">
 <link rel="preload" href="assets/fonts/tg-ext.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/tg-ext-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=3ad4b116">
-<link rel="stylesheet" href="css/story.css?v=3ad4b116">
-<link rel="stylesheet" href="css/chapters.css?v=3ad4b116">
-<link rel="stylesheet" href="css/type.css?v=3ad4b116">
-<link rel="stylesheet" href="css/polish.css?v=3ad4b116">
-<link rel="stylesheet" href="css/v10.css?v=3ad4b116">
-<link rel="stylesheet" href="css/r3.css?v=3ad4b116">
-<link rel="stylesheet" href="css/form.css?v=3ad4b116">
-<link rel="stylesheet" href="css/r4.css?v=3ad4b116">
+<link rel="stylesheet" href="css/site.css?v=4fae2750">
+<link rel="stylesheet" href="css/story.css?v=4fae2750">
+<link rel="stylesheet" href="css/chapters.css?v=4fae2750">
+<link rel="stylesheet" href="css/type.css?v=4fae2750">
+<link rel="stylesheet" href="css/polish.css?v=4fae2750">
+<link rel="stylesheet" href="css/v10.css?v=4fae2750">
+<link rel="stylesheet" href="css/r3.css?v=4fae2750">
+<link rel="stylesheet" href="css/form.css?v=4fae2750">
+<link rel="stylesheet" href="css/r4.css?v=4fae2750">
 <script>(function(){var h=location.hostname,q=location.search;if(/^ci-hero|^ci-preloader/.test(h)||/[?&]hero(=|&|$)/.test(q))document.documentElement.classList.add('hero-only');})();</script>
 <script>(function(){var d=document.documentElement,m=window.matchMedia,c=m&&m('(pointer: coarse)').matches,s=Math.max(screen.width||9999,screen.height||9999);if(c||s<1000||/[?&]lite/.test(location.search))d.classList.add('lite');})();</script>
 <script>(function(){if(!window.WebGL2RenderingContext)return;   /* the intro's textures, same picks as js/pre3d.js (hiDPI, room 1k/2k) */
@@ -89,7 +89,9 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
 </header>
 
 <!-- ================================================================== 01 HERO · v15: lights off → the CI outline → our window lights up → inside -->
-<div class="hpin" id="hpin">
+<!-- data-stops, data-stop (here and on the blocks below): the page's rests — where one push of the wheel carries the page and where it
+     stops (the user, 15.12: «автоматизировать скролл… крючки, то есть остановки блока текста, фиксацию»). js/r4.js, the hooks -->
+<div class="hpin" id="hpin" data-stops="0 .506@4.2 .688@2 .964@3">
 <section class="hero" id="hero">
   <div class="v15" id="v15" aria-hidden="true">
     <canvas class="gl" id="v15gl"></canvas>
@@ -154,7 +156,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
      its last words are «Personalized is not a finish. It is the CI process», and the Process block is what they point at. -->
 <!-- ================================================================== 02 PHILOSOPHY · a day passes over the plan of a home (v8) -->
 <section class="ch ch-phil" id="philosophy">
-  <div class="ch-pin" id="philPin">
+  <div class="ch-pin" id="philPin" data-stops="0 .22 .31 .41 .82@5.5 .9 1">
     <div class="ch-stage">
       <div class="ph-t">
         <div data-a="-1" data-b=".11" class="r3p" style="--x:48;--y:155"><h2 class="t60">Building You<br><span class="cb">a Better Life</span></h2></div>
@@ -180,7 +182,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
      section opens out of a window first (refs Alma + Tudor, 12:51); 14:51: no scroll between the opening and the grid — the
      grid is pinned under the window, then draws itself in (lines, the title focusing in letter by letter, the cells, the cards). -->
 <section class="df2" id="difference" aria-label="The CI Difference">
-  <div class="df2-bgw" aria-hidden="true">
+  <div class="df2-bgw" aria-hidden="true" data-stops="0 1@2.4">
     <div class="df2-bgs">
       <div class="df2-bg"><img src="assets/df/d1.webp" srcset="assets/df/d1_m.webp 1200w, assets/df/d1.webp 2000w" sizes="100vw" alt="" decoding="async"></div>
       <div class="df2-bg"><img src="assets/df/d2.webp" srcset="assets/df/d2_m.webp 1200w, assets/df/d2.webp 2000w" sizes="100vw" alt="" decoding="async"></div>
@@ -221,7 +223,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
 
 <!-- ================================================================== 07 SUITE · row of words as tabs -->
 <section class="ch ch-suite" id="suite">
-  <div class="su-pin" id="suPin"><div class="su-stage">
+  <div class="su-pin" id="suPin" data-stops="0"><div class="su-stage">
   <!-- r4 · 15.12 22:06 (the user: «Там, где картинка, должна быть фотография проекта, который относится к этой услуге… Вставь туда фотографию
        этого проекта, одну, и, может быть, чтобы она менялась… Должна быть кнопка на этой фотографии: «Открыть этот проект», мелкая, то есть
        не сильно заметная»). The three homes and their photographs are the ones each solution's own page shows under «Projects Delivered by
@@ -269,7 +271,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
 
 <!-- ================================================================== 08 APPROACH · typed questions -->
 <section class="ch ch-appr" id="approach">
-  <div class="ch-pin" id="apPin">
+  <div class="ch-pin" id="apPin" data-stops="0 .58@7.5 .811 1">
     <div class="ch-stage">
       <div class="ch-t">
         <!-- r4, 15.12 (the user: «Текст "we begin with question" полностью убираем… Нужно немножко перефразировать текст, потому что мы
@@ -361,13 +363,13 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
      narrow upright — each with its number, name and place under it, each a link to its page. The row is wider than the screen: the
      block holds the screen while the page scrolls and the row passes sideways (js/r4.js); the way to the portfolio closes the row.
      On phones the row is swiped. The words are the block's own, unchanged; «Our Projects» is still working copy. -->
-<section class="pj6" id="projects" aria-label="Our Projects">
+<section class="pj6" id="projects" aria-label="Our Projects" data-stop>
   <div class="pj6-hd">
     <h2 class="pj6-ttl wc"><span class="pj6-w1">Our</span> <span class="pj6-w2">Projects</span></h2>
     <p class="pj6-sub">Designed Around the People Who Live There</p>
     <div class="pj6-lead"><p>Every CI home begins with a different client, a different residence, a different way of living</p><p>What connects them is the standard of thinking behind every decision: proportion, craftsmanship, precision, and an uncompromising commitment to the finished whole</p></div>
   </div>
-  <div class="pj6-run">
+  <div class="pj6-run" data-stops="0 .5 1">
     <div class="pj6-pin">
       <div class="pj6-line">
         <a class="pj6-i w" href="collectors-home.html" style="--i:0">
@@ -437,7 +439,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
 <!-- r4 (the client's call, 11.12.2026): one screen instead of a pinned film — the title, the text (shorter), the place of the office film
      (CI will send the video of the team with clients; the team's photograph stands in until then), and the closing pair of lines.
      Nothing is driven by the scroll. -->
-<section class="cl6" id="client">
+<section class="cl6" id="client" data-stop>
   <div class="cl6-in">
     <div class="cl6-l">
       <h2 class="cl6-title">For Clients Who<br> Value the Experience<br> as Much as the Result</h2>
@@ -463,7 +465,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
      larger (never the whole screen): the title steps away, the words and the name stay. A scroll makes an open film small again and
      the page goes on; a film never opened grows smaller as the page carries it away. A film plays from its data-src (none yet: the
      films are CI's to send; until then the still grows). js/r4.js, css/r4.css -->
-<section class="rv7 rv8" id="reviews" aria-roledescription="carousel" aria-label="The CI Experience, Told by Our Clients">
+<section class="rv7 rv8" id="reviews" data-stop aria-roledescription="carousel" aria-label="The CI Experience, Told by Our Clients">
   <div class="rv7-in">
     <h2 class="rv7-title">The CI Experience,<br>Told by Our Clients</h2>
     <div class="rv8-mid">
@@ -486,7 +488,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
 </section>
 
 <!-- ================================================================== 11 FAQ · v11: a full-width table; the open row is a light panel -->
-<section class="ch fq5" id="faq">
+<section class="ch fq5" id="faq" data-stop="end">
   <div class="fq-in">
     <div class="fq-hd">
       <h2 class="ch-title one">What Clients Want<br>to Know Before<br>They Begin</h2>
@@ -512,7 +514,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
      картинку на заднем плане обязательно». One axis now: the title in the middle of the screen in the site's light weight (it was
      bold and stood in a corner, four things lay along the foot), its sentence and the button under it; a hairline at the foot with
      the two short texts at its ends. The picture stays, quieter. The words are the same. css/r4.css -->
-<section class="ct2 ct3" id="cta">
+<section class="ct2 ct3" id="cta" data-stop>
   <div class="ct2-bg" aria-hidden="true"><img src="assets/r4/ct-bg.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="ct2-veil" aria-hidden="true"></div>
   <div class="ct2-in">
@@ -556,13 +558,13 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
   <a href="#cta" data-ch="cta"><span>08</span><span class="t">Contact</span><i></i></a>
 </nav>
 
-<script type="module" src="js/pre3d.js?v=3ad4b116"></script>
-<script src="js/typo.js?v=3ad4b116"></script>
-<script src="js/site.js?v=3ad4b116"></script>
-<script src="js/chapters.js?v=3ad4b116"></script>
-<script src="js/v10.js?v=3ad4b116"></script>
-<script src="js/r3.js?v=3ad4b116"></script>
-<script src="js/r4.js?v=3ad4b116"></script>
-<script src="js/form.js?v=3ad4b116"></script>
+<script type="module" src="js/pre3d.js?v=4fae2750"></script>
+<script src="js/typo.js?v=4fae2750"></script>
+<script src="js/site.js?v=4fae2750"></script>
+<script src="js/chapters.js?v=4fae2750"></script>
+<script src="js/v10.js?v=4fae2750"></script>
+<script src="js/r3.js?v=4fae2750"></script>
+<script src="js/r4.js?v=4fae2750"></script>
+<script src="js/form.js?v=4fae2750"></script>
 </body>
 </html>

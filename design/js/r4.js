@@ -287,4 +287,109 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ lastSz = ''; if (!vis) frame(0); });
     frame(0);
   })();
+
+  /* ---------------------------------------------------------------- the hooks (the user, 15.12 22:26: «Нужно автоматизировать скролл в целом во всех блоках, и
+     обязательно во всех блоках нужно предусмотреть крючки, то есть остановки блока текста, фиксацию»).
+     The page has rests: the places where a block's words stand still and whole. One push of the wheel (or a key) carries the page
+     from the rest it is at to the next one, at its own pace, and it stops there; the scenes between two rests play by themselves.
+     A rest is written in the markup: data-stops on a pinned block — fractions of its pinned way, «f@s» for a way that takes s
+     seconds (a scene that must be read) — and data-stop on a block that is one still screen (its top; data-stop="end": its foot
+     too). Blocks that set their own length write their own (Process here; About in js/chapters.js). A second push on the way
+     hurries the page to the rest and on to the next. A finger is never held: when it lets go and the page has stopped, the page
+     glides to the rest ahead if it is near. The rail, the scrollbar and links move the page as before. No motion asked: nothing. */
+  (function(){
+    var mm = window.matchMedia, reduced = !!(mm && mm('(prefers-reduced-motion: reduce)').matches);
+    if (reduced || /[?&]nohooks\b/.test(location.search)) return;
+    var coarse = !!(mm && mm('(pointer: coarse)').matches), root = document.documentElement, doc = document;
+    var tw = null, raf = 0, expect = -1, endAt = 0, lastT = 0, lastDir = 0, lastMag = 0, gest0 = 0, ready = false;
+    function vhNow(){ return window.innerHeight || 1; }
+    function stops(){
+      var vh = vhNow(), max = Math.max(0, root.scrollHeight - vh), sy = window.pageYOffset, out = [{y: 0, d: 0}];
+      qa(doc, '[data-stops]').forEach(function(pin){
+        var top = pin.getBoundingClientRect().top + sy, span = Math.max(0, pin.offsetHeight - vh);
+        (pin.getAttribute('data-stops') || '').split(/\s+/).forEach(function(tok){ if (!tok) return; var m = tok.split('@'), f = parseFloat(m[0]); if (isNaN(f)) return; out.push({y: top + f * span, d: m[1] ? +m[1] || 0 : 0}); }); });
+      qa(doc, '[data-stop]').forEach(function(sec){
+        var top = sec.getBoundingClientRect().top + sy, h = sec.offsetHeight, k, n; out.push({y: top, d: 0});
+        /* a still block taller than the screen (the questions, with answers open): its foot too, and steps of four fifths of a screen between */
+        if (sec.getAttribute('data-stop') === 'end' && h > vh * 1.12){ n = Math.ceil((h - vh) / (vh * .8)); for (k = 1; k <= n; k++) out.push({y: top + (h - vh) * k / n, d: 0}); } });
+      out.push({y: max, d: 0});
+      out.forEach(function(o){ o.y = Math.round(Math.max(0, Math.min(max, o.y))); });
+      out.sort(function(a, b){ return a.y - b.y; });
+      var res = []; out.forEach(function(o){ var l = res[res.length - 1]; if (l && o.y - l.y < Math.max(24, vh * .04)){ if (o.d && !l.d) l.d = o.d; return; } res.push(o); });
+      return res;
+    }
+    function isReady(){ return ready || (ready = !!doc.querySelector('.pre.out') || !doc.querySelector('.pre')); }
+    function held(){ return root.classList.contains('mn-open') || root.classList.contains('fm-open'); }
+    function ease(t){ return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+    function soft(t){ var a = .16; return t < a ? t * t / (2 * a * (1 - a)) : t > 1 - a ? 1 - (1 - t) * (1 - t) / (2 * a * (1 - a)) : (t - a / 2) / (1 - a); }   /* an even pace with soft ends: a scene that is read */
+    function stopTw(){ tw = null; if (raf){ cancelAnimationFrame(raf); raf = 0; } expect = -1; }
+    function frame(now){
+      raf = 0; if (!tw) return;
+      var t = Math.min(1, (now - tw.t0) / tw.dur), y = tw.y0 + (tw.y1 - tw.y0) * (tw.soft ? soft(t) : ease(t));
+      if (t >= 1) y = tw.y1;
+      window.scrollTo(0, y); expect = window.pageYOffset;
+      if (t >= 1){ var q = tw.queue, dir = tw.dir; tw = null; endAt = now; expect = -1; if (q) go(dir); return; }
+      raf = requestAnimationFrame(frame);
+    }
+    function go(dir, from){
+      var S = stops(), y = window.pageYOffset, vh = vhNow(), eps = 8, i, tg = null, pv = null;
+      if (dir > 0){ for (i = 0; i < S.length; i++) if (S[i].y > y + eps){ tg = S[i]; pv = S[i - 1] || null; break; } }
+      else { for (i = S.length - 1; i >= 0; i--) if (S[i].y < y - eps){ tg = S[i]; break; } }
+      if (!tg) return false;
+      var dist = Math.abs(tg.y - y), dur = Math.max(.85, Math.min(2.7, .62 + .5 * dist / vh)), sf = false;
+      /* a way with its own time (forward only): the part of it still ahead takes its share */
+      if (dir > 0 && tg.d && pv){ var full = Math.max(1, tg.y - pv.y); dur = Math.max(1.1, tg.d * Math.min(1, dist / full)); sf = true; }
+      tw = {y0: y, y1: tg.y, t0: performance.now(), dur: dur * 1000, dir: dir, soft: sf, queue: 0};
+      if (!raf) raf = requestAnimationFrame(frame);
+      return true;
+    }
+    function hurry(){ if (!tw) return; var now = performance.now(), t = Math.min(1, (now - tw.t0) / tw.dur), yNow = window.pageYOffset, left = tw.dur * (1 - t);
+      tw.y0 = yNow; tw.t0 = now; tw.dur = Math.max(260, Math.min(left * .4, 700)); tw.soft = false; tw.queue = 1; }
+    /* the wheel: called by js/site.js with the push's size; true = taken */
+    function wheel(d){
+      if (!isReady() || held()) return false;
+      var now = performance.now(), dir = d > 0 ? 1 : -1, mag = Math.abs(d), gap = now - lastT;
+      var fresh = gap > 170 || dir !== lastDir || (now - gest0 > 480 && mag > lastMag * 1.7 + 14);
+      /* a wheel that keeps turning notch after notch is a new push once the page has rested a moment */
+      if (!fresh && !tw && mag >= 40 && now - endAt > 320) fresh = true;
+      lastT = now; lastDir = dir; lastMag = mag; if (fresh) gest0 = now;
+      if (!fresh) return true;                                           /* the rest of a push already answered (a trackpad's glide) */
+      if (mag < 2) return true;
+      if (tw){ if (dir !== tw.dir){ stopTw(); go(dir); } else hurry(); return true; }
+      if (!go(dir)) return true;
+      return true;
+    }
+    window.__hooks = { wheel: wheel, stops: stops, go: go, busy: function(){ return !!tw; } };
+    /* something else moved the page (the rail, a link, the scrollbar): the way is dropped */
+    window.addEventListener('scroll', function(){ if (tw && expect >= 0 && Math.abs(window.pageYOffset - expect) > 4) stopTw(); }, {passive: true});
+    window.addEventListener('keydown', function(e){
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !isReady() || held()) return;
+      var t = e.target, tn = t && t.tagName; if (tn === 'INPUT' || tn === 'TEXTAREA' || tn === 'SELECT' || (t && t.isContentEditable)) return;
+      var k = e.key, dir = k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey) ? 1 : k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey) ? -1 : 0;
+      if (!dir || (k === ' ' && (tn === 'BUTTON' || tn === 'A' || tn === 'VIDEO'))) return;
+      e.preventDefault(); if (tw){ if (dir !== tw.dir){ stopTw(); go(dir); } else hurry(); } else go(dir);
+    });
+    /* a finger: the page is the finger's while it is down and while it still glides; once it has stopped, the rest ahead takes
+       it if it is within nine tenths of a screen (a step back to the rest just left, if it was hardly left) */
+    if (coarse){
+      var down = false, idle = 0, yPrev = window.pageYOffset, tdir = 0;
+      var settle = function(){
+        if (down || tw || !isReady() || held()) return; if (window.visualViewport && Math.abs(window.visualViewport.scale - 1) > .02) return;
+        var S = stops(), y = window.pageYOffset, vh = vhNow(), a = null, b = null, i;
+        for (i = 0; i < S.length; i++){ if (S[i].y <= y + 2) a = S[i]; else { b = S[i]; break; } }
+        if (!a || !b || y - a.y < 6 || b.y - y < 6) return;
+        var gap = b.y - a.y, f = (y - a.y) / gap, to = null;
+        if (tdir >= 0){ if (f < .1 && y - a.y < vh * .25) to = a; else if (b.y - y <= vh * .9) to = b; }
+        else { if (f > .9 && b.y - y < vh * .25) to = b; else if (y - a.y <= vh * .9) to = a; }
+        if (!to) return;
+        var dist = Math.abs(to.y - y); tw = {y0: y, y1: to.y, t0: performance.now(), dur: Math.max(420, Math.min(1500, 380 + 900 * dist / vh)), dir: to.y > y ? 1 : -1, soft: false, queue: 0};
+        if (!raf) raf = requestAnimationFrame(frame);
+      };
+      var later = function(){ clearTimeout(idle); idle = setTimeout(settle, 170); };
+      window.addEventListener('touchstart', function(){ down = true; clearTimeout(idle); if (tw) stopTw(); }, {passive: true});
+      window.addEventListener('touchend', function(){ down = false; later(); }, {passive: true});
+      window.addEventListener('touchcancel', function(){ down = false; later(); }, {passive: true});
+      window.addEventListener('scroll', function(){ var y = window.pageYOffset; if (tw) { yPrev = y; return; } if (y !== yPrev){ tdir = y > yPrev ? 1 : -1; yPrev = y; } if (!down) later(); }, {passive: true});
+    }
+  })();
 })();
