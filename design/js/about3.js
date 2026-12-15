@@ -26,7 +26,7 @@
   /* ------------------------------------------------------------------ typograph: no hanging short words, the last two words tied */
   (function(){
     var SHORT; try { SHORT = new RegExp('(?<=^|[\\s(“"])(a|an|the|of|to|in|on|at|by|for|and|or|but|is|it|we|our|your|you|with|from|as|so|no|not|one|CI|—|–|\\+)\\s+(?=\\S)', 'gi'); } catch (e) { return; }
-    qsa('.sc p.t34, .sc p.t20, .tc-b p').forEach(function(n){
+    qsa('.sc p.t34, .sc p.t20, .tg-bio').forEach(function(n){
       var tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t, last = null;
       while ((t = tw.nextNode())){ t.nodeValue = t.nodeValue.replace(SHORT, function(m, w){ return w + '\u00A0'; }).replace(/\s+(—|–)/g, '\u00A0$1'); if (/\S/.test(t.nodeValue)) last = t; }
       if (last) last.nodeValue = last.nodeValue.replace(/\s+(\S+\s*)$/, '\u00A0$1');
@@ -190,7 +190,7 @@
     var ct = $('a-contact'); if (ct) ct.style.top = Math.round((BY['a-cta'].start + 2.3) * SP * H) + 'px';
     main.style.height = Math.round(s * SP * H + H) + 'px';
     mainTop = main.getBoundingClientRect().top + window.scrollY;
-    ringLayout(); planLayout(); teamLayout(); tmW = 0; dirty = false;
+    ringLayout(); planLayout(); teamLayout(); dirty = false;
     var cs = qsa('#ftCity'); cs.forEach(function(v){ var mtx = v.getScreenCTM && v.getScreenCTM(); if (mtx && mtx.a) v.style.setProperty('--ds', Math.max(mtx.a, .05).toFixed(4)); });
   }
   window.addEventListener('resize', function(){ dirty = true; });
@@ -209,7 +209,7 @@
      begin and end on the flat line, so the line never jumps between them). HEAD: [title in from, to, head out from, to, how far in frame units].
      Everything drawn on the canvas is drawn under that shift, at() adds it to what the script places, and the stage carries it as --lo for what
      the stylesheet hangs from the line. Phones keep the line in the middle */
-  var LO = 0, HEAD = {'a-story': [.15, .5, 3.85, 4.1, 100], 'a-why': [.15, .45, 5.3, 5.55, 170], 'a-you': [.3, .6, 4.56, 4.6, 190], 'a-team': [.5, .8, 6.1, 6.6, 90], 'a-exp': [.2, .5, 4.5, 4.9, 100]};
+  var LO = 0, HEAD = {'a-story': [.15, .5, 3.85, 4.1, 100], 'a-why': [.15, .45, 5.3, 5.55, 170], 'a-you': [.3, .6, 4.56, 4.6, 190], 'a-team': [.5, .8, 4.0, 4.3, 90], 'a-exp': [.2, .5, 4.5, 4.9, 100]};
   function headOff(id, q){ var h = HEAD[id]; if (!h || MQP.matches) return 0; var v = h.px != null ? h.px : h[4] * U; if (h.alt) v = lerp(v, h.alt[2], eio(sg(q, h.alt[0], h.alt[1])));   /* alt: another height for a later part of the scene */
     return Math.round(v * eio(sg(q, h[0], h[1])) * (1 - eio(sg(q, h[2], h[3])))); }
 
@@ -475,29 +475,40 @@
       g.beginPath(); g.arc(px + ar[0] * sc, py + ar[1] * sc, ar[2] * sc, ar[3] * Math.PI / 180, lerp(ar[3], ar[4], da) * Math.PI / 180); g.stroke(); }
   }
 
-  /* ================================================================== 07 OUR TEAM — one roof over ten disciplines; the people stand under it */
-  var dcL = qsa('#dcL .dc'), tm = $('tm'), tmW = 0;
+  /* ================================================================== 07 OUR TEAM — one roof over ten disciplines; the people stand under it.
+     15.12.2026 (the client's Notion and their reference for the block): the roof comes down to the line (4.0–4.45), the line opens into the
+     photograph of the whole team (4.45–5.0) and takes it back (5.85–6.4); then the people stand as a grid of portraits, two rows of six,
+     one after another (from 6.5; a phone shows the rows in turn), and leave before the line returns for the next scene (8.5–8.95) */
+  var dcL = qsa('#dcL .dc'), tg = $('tg'), tgP = qsa('#tg .tg-p'), tgC = tgP.map(function(p){ return qsa('.tg-c', p); }), phT = $('phTeam'), TAR = 2880 / 1920;
   var CSTEP = 145;
   function colX(i){ return (MQP.matches ? xl(421) : xm(960 - 4.5 * CSTEP)) + i * CSTEP * U; }   /* 16.11 18:07: under a centred head the roof is centred too (phones: from the left field, as it was) */
   function roofY(x, r){ var ev = ym(500), ap = ym(MQP.matches ? 290 : 330), xa = colX(0), xb = colX(9), mdx = (xa + xb) / 2, hw = (xb - xa) / 2, d = Math.abs(x - mdx); return lerp(MID, d >= hw ? ev : lerp(ap, ev, d / hw), r); }
   /* 15.11 15:57: the descriptions stand in the bottom right corner, under the last columns — on a low window the columns end a little higher,
      so the names under them keep 40 clear of the tallest description */
   var TBASE = 0;
-  function teamLayout(){ TBASE = ym(760);
-    /* the people: the strip of portraits is taller than the columns were, and only the title stands over it by then — the line rises as much as
-       the strip needs to end at the foot (4.0–4.4, as the columns leave and the portraits come) */
-    HEAD['a-team'].alt = [4.0, 4.4, Math.max(0, Math.min(90 * U, H - FOOT - (tm ? tm.offsetHeight : 0) - 10 * U - H / 2))]; }
+  function teamLayout(){ TBASE = ym(760); }
+  function card(c, a){ a = a <= .001 ? 0 : a >= .999 ? 1 : Math.round(a * 200) / 200; if (c.__a === a) return; c.__a = a; var st = c.style;
+    st.visibility = a > 0 ? 'visible' : 'hidden'; st.opacity = a; st.transform = a < 1 ? 'translate3d(0,' + ((1 - a) * 34 * U).toFixed(1) + 'px,0)' : ''; }
   function team(q, t, act){
-    var r = eio(sg(q, .05, .85)) * (1 - eio(sg(q, 6.2, 6.75))), i, colsOut = 1 - sg(q, 4.0, 4.3), base = TBASE;
+    var r = eio(sg(q, .05, .85)) * (1 - eio(sg(q, 4.0, 4.45))), i, j, colsOut = 1 - sg(q, 4.0, 4.3), base = TBASE;
     for (i = 0; i < 10; i++){ vis(dcL[i], eo(sg(q, 1.0 + i * .07, 1.25 + i * .07)) * colsOut); at(dcL[i], colX(i) - SQ * .375, base + (i % 2 ? 75 : 25) * U); }
-    /* the people: a strip of portraits that travels under the roof */
-    var sIn = sg(q, 4.2, 4.5) * (1 - sg(q, 6.0, 6.25));
-    if (sIn <= 0) vis(tm, 0);
-    else { if (!tmW) tmW = tm.scrollWidth; vis(tm, sIn); at(tm, lerp(colX(0) + 260 * U * (1 - eo(sg(q, 4.2, 4.6))), W - 50 * U - tmW, eio(sg(q, 4.5, 5.95))), ym(550)); }
+    /* the whole team: the line opens into the photograph — the full screen on a wide window, a band of the picture's own height on a tall one */
+    var k = q < 4.45 || q > 6.4 ? 0 : eio(sg(q, 4.45, 5.0)) * (1 - eio(sg(q, 5.85, 6.4)));
+    if (k <= 0) vis(phT, 0);
+    else { var hh = Math.min(H, W / TAR), ry = Math.round(H / 2 - hh / 2); vis(phT, 1); pic(phT, [0, ry, W, hh], coverRect(0, ry, W, hh, TAR, .5, .42)); clip(phT, 'inset(' + ((1 - k) * 50).toFixed(3) + '% 0)'); }
+    /* the people, one after another */
+    var ph = MQP.matches, gone = 1 - sg(q, 8.5, 8.75), any = 0;
+    for (i = 0; i < tgC.length; i++){
+      var t0 = ph ? 6.5 + i * 1.05 : 6.5 + i * .2, out = ph && i < tgC.length - 1 ? 1 - sg(q, t0 + .85, t0 + 1.0) : gone;
+      for (j = 0; j < tgC[i].length; j++){ var a = eo(sg(q, t0 + j * .04, t0 + .3 + j * .04)) * out; if (a > 0) any = 1; card(tgC[i][j], a); }
+    }
+    if (tg.__v !== any){ tg.__v = any; tg.style.visibility = any ? 'visible' : 'hidden'; }
     if (!act) return;
+    var la = (1 - sg(k, .02, .25)) * (1 - sg(q, 6.4, 6.6)) + sg(q, 8.7, 8.95);
+    if (la <= 0) return;
     var xs = [-10, colX(0), (colX(0) + colX(9)) / 2, colX(9), W + 10], p = [];
     for (i = 0; i < xs.length; i++) p.push(xs[i], roofY(xs[i], r));
-    ink(1); g.lineJoin = 'miter'; poly(p);
+    ink(la); g.lineJoin = 'miter'; poly(p);
     if (colsOut > 0) for (i = 0; i < 10; i++){
       var cxx = colX(i), d = eo(sg(q, .85 + i * .07, 1.2 + i * .07)); if (d <= 0) continue;
       var top = roofY(cxx, r); ink(.62 * colsOut, 1); seg(cxx, top, cxx, lerp(top, base, d)); sq(cxx, base, sg(d, .9, 1) * colsOut, SQ * .75);
@@ -562,7 +573,41 @@
   }
 
   var FN = {'a-top': cover, 'a-story': story, 'a-why': why, 'a-model': model, 'a-standard': standard, 'a-you': you, 'a-team': team, 'a-exp': exper, 'a-principles': princ, 'a-cta': cta};
-  qsa('.tc').forEach(function(c){ c.addEventListener('click', function(){ if (coarse) c.classList.toggle('flip'); }); });
+
+  /* ------------------------------------------------------------------ 07 · the biography: a press on a portrait opens a sheet with the whole
+     photograph, the name, the title and the client's text; ← → walk the team, Esc or the cross closes it. The page under it stands still */
+  (function(){
+    var cards = qsa('#tg .tg-c'), root = document.documentElement, box = null, cur = -1, last = null, im, kEl, nEl, rEl, bEl;
+    if (!cards.length) return;
+    function two(n){ return (n < 10 ? '0' : '') + n; }
+    function build(){
+      box = document.createElement('div'); box.className = 'tb'; box.id = 'tb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Team member');
+      box.innerHTML = '<button class="tb-x" type="button" aria-label="Close"><i></i><i></i></button><div class="tb-ph"><img alt=""></div>' +
+        '<div class="tb-tx"><span class="lab3 tb-k"></span><h3 class="t60 tb-n"></h3><span class="lab3 tb-r"></span><p class="tb-b"></p>' +
+        '<div class="tb-nav"><button class="tb-pv" type="button">Previous</button><button class="tb-nx" type="button">Next</button></div></div>';
+      document.body.appendChild(box);
+      im = qs('.tb-ph img', box); kEl = qs('.tb-k', box); nEl = qs('.tb-n', box); rEl = qs('.tb-r', box); bEl = qs('.tb-b', box);
+      qs('.tb-x', box).addEventListener('click', close);
+      qs('.tb-pv', box).addEventListener('click', function(){ show(cur - 1); });
+      qs('.tb-nx', box).addEventListener('click', function(){ show(cur + 1); });
+    }
+    function show(i){
+      var n = cards.length, c; cur = i = (i % n + n) % n; c = cards[i];
+      kEl.textContent = two(i + 1) + ' / ' + two(n); nEl.textContent = qs('.tg-n', c).textContent; rEl.innerHTML = qs('.tg-r', c).innerHTML; bEl.textContent = qs('.tg-bio', c).textContent;
+      var big = c.getAttribute('data-l'), small = qs('img', c);
+      im.alt = small.alt; im.classList.add('ld');
+      var pre = new Image(); pre.onload = pre.onerror = function(){ if (cards[cur] !== c) return; im.src = pre.naturalWidth ? big : small.currentSrc || small.src; im.classList.remove('ld'); }; pre.src = big;
+      qs('.tb-tx', box).scrollTop = 0; box.scrollTop = 0;
+    }
+    function open(i){ if (!box) build(); last = document.activeElement; show(i); smw.on = false;
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.add('tb-open'); qs('.tb-x', box).focus(); }); }); }
+    function close(){ if (!root.classList.contains('tb-open')) return; root.classList.remove('tb-open'); if (last && last.focus) last.focus({preventScroll: true}); }
+    cards.forEach(function(c, i){ c.addEventListener('click', function(){ open(i); }); });
+    document.addEventListener('keydown', function(e){ if (!root.classList.contains('tb-open')) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1);
+      else if (e.key === 'Tab'){ var f = qsa('button', box), a = document.activeElement, k = f.indexOf(a); e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); } });
+    window.addEventListener('wheel', function(e){ if (root.classList.contains('tb-open')) e.stopImmediatePropagation(); }, {capture: true, passive: true});
+  })();
 
   /* ================================================================== FOOTER · the homepage's street in hairlines; one window is ours */
   (function(){
