@@ -10,7 +10,7 @@
 <!-- the 3D intro starts sooner (user 09.11 "we still wait half a second or a second"): the import map comes first, the whole
      module graph is fetched in parallel instead of three waves, and the intro's textures start with the HTML instead of after three.js -->
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
-<link rel="modulepreload" href="js/pre3d.js?v=290d257e">
+<link rel="modulepreload" href="js/pre3d.js?v=6f722882">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
 <link rel="modulepreload" href="assets/vendor/three/addons/postprocessing/EffectComposer.js">
 <link rel="modulepreload" href="assets/vendor/three/addons/postprocessing/RenderPass.js">
@@ -27,15 +27,15 @@
 <link rel="modulepreload" href="assets/vendor/three/addons/shaders/OutputShader.js">
 <link rel="preload" href="assets/fonts/tg-ext.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/tg-ext-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=290d257e">
-<link rel="stylesheet" href="css/story.css?v=290d257e">
-<link rel="stylesheet" href="css/chapters.css?v=290d257e">
-<link rel="stylesheet" href="css/type.css?v=290d257e">
-<link rel="stylesheet" href="css/polish.css?v=290d257e">
-<link rel="stylesheet" href="css/v10.css?v=290d257e">
-<link rel="stylesheet" href="css/r3.css?v=290d257e">
-<link rel="stylesheet" href="css/form.css?v=290d257e">
-<link rel="stylesheet" href="css/r4.css?v=290d257e">
+<link rel="stylesheet" href="css/site.css?v=6f722882">
+<link rel="stylesheet" href="css/story.css?v=6f722882">
+<link rel="stylesheet" href="css/chapters.css?v=6f722882">
+<link rel="stylesheet" href="css/type.css?v=6f722882">
+<link rel="stylesheet" href="css/polish.css?v=6f722882">
+<link rel="stylesheet" href="css/v10.css?v=6f722882">
+<link rel="stylesheet" href="css/r3.css?v=6f722882">
+<link rel="stylesheet" href="css/form.css?v=6f722882">
+<link rel="stylesheet" href="css/r4.css?v=6f722882">
 <script>(function(){var h=location.hostname,q=location.search;if(/^ci-hero|^ci-preloader/.test(h)||/[?&]hero(=|&|$)/.test(q))document.documentElement.classList.add('hero-only');})();</script>
 <script>(function(){var d=document.documentElement,m=window.matchMedia,c=m&&m('(pointer: coarse)').matches,s=Math.max(screen.width||9999,screen.height||9999);if(c||s<1000||/[?&]lite/.test(location.search))d.classList.add('lite');})();</script>
 <script>(function(){if(!window.WebGL2RenderingContext)return;   /* the intro's textures, same picks as js/pre3d.js (hiDPI, room 1k/2k) */
@@ -222,7 +222,19 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
 <!-- ================================================================== 07 SUITE · row of words as tabs -->
 <section class="ch ch-suite" id="suite">
   <div class="su-pin" id="suPin"><div class="su-stage">
-  <div class="su-ph" aria-hidden="true"><img class="on" src="assets/r4/sv0.webp" alt="" loading="lazy" decoding="async"><img src="assets/r4/sv1.webp" alt="" loading="lazy" decoding="async"><img src="assets/r4/sv2.webp" alt="" loading="lazy" decoding="async"></div>
+  <!-- r4 · 15.12 22:06 (the user: «Там, где картинка, должна быть фотография проекта, который относится к этой услуге… Вставь туда фотографию
+       этого проекта, одну, и, может быть, чтобы она менялась… Должна быть кнопка на этой фотографии: «Открыть этот проект», мелкая, то есть
+       не сильно заметная»). The three homes and their photographs are the ones each solution's own page shows under «Projects Delivered by
+       CI Turnkey» / «Built Through CI Core» / «Projects Delivered Through CI Curated» (ci-turnkey.html, ci-core.html, ci-curated.html,
+       .tk-pj), in that page's order: the level's first home stands first, the other two follow, 6 s each (js/chapters.js suite()).
+       «Open Project» is working copy (the user's «Открыть этот проект»). -->
+  <div class="su-ph">
+    <img class="on" src="assets/ph/ch/1450-09a.webp" alt="Collectors Home" data-h="collectors-home.html" style="object-position:52.8% 65.2%" loading="lazy" decoding="async">
+    <img src="assets/ph/rtb/1430-11a.webp" alt="Room To Breathe" data-h="room-to-breathe.html" style="object-position:50% 71.3%" loading="lazy" decoding="async">
+    <img src="assets/ph/us/1511-09.webp" alt="Urban Sanctuary" data-h="urban-sanctuary.html" style="object-position:50% 66.5%" loading="lazy" decoding="async">
+    <span class="su-ph-ix" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+    <div class="su-ph-cap"><span class="su-ph-nm" id="suPjN">Collectors Home</span><a class="su-ph-go" id="suPjGo" href="collectors-home.html" aria-label="Open project: Collectors Home"><span class="t wc">Open Project</span><i class="sqd" aria-hidden="true"></i></a></div>
+  </div>
   <div class="su-hd"><h2 class="su-ttl wc">Our Services</h2><p class="su-sub">Choose the level of support that fits your project</p></div>
   <div class="su-wrap">
     <div class="su-left">
@@ -239,7 +251,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
     </div>
     <div class="su-right">
       <svg class="su-draw" id="suDraw" viewBox="0 0 2100 1500" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-      <div class="su-cnt"><span class="v" id="suCnt">8</span><span class="mono">LAYERS</span></div>
+      <!-- r4 · 15.12 22:06 (the user: «вот это 7 layers, 4 layers: текст этот не пишем. Мелкий под слоями… убираем»): the count under the stack is gone -->
     </div>
   </div>
   <div class="su-add">
@@ -335,34 +347,43 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
 <!-- r4 (the client's call, 11.12.2026: «его прям полностью пересобрать»): the block says OUR PROJECTS in large type, the project's name is
      small; the old title is the small line under it; square controls (no circles); a row of square frames is the index. Still a
      slider over the whole screen («мне нравится визуал на всей странице»), not scroll-driven. Higher on the page: right after About CI. -->
-<section class="pj5" id="projects" aria-roledescription="carousel" aria-label="Our Projects">
-  <div class="pj5-stage">
-    <div class="pj5-ph">
-        <figure class="pj5-im on" data-i="0"><img src="assets/pj/collectors.webp" srcset="assets/pj/collectors_m.webp 1200w, assets/pj/collectors.webp 2560w" sizes="100vw" alt="Collectors Home" decoding="async"></figure>
-        <figure class="pj5-im" data-i="1"><img src="assets/pj/urban.webp" srcset="assets/pj/urban_m.webp 1200w, assets/pj/urban.webp 1800w" sizes="100vw" alt="Urban Sanctuary" decoding="async" loading="lazy"></figure>
-        <figure class="pj5-im" data-i="2"><img src="assets/pj/breathe.webp" srcset="assets/pj/breathe_m.webp 1200w, assets/pj/breathe.webp 1800w" sizes="100vw" alt="Room To Breathe" decoding="async" loading="lazy"></figure>
-        <figure class="pj5-im" data-i="3"><img src="https://cidesignbuild.com/wp-content/uploads/2021/08/Deco-Home-01-1.jpg" sizes="100vw" alt="Modern Deco Home" decoding="async" loading="lazy"></figure>
-        <figure class="pj5-im" data-i="4"><img src="assets/pj/grant.webp" srcset="assets/pj/grant_m.webp 1200w, assets/pj/grant.webp 1800w" sizes="100vw" alt="Showpiece Home" decoding="async" loading="lazy"></figure>
-    </div>
-    <div class="pj5-veil" aria-hidden="true"></div>
-    <div class="pj5-hd">
-      <h2 class="pj5-ttl wc">Our<br>Projects</h2>
-      <p class="pj5-sub">Designed Around the People Who Live There</p>
-      <div class="pj5-lead"><p>Every CI home begins with a different client, a different residence, a different way of living</p><p>What connects them is the standard of thinking behind every decision: proportion, craftsmanship, precision, and an uncompromising commitment to the finished whole</p></div>
-    </div>
-    <div class="pj5-bar">
-      <div class="pj5-cs">
-          <a class="pj5-c on" data-i="0" href="collectors-home.html"><span class="k lab">01 / 05</span><span class="n">Collectors Home</span><span class="m lab"><span class="sqr"><span>Streeterville</span><span>Chicago</span><span>One Bennett Park</span></span></span></a>
-          <a class="pj5-c" data-i="1" href="urban-sanctuary.html"><span class="k lab">02 / 05</span><span class="n">Urban Sanctuary</span><span class="m lab"><span class="sqr"><span>Gold Coast</span><span>Chicago</span><span>Condominium</span></span></span></a>
-          <a class="pj5-c" data-i="2" href="room-to-breathe.html"><span class="k lab">03 / 05</span><span class="n">Room To Breathe</span><span class="m lab"><span class="sqr"><span>Lincoln Park</span><span>Chicago</span><span>Residence</span></span></span></a>
-          <a class="pj5-c" data-i="3" href="modern-deco-home.html"><span class="k lab">04 / 05</span><span class="n">Modern Deco Home</span><span class="m lab"><span class="sqr"><span>Gold Coast</span><span>Chicago</span><span>Condominium</span></span></span></a>
-          <a class="pj5-c" data-i="4" href="showpiece-home.html"><span class="k lab">05 / 05</span><span class="n">Showpiece Home</span><span class="m lab"><span class="sqr"><span>Lincoln Park</span><span>Chicago</span><span>Residence</span></span></span></a>
-      </div>
-      <ol class="pj5-th"><li><button type="button" class="on run" data-i="0" aria-label="Collectors Home"><img src="assets/r4/pj-t0.webp" alt="" loading="lazy" decoding="async"><span>01</span><i></i></button></li><li><button type="button" class="" data-i="1" aria-label="Urban Sanctuary"><img src="assets/r4/pj-t1.webp" alt="" loading="lazy" decoding="async"><span>02</span><i></i></button></li><li><button type="button" class="" data-i="2" aria-label="Room To Breathe"><img src="assets/r4/pj-t2.webp" alt="" loading="lazy" decoding="async"><span>03</span><i></i></button></li><li><button type="button" class="" data-i="3" aria-label="Modern Deco Home"><img src="https://cidesignbuild.com/wp-content/uploads/2021/08/Deco-Home-01-1.jpg" alt="" loading="lazy" decoding="async"><span>04</span><i></i></button></li><li><button type="button" class="" data-i="4" aria-label="Showpiece Home"><img src="assets/r4/pj-t4.webp" alt="" loading="lazy" decoding="async"><span>05</span><i></i></button></li></ol>
-      <div class="pj5-ctl">
-        <button class="pj5-ar prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button class="pj5-ar next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <a class="r3btn pj5-cta" href="portfolio.html"><span class="t">View Full<br>Portfolio</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a>
+<!-- r4 · 15.12 21:54 (the user, with a frame of oblikworks.com: «давай его покажем таким образом. Вот так расположим картинки, название
+     проекта… чтобы картинка была кликабельной и переносила на страницу проекта. Была кнопка… просмотреть все проекты, а текст, который
+     у нас есть на блоке проектов, мы расположим над этим блоком… мы не полностью копируем, делаем в нашей стилистике, но идея такая»):
+     the block's words stand over it; under them the five homes hang in one row from one line — two wide frames, two squares, one
+     narrow upright — each with its number, name and place under it, each a link to its page. The row is wider than the screen: the
+     block holds the screen while the page scrolls and the row passes sideways (js/r4.js); the way to the portfolio closes the row.
+     On phones the row is swiped. The words are the block's own, unchanged; «Our Projects» is still working copy. -->
+<section class="pj6" id="projects" aria-label="Our Projects">
+  <div class="pj6-hd">
+    <h2 class="pj6-ttl wc"><span class="pj6-w1">Our</span> <span class="pj6-w2">Projects</span></h2>
+    <p class="pj6-sub">Designed Around the People Who Live There</p>
+    <div class="pj6-lead"><p>Every CI home begins with a different client, a different residence, a different way of living</p><p>What connects them is the standard of thinking behind every decision: proportion, craftsmanship, precision, and an uncompromising commitment to the finished whole</p></div>
+  </div>
+  <div class="pj6-run">
+    <div class="pj6-pin">
+      <div class="pj6-line">
+        <a class="pj6-i w" href="collectors-home.html" style="--i:0">
+          <span class="pj6-ph"><img src="assets/pj/collectors.webp" srcset="assets/pj/collectors_m.webp 1200w, assets/pj/collectors.webp 2560w" sizes="(max-aspect-ratio: 1/1) 82vw, 48vw" alt="Collectors Home" decoding="async" loading="lazy"><i class="sqd" aria-hidden="true"></i><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i></span>
+          <span class="pj6-cap"><span class="k">01 / 05</span><span class="n">Collectors Home</span><span class="m"><span class="sqr"><span>Streeterville</span><span>Chicago</span><span>One Bennett Park</span></span></span></span>
+        </a>
+        <a class="pj6-i s" href="urban-sanctuary.html" style="--i:1">
+          <span class="pj6-ph"><img src="assets/pj/urban.webp" srcset="assets/pj/urban_m.webp 1200w, assets/pj/urban.webp 1800w" sizes="(max-aspect-ratio: 1/1) 56vw, 26vw" alt="Urban Sanctuary" decoding="async" loading="lazy" style="object-position:40% 50%"><i class="sqd" aria-hidden="true"></i><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i></span>
+          <span class="pj6-cap"><span class="k">02 / 05</span><span class="n">Urban Sanctuary</span><span class="m"><span class="sqr"><span>Gold Coast</span><span>Chicago</span><span>Condominium</span></span></span></span>
+        </a>
+        <a class="pj6-i n" href="room-to-breathe.html" style="--i:2">
+          <span class="pj6-ph"><img src="assets/pj/breathe.webp" srcset="assets/pj/breathe_m.webp 1200w, assets/pj/breathe.webp 1800w" sizes="(max-aspect-ratio: 1/1) 48vw, 22vw" alt="Room To Breathe" decoding="async" loading="lazy" style="object-position:45% 50%"><i class="sqd" aria-hidden="true"></i><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i></span>
+          <span class="pj6-cap"><span class="k">03 / 05</span><span class="n">Room To Breathe</span><span class="m"><span class="sqr"><span>Lincoln Park</span><span>Chicago</span><span>Residence</span></span></span></span>
+        </a>
+        <a class="pj6-i s" href="modern-deco-home.html" style="--i:3">
+          <span class="pj6-ph"><img src="https://cidesignbuild.com/wp-content/uploads/2021/08/Deco-Home-01-1.jpg" alt="Modern Deco Home" decoding="async" loading="lazy"><i class="sqd" aria-hidden="true"></i><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i></span>
+          <span class="pj6-cap"><span class="k">04 / 05</span><span class="n">Modern Deco Home</span><span class="m"><span class="sqr"><span>Gold Coast</span><span>Chicago</span><span>Condominium</span></span></span></span>
+        </a>
+        <a class="pj6-i w" href="showpiece-home.html" style="--i:4">
+          <span class="pj6-ph"><img src="assets/pj/grant.webp" srcset="assets/pj/grant_m.webp 1200w, assets/pj/grant.webp 1800w" sizes="(max-aspect-ratio: 1/1) 82vw, 48vw" alt="Showpiece Home" decoding="async" loading="lazy" style="object-position:62% 50%"><i class="sqd" aria-hidden="true"></i><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i></span>
+          <span class="pj6-cap"><span class="k">05 / 05</span><span class="n">Showpiece Home</span><span class="m"><span class="sqr"><span>Lincoln Park</span><span>Chicago</span><span>Residence</span></span></span></span>
+        </a>
+        <div class="pj6-end"><a class="r3btn pj6-cta" href="portfolio.html"><span class="t">View Full<br>Portfolio</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a></div>
       </div>
     </div>
   </div>
@@ -509,13 +530,13 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
   <a href="#cta" data-ch="cta"><span>08</span><span class="t">Contact</span><i></i></a>
 </nav>
 
-<script type="module" src="js/pre3d.js?v=290d257e"></script>
-<script src="js/typo.js?v=290d257e"></script>
-<script src="js/site.js?v=290d257e"></script>
-<script src="js/chapters.js?v=290d257e"></script>
-<script src="js/v10.js?v=290d257e"></script>
-<script src="js/r3.js?v=290d257e"></script>
-<script src="js/r4.js?v=290d257e"></script>
-<script src="js/form.js?v=290d257e"></script>
+<script type="module" src="js/pre3d.js?v=6f722882"></script>
+<script src="js/typo.js?v=6f722882"></script>
+<script src="js/site.js?v=6f722882"></script>
+<script src="js/chapters.js?v=6f722882"></script>
+<script src="js/v10.js?v=6f722882"></script>
+<script src="js/r3.js?v=6f722882"></script>
+<script src="js/r4.js?v=6f722882"></script>
+<script src="js/form.js?v=6f722882"></script>
 </body>
 </html>

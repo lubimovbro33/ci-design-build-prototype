@@ -659,6 +659,7 @@
     if (!chap) return;
     var ftr = $('footer'), ftop = ftr ? ftr.getBoundingClientRect().top : 1e9;   /* the footer has its own street line: the rail steps aside */
     chap.classList.toggle('show', state.done && y > vh * .7 && ftop > vh * .92);
+    document.documentElement.classList.toggle('nav-on', state.done && y > vh * .7);   /* r4 (the user, 15.12 21:59: «Верхнее меню должно появляться при скролле, когда у нас появляется нижнее меню»): the header's page names come with the rail (css/r4.css) */
     var gr = chap.__gr || (chap.__gr = document.querySelector('.grain')); if (gr) gr.classList.toggle('on', state.done && y > vh * .7);   /* v10: grain from the first drawn chapter on; the hero stays as approved */
     var idx = 0, tops = chapSecs.map(function(s){ return s.getBoundingClientRect().top + y; });
     for (var i = 0; i < tops.length; i++) if (y + vh * .5 >= tops[i]) idx = i;

@@ -1,5 +1,6 @@
 /* r4 · the client's call of 11.12.2026 (the home page): the blocks rebuilt in this round — Our Projects, the clients' films, the last
-   block. None of them is driven by the scroll: each is a slider or a still screen, so nothing here can lag behind the wheel. */
+   block. The films and the last block are not driven by the scroll: each is a slider or a still screen. Our Projects (15.12) is a
+   row that passes sideways while its block holds the screen: one transform a frame. */
 (function(){
   'use strict';
   function qa(root, s){ return [].slice.call(root.querySelectorAll(s)); }
@@ -47,34 +48,53 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
   })();
 
-  /* ---------------------------------------------------------------- Our Projects: arrows, the square index, swipe, keys; 7 s a slide */
+  /* ---------------------------------------------------------------- Our Projects: five frames in one row, wider than the screen (the user, 15.12 21:54, with a
+     frame of oblikworks.com: «Вот так расположим картинки… идея такая»). The block holds the screen and the row passes sideways with
+     the scroll: .pj6-run is as high as the screen plus the row's overflow (÷ SPD) plus a short rest at the end, .pj6-pin is sticky in
+     it, and the row's shift is the share of that way already scrolled. Only a transform is written, once a frame, while the block
+     is near the screen. Phones, narrow windows, «reduce motion»: nothing is pinned — the row is a strip moved by hand (css/r4.css).
+     A frame reached with the keyboard is brought on screen: the page is scrolled to where the row shows it.
+     The blue line over the row begins under the word «Projects»: its left edge is measured → --w2x. */
   (function(){
-    var sec = document.querySelector('.pj5'); if (!sec) return;
-    var ims = qa(sec, '.pj5-im'), cs = qa(sec, '.pj5-c'), ths = qa(sec, '.pj5-th button'), N = ims.length, cur = 0, lock = 0;
-    function show(s){
-      cur = s;
-      ims.forEach(function(e, k){ e.classList.toggle('on', k === s); });
-      cs.forEach(function(e, k){ e.classList.toggle('on', k === s); e.tabIndex = k === s ? 0 : -1; });
-      ths.forEach(function(e, k){ e.classList.toggle('on', k === s); e.classList.remove('run'); });
-      void sec.offsetWidth; ths[s].classList.add('run');
+    var sec = document.querySelector('.pj6'); if (!sec) return;
+    var hd = sec.querySelector('.pj6-hd'), ttl = sec.querySelector('.pj6-ttl'), w2 = sec.querySelector('.pj6-w2'), run = sec.querySelector('.pj6-run'), pin = sec.querySelector('.pj6-pin'), line = sec.querySelector('.pj6-line');
+    var mq = window.matchMedia ? window.matchMedia('(max-aspect-ratio: 1/1), (max-width:900px), (prefers-reduced-motion:reduce)') : null;
+    var SPD = 1.4, flow = false, trv = 0, way = 0, last = -1, raf = 0, near = true;
+    function measure(){
+      if (w2 && ttl) hd.style.setProperty('--w2x', Math.max(0, w2.getBoundingClientRect().left - ttl.getBoundingClientRect().left).toFixed(1) + 'px');
+      flow = !!(mq && mq.matches);
+      if (flow){ run.style.height = ''; line.style.transform = ''; trv = way = 0; last = -1; return; }
+      trv = Math.max(0, line.offsetWidth - pin.clientWidth); way = trv / SPD;
+      run.style.height = 'calc(100vh + ' + Math.round(way + (trv > 0 ? window.innerHeight * .12 : 0)) + 'px)';
+      last = -1; draw();
     }
-    function go(s){ s = (s + N) % N; var now = performance.now(); if (s === cur || now < lock) return; lock = now + 700; show(s); }
-    ths.forEach(function(b, i){ b.addEventListener('click', function(){ go(i); }); });
-    sec.querySelector('.pj5-ar.prev').addEventListener('click', function(){ go(cur - 1); });
-    sec.querySelector('.pj5-ar.next').addEventListener('click', function(){ go(cur + 1); });
-    sec.addEventListener('animationend', function(e){ if (e.animationName === 'pj5-prog') go(cur + 1); });
-    qa(sec, '.pj5-bar').forEach(function(el){
-      el.addEventListener('pointerenter', function(e){ if (e.pointerType !== 'touch') sec.classList.add('hold'); });
-      el.addEventListener('pointerleave', function(){ sec.classList.remove('hold'); });
+    function draw(){
+      raf = 0; if (flow || !near) return;
+      var p = way > 0 ? Math.max(0, Math.min(1, -run.getBoundingClientRect().top / way)) : 0;
+      if (p === last) return; last = p;
+      line.style.transform = 'translate3d(' + (-p * trv).toFixed(1) + 'px,0,0)';
+    }
+    function ask(){ if (!raf) raf = requestAnimationFrame(draw); }
+    window.addEventListener('scroll', ask, {passive: true});
+    window.addEventListener('resize', measure); window.addEventListener('load', measure);
+    if (mq){ if (mq.addEventListener) mq.addEventListener('change', measure); else if (mq.addListener) mq.addListener(measure); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    line.addEventListener('focusin', function(e){
+      var it = e.target.closest ? e.target.closest('.pj6-i, .pj6-end') : null; if (!it || flow || trv <= 0) return;
+      var x = it.offsetLeft, w = it.offsetWidth, vw = pin.clientWidth, sh = last < 0 ? 0 : last * trv, m = line.firstElementChild ? line.firstElementChild.offsetLeft : 0;
+      if (x - sh >= m - 1 && x + w - sh <= vw - m + 1) return;   /* already whole on screen */
+      var p = Math.max(0, Math.min(1, (x - m) / trv));
+      window.scrollTo(0, run.getBoundingClientRect().top + window.scrollY + p * way);
     });
-    sec.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1); });
-    var sx = null, sy = 0, stage = sec.querySelector('.pj5-stage');
-    stage.addEventListener('pointerdown', function(e){ if (e.pointerType === 'mouse' || e.target.closest('.pj5-bar')) return; sx = e.clientX; sy = e.clientY; });
-    stage.addEventListener('pointerup', function(e){ if (sx === null) return; var dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1)); });
-    cs.forEach(function(e, k){ e.tabIndex = k === 0 ? 0 : -1; });
-    sec.classList.add('paused');
-    if ('IntersectionObserver' in window) new IntersectionObserver(function(en){ sec.classList.toggle('paused', !en[0].isIntersecting); }, {threshold: .5}).observe(sec);
-    else sec.classList.remove('paused');
+    /* the words and the row come in once */
+    [ttl, sec.querySelector('.pj6-sub')].concat(qa(sec, '.pj6-lead p')).forEach(function(e, i){ if (e){ e.classList.add('r4rv'); e.style.setProperty('--rd', (i * .09).toFixed(2) + 's'); } });
+    sec.classList.add('js');
+    if ('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); }, {threshold: .12});
+      io.observe(hd); io.observe(run);
+      new IntersectionObserver(function(es){ near = es[es.length - 1].isIntersecting; if (near){ last = -1; ask(); } }, {rootMargin: '50% 0px'}).observe(run);
+    } else { hd.classList.add('in'); run.classList.add('in'); }
+    measure();
   })();
 
   /* ---------------------------------------------------------------- The clients' films: arrows, swipe, keys; no timer — the reader leads */

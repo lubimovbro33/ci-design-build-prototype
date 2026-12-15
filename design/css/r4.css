@@ -4,39 +4,50 @@
 /* ---------- the hero story: the three squares come at once and merge in one move (js/site.js S_END 10.6 → 8.4) */
 .hpin{height:940vh}
 
-/* ---------- header: the site's key pages are visible at once and stay while scrolling (the client's call, 11.12: «ключевые пункты меню
-   сайта сразу наверх… и оно там остаётся»). They stand beside the logo and are drawn the way the rail at the foot of the page draws its
-   chapters: a hairline with a tick at its left end, the word under it, no plate — the user, 15.12: «меню (About Us, Portfolio,
-   Solutions) должно быть расположено ближе к логотипу… и оформлено в стилистике меню, которое у нас внизу… слева от него такой
-   знак… не в рамке, просто текстом… При наведении оно серое, становится белым». Same face, size and measures as .chap a (36 px high,
-   12 px apart, the tick 5 px); grey at rest, on hover the word turns white and the hairline fills from the tick, as the rail's does
-   while a chapter is read. The hairlines lie on the line of the mark's top edge and of the buttons' top edge (24u).
+/* ---------- header: the site's key pages stand in the header while the page is read (the client's call, 11.12: «ключевые пункты меню
+   сайта сразу наверх… и оно там остаётся»). They stand beside the logo, with no plate — the user, 15.12 21:15: «меню (About Us,
+   Portfolio, Solutions) должно быть расположено ближе к логотипу… слева, справа от него такой знак [ ]… не в рамке, просто текстом…
+   При наведении оно серое, становится белым», and 15.12 21:59, after the first reading (a hairline with a tick over each word, as the
+   rail draws its chapters): «Верхнее меню должно появляться при скролле, когда у нас появляется нижнее меню… должна быть скобочка,
+   потом текст, потом опять скобочка, и расположить его по вертикали посредине правых кнопок».
+   · Each name stands between two square brackets drawn with hairlines (three sides of a box, the ticks 5 px long — the rail's tick);
+     grey at rest, white on hover, and the brackets step apart by 3 px.
+   · The row is as high as the buttons at the right and starts on their top edge (24u), so the words lie on the buttons' middle line.
+   · It comes with the rail at the foot of the page and by the same rule (js/site.js updateChap sets html.nav-on past .7 of the first
+     screen), in the same .6 s; on the first screen the header is the mark and the buttons only.
    · The logo shrinks with the first half-screen (js/site.js updateLogo writes its scale to --lk on the header): the words keep the
-     same distance from the mark on the way.
+     same distance from the mark.
    · With no plate under them the words read what lies under them, as the rail's chapters do (js/r4.js sets .lt): ink over a light
      panel — the white card of The CI Difference, an open answer of the FAQ; over photographs a soft shadow keeps the grey readable.
    The full menu is still under the square. */
 @media (min-width:901px){
-  html body .hdr .cell:first-child{display:flex!important;position:absolute;right:auto;left:calc(145 * var(--u));top:calc(24 * var(--u));height:36px;
-    align-items:stretch;gap:0;transform:translateX(calc((var(--lk, 1) - .609) * 133 * var(--u)));transition:opacity .5s}
+  html body .hdr .cell:first-child{display:flex!important;position:absolute;right:auto;left:calc(145 * var(--u));top:calc(24 * var(--u));height:max(44px, calc(78 * var(--u)));
+    align-items:center;gap:0;opacity:0;visibility:hidden;pointer-events:none;
+    transform:translateX(calc((var(--lk, 1) - .609) * 133 * var(--u))) translateY(-8px);
+    transition:opacity .6s var(--e-out), transform .6s var(--e-out), visibility 0s .6s}
+  html.nav-on body .hdr .cell:first-child{opacity:1;visibility:visible;pointer-events:auto;
+    transform:translateX(calc((var(--lk, 1) - .609) * 133 * var(--u)));transition:opacity .6s var(--e-out), transform .6s var(--e-out), visibility 0s}
   html body .hdr .cell:first-child::before{display:none}
-  .hdr .nav{display:flex;gap:12px;align-items:stretch}
-  html body .hdr .nav a{--c:255,255,255;display:flex;align-items:center;position:relative;overflow:visible;padding:0 calc(30 * var(--u)) 0 0;color:rgba(var(--c),.55);
+  .hdr .nav{display:flex;gap:max(14px, calc(26 * var(--u)));align-items:center}
+  html body .hdr .nav a{--c:255,255,255;--bw:5px;--bh:max(22px, calc(30 * var(--u)));--bg:max(8px, calc(12 * var(--u)));display:flex;align-items:center;position:relative;overflow:visible;
+    height:var(--bh);padding:0 calc(var(--bw) + var(--bg));color:rgba(var(--c),.55);line-height:1;
     text-decoration:none;white-space:nowrap;opacity:1;text-shadow:0 0 14px rgba(0,0,0,.55), 0 0 3px rgba(0,0,0,.4);transition:color .45s var(--e-out)}
   html body .hdr .nav a.lt{--c:29,29,29;color:rgba(var(--c),.62);text-shadow:none}
   .hdr .nav a:nth-child(n+4){display:none!important}
   .hdr .nav a .t, html body .hdr .nav a:hover .t{transform:none;transition:none}
-  .hdr .nav a::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;
-    background:linear-gradient(rgb(var(--c)), rgb(var(--c))) 0 0 / 0% 100% no-repeat, rgba(var(--c),.3);transition:background-size .7s cubic-bezier(.16,1,.3,1)}
-  .hdr .nav a::before{content:"";position:absolute;left:0;top:1px;width:1px;height:5px;background:rgba(var(--c),.3);transition:background-color .3s}
+  .hdr .nav a::before, .hdr .nav a::after{content:"";position:absolute;top:0;bottom:0;width:var(--bw);box-sizing:border-box;border:1px solid rgba(var(--c),.55);background:none;
+    transition:transform .5s cubic-bezier(.16,1,.3,1), border-color .45s var(--e-out)}
+  .hdr .nav a::before{left:0;border-right:0}
+  .hdr .nav a::after{right:0;left:auto;border-left:0}
+  html body .hdr .nav a.lt::before, html body .hdr .nav a.lt::after{border-color:rgba(var(--c),.62)}
   html body .hdr .nav a:hover, html body .hdr .nav a:focus-visible{color:rgb(var(--c))}
-  .hdr .nav a:hover::after, .hdr .nav a:focus-visible::after{background-size:100% 100%, auto}
-  .hdr .nav a:hover::before, .hdr .nav a:focus-visible::before{background:rgb(var(--c))}
-  .hdr .nav a:focus-visible{outline:1px solid rgb(var(--c));outline-offset:4px}
+  html body .hdr .nav a:hover::before, html body .hdr .nav a:focus-visible::before{border-color:rgb(var(--c));transform:translateX(-3px)}
+  html body .hdr .nav a:hover::after, html body .hdr .nav a:focus-visible::after{border-color:rgb(var(--c));transform:translateX(3px)}
+  .hdr .nav a:focus-visible{outline:none}
   body.is-intro .hdr .cell:first-child{opacity:0;pointer-events:none}
-  html.mn-open .hdr .cell:first-child{opacity:0;pointer-events:none}
+  html.mn-open body .hdr .cell:first-child{opacity:0;pointer-events:none}
 }
-@media (min-width:901px) and (prefers-reduced-motion:reduce){ .hdr .nav a::after{transition:none} }
+@media (min-width:901px) and (prefers-reduced-motion:reduce){ html body .hdr .cell:first-child, .hdr .nav a::before, .hdr .nav a::after{transition:none} }
 
 /* ---------- header, the button «Build Your Better Life» (the user, 15.12: «что-то очень съехали поля слева. Нужно расположить текст в
    этой кнопке слева, чтобы поля были равны верхним и нижним»). The label stood in the middle of the plaque (css/site.css, 04.12), so
@@ -122,8 +133,23 @@ html body .hdr .cta-blk .t{left:calc(max(44px, calc(78 * var(--u))) / 2 - .99em)
 #suite .su-nm{font-size:38px!important;letter-spacing:-.02em;text-transform:uppercase;fill:rgba(255,255,255,.6)!important}
 #suite .su-lab.em .su-nm{fill:#FFFFFF!important}
 #suite .su-layer.add .su-lab .su-nm{fill:#96A8BF!important}
-#suite .su-cnt .v{font-family:var(--fx)!important;font-size:max(10px, calc(14 * var(--u)))!important;letter-spacing:0!important;line-height:1!important}
-#suite .su-cnt .mono{font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)))!important;letter-spacing:0;color:#96A8BF!important}
+/* 15.12 22:06 (the user: «Там, где картинка, должна быть фотография проекта, который относится к этой услуге… Должна быть кнопка на этой
+   фотографии: «Открыть этот проект», мелкая, то есть не сильно заметная»): the photograph is a home built through the chosen level;
+   at its foot, over a soft shade, the home's name and a small outlined button with the site's square; three squares in the corner
+   say which of the level's three homes is shown. The count under the stack («8 Layers») is gone. */
+#suite .su-ph{z-index:3;pointer-events:auto}   /* over .su-wrap (z 2, the whole stage): the button must take the pointer; nothing of the wrap stands under the photograph */
+#suite .su-ph::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6));pointer-events:none}
+#suite .su-ph-ix{position:absolute;z-index:2;right:max(10px, calc(16 * var(--u)));top:max(10px, calc(16 * var(--u)));display:flex;gap:6px}
+#suite .su-ph-ix i{display:block;width:5px;height:5px;background:rgba(255,255,255,.38);transition:background-color .5s}
+#suite .su-ph-ix i.on{background:#FFFFFF}
+#suite .su-ph-cap{position:absolute;z-index:2;left:max(10px, calc(16 * var(--u)));right:max(10px, calc(16 * var(--u)));bottom:max(10px, calc(16 * var(--u)));display:flex;align-items:center;justify-content:space-between;gap:calc(16 * var(--u))}
+#suite .su-ph-nm{min-width:0;font-family:var(--fx);font-weight:400;font-size:max(10px, calc(14 * var(--u)));line-height:1.1;letter-spacing:0;text-transform:uppercase;color:#FFFFFF}
+#suite .su-ph-go{pointer-events:auto;position:relative;flex:none;display:flex;align-items:center;box-sizing:border-box;height:max(26px, calc(34 * var(--u)));padding:0 calc(12 * var(--u) + 15px) 0 max(9px, calc(12 * var(--u)));border:1px solid rgba(255,255,255,.45);
+  color:#FFFFFF;text-decoration:none;font-family:var(--fx);font-weight:400;font-size:max(10px, calc(13 * var(--u)));line-height:1;letter-spacing:0;text-transform:uppercase;white-space:nowrap;transition:background-color .35s, color .35s, border-color .35s}
+#suite .su-ph-go .t{font:inherit;letter-spacing:inherit;color:inherit;transform:none}
+#suite .su-ph-go .sqd{position:absolute;right:max(7px, calc(10 * var(--u)));top:50%;width:5px;height:5px;margin-top:-2.5px;background:#FFFFFF;transition:background-color .35s}
+#suite .su-ph-go:hover, #suite .su-ph-go:focus-visible{background:#FFFFFF;border-color:#FFFFFF;color:#000;outline:none}
+#suite .su-ph-go:hover .sqd, #suite .su-ph-go:focus-visible .sqd{background:#000}
 @media (min-aspect-ratio: 1/1){
   #suite .su-left{top:calc(50vh - 190 * var(--u))!important}
   #suite .su-desc{margin-top:calc(36 * var(--u))!important}
@@ -131,7 +157,6 @@ html body .hdr .cta-blk .t{left:calc(max(44px, calc(78 * var(--u))) / 2 - .99em)
   #suite .su-desc .su-p{font-size:max(15px, calc(26 * var(--u)))!important;line-height:1.12!important}
   #suite .su-btn{margin-top:calc(36 * var(--u))!important}
   #suite .su-right{left:calc(650 * var(--u))!important;right:auto!important;top:calc(50vh - 330 * var(--u))!important;width:calc(560 * var(--u))!important;height:calc(560 * var(--u))!important}
-  #suite .su-cnt{display:flex!important;flex-direction:row!important;position:absolute;left:calc(12 * var(--u));right:auto;top:auto;bottom:calc(-30 * var(--u));gap:8px;align-items:baseline;color:#FFFFFF}
   #suite .su-ph{left:calc(1250 * var(--u));right:calc(50 * var(--u));top:max(84px, calc(130 * var(--u)));bottom:calc(max(129 * var(--u), 84px) + 36px + 40 * var(--u))}
 }
 @media (max-aspect-ratio: 1/1){
@@ -141,7 +166,6 @@ html body .hdr .cta-blk .t{left:calc(max(44px, calc(78 * var(--u))) / 2 - .99em)
   #suite .su-stage{display:flex;flex-direction:column}
   #suite .su-hd{position:static;padding:0 20px 22px;order:-1}   /* the name of the block first, then its photograph */
   #suite .su-ph{position:relative;margin:0 20px 24px;height:62vw}
-  #suite .su-cnt{display:none!important}
 }
 
 /* ---------- Philosophy: the key lines larger; a little less scroll */
@@ -250,58 +274,89 @@ html body .hdr .cta-blk .t{left:calc(max(44px, calc(78 * var(--u))) / 2 - .99em)
 }
 @media (prefers-reduced-motion: reduce){ .pr7-pin{height:auto} .pr7-stage{position:relative} }
 
-/* ---------- Our Projects (rebuilt; the client's call, 11.12.2026): the whole screen is the photograph; «Our Projects» large, the project's
-   name small; square arrows, a row of square frames as the index; nothing here is driven by the scroll */
-.pj5{position:relative;z-index:2;background:#000;color:#FFFFFF}
-.pj5-stage{position:relative;height:100vh;min-height:560px;overflow:hidden}
-.pj5-ph{position:absolute;inset:0}
-.pj5-im{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.1s ease;overflow:hidden}
-.pj5-im img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 8s linear}
-.pj5-im.on{opacity:1;z-index:1}
-.pj5-im.on img{transform:scale(1)}
-.pj5-veil{position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.5) 30%,rgba(0,0,0,0) 62%),linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.25) 34%,rgba(0,0,0,0) 52%),linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 22%)}
-.pj5-hd{position:absolute;z-index:3;left:calc(48 * var(--u));top:max(96px, calc(150 * var(--u)));width:calc(620 * var(--u))}
-.pj5-ttl{margin:0;font-family:var(--fx);font-weight:700;font-size:max(40px, calc(124 * var(--u)));line-height:.86;letter-spacing:-.07em;text-transform:uppercase;color:#FFFFFF}
-.pj5-sub{margin:calc(34 * var(--u)) 0 0;font-family:var(--fx);font-weight:400;font-size:max(15px, calc(28 * var(--u)));line-height:1;letter-spacing:-.03em;text-transform:uppercase;color:#96A8BF;max-width:calc(470 * var(--u))}
-.pj5-lead{margin-top:calc(30 * var(--u));max-width:calc(440 * var(--u))}
-.pj5-lead p{margin:0 0 calc(14 * var(--u));font-family:var(--fz);font-size:max(13px, calc(20 * var(--u)));line-height:1.15;letter-spacing:-.05em;color:#FFFFFF}
-.pj5-bar{position:absolute;z-index:3;left:calc(48 * var(--u));right:calc(48 * var(--u));bottom:max(calc(50 * var(--u)), 58px);display:flex;align-items:flex-end;gap:calc(24 * var(--u))}
-.pj5-cs{position:relative;flex:1 1 auto;min-width:0;height:calc(140 * var(--u));min-height:96px}
-.pj5-c{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:calc(12 * var(--u));padding-top:calc(16 * var(--u));border-top:1px solid rgba(255,255,255,.4);color:#FFFFFF;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .5s, transform .7s cubic-bezier(.16,1,.3,1), visibility 0s .5s}
-.pj5-c.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s .25s, transform .8s cubic-bezier(.16,1,.3,1) .25s, visibility 0s}
-.pj5-c .k{font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)));line-height:1;color:#96A8BF}
-.pj5-c .n{font-family:var(--fx);font-weight:400;font-size:max(17px, calc(34 * var(--u)));line-height:1;letter-spacing:-.03em;text-transform:uppercase}
-.pj5-c .m{font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)));line-height:1.14;text-transform:uppercase;color:#FFFFFF}
-.pj5-th{flex:none;display:flex;gap:calc(10 * var(--u));margin:0;padding:0;list-style:none}
-.pj5-th button{position:relative;display:block;width:calc(140 * var(--u));height:calc(140 * var(--u));min-width:64px;min-height:64px;padding:0;border:1px solid rgba(255,255,255,.3);background:#111;color:#FFFFFF;cursor:pointer;overflow:hidden;transition:border-color .4s}
-.pj5-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;transition:opacity .5s, transform 1.2s cubic-bezier(.16,1,.3,1)}
-.pj5-th span{position:absolute;left:calc(10 * var(--u));top:calc(10 * var(--u));font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)));line-height:1}
-.pj5-th i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#FFFFFF;transform:scaleX(0);transform-origin:0 50%}
-.pj5-th button:hover img{opacity:.75;transform:scale(1.05)}
-.pj5-th button.on{border-color:#FFFFFF}
-.pj5-th button.on img{opacity:1}
-.pj5-th button.run i{animation:pj5-prog 7s linear forwards}
-.pj5.paused .pj5-th button.run i,.pj5.hold .pj5-th button.run i{animation-play-state:paused}
-@keyframes pj5-prog{to{transform:scaleX(1)}}
-.pj5-ctl{flex:none;display:flex;align-items:flex-end;gap:calc(10 * var(--u))}
-.pj5-ar{display:flex;align-items:center;justify-content:center;width:max(46px, calc(78 * var(--u)));height:max(46px, calc(78 * var(--u)));padding:0;border:1px solid rgba(255,255,255,.4);border-radius:0;background:rgba(10,14,18,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#FFFFFF;cursor:pointer;transition:background-color .35s, color .35s, border-color .35s}
-.pj5-ar svg{width:max(18px, calc(26 * var(--u)));height:max(18px, calc(26 * var(--u)));fill:none;stroke:currentColor;stroke-width:1.2}
-.pj5-ar:hover{background:#FFFFFF;color:#000;border-color:#FFFFFF}
-.pj5 .pj5-cta{flex:none}
-@media (prefers-reduced-motion:reduce){ .pj5-im img{transition:none;transform:none} .pj5-th button.run i{animation:none} }
+/* ---------- Approach, the last screen («Personalized is not a finish / It is the CI process»). The user, 15.12 22:08: «На этом этапе
+   этого блока чертеж должен быть белым, а эти цифры и буквы в кружочках должны быть серыми на заднем фоне». js/chapters.js writes
+   --fin (0 → 1 as the last words come) on the drawing: the frame's lines rise from their working greys to white, the axis bubbles
+   lie under the frame (drawn before it) and fade to grey. */
+.ch-appr .ap-draw .ap-ft{stroke-opacity:calc(.7 + .3 * var(--fin, 0))}
+.ch-appr .ap-draw .ap-col{stroke-opacity:calc(.62 + .38 * var(--fin, 0))}
+.ch-appr .ap-draw .ap-sl{stroke-opacity:calc(.72 + .28 * var(--fin, 0))}
+.ch-appr .ap-draw .ap-bm{stroke-opacity:calc(.26 + .44 * var(--fin, 0))}
+.ch-appr .ap-draw .ap-ax{stroke-opacity:calc(.42 + .16 * var(--fin, 0))}
+
+/* ---------- Our Projects. 11.12 (the client's call) it was one photograph over the whole screen with a slider; 15.12 21:54 the user
+   set another picture, with a frame of oblikworks.com: «Вот так расположим картинки, название проекта… чтобы картинка была кликабельной
+   и переносила на страницу проекта. Была кнопка… просмотреть все проекты, а текст, который у нас есть на блоке проектов, мы расположим
+   над этим блоком. Как-то интересно, вспомни всю типографику, на которую мы опираемся… мы не полностью копируем, делаем в нашей
+   стилистике, но идея такая».
+   · The words over the row stand on the page's four columns: «Our Projects» across the first three; under it the blue line begins
+     under the word «Projects» (the device of Philosophy: a small text begins under a word of the large one — js/r4.js measures it,
+     --w2x), the two sentences hang in the third and the fourth column from a hairline with a tick, as the rail's chapters do.
+   · The row: five frames hang from one line and differ in size — wide (1.27 : 1), square (two thirds of the height: the site's
+     square), narrow upright; under each its number, its name and its place with the square separators. --H is the height of the
+     tall frames: what the screen leaves between the header and the rail, less the caption.
+   · A frame is a link to its project. On hover the photograph comes a step closer and the mark of the site's buttons — the small
+     square with its two hairlines — is drawn in its corner.
+   · The row is wider than the screen. The block holds the screen (.pj6-pin is sticky inside .pj6-run, whose height js/r4.js sets to
+     the screen plus the row's overflow) and the row passes sideways with the scroll; «View Full Portfolio» closes the row.
+   · Phones, narrow windows and «reduce motion»: nothing is pinned, the row is a strip that is swiped (or scrolled) sideways. */
+.pj6{position:relative;z-index:2;background:#000;color:#FFFFFF;--pm:calc(48 * var(--u))}
+.pj6-hd{position:relative;box-sizing:border-box;display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));align-items:start;padding:max(120px, calc(190 * var(--u))) var(--pm) 0}
+.pj6-ttl{grid-column:1 / -1;margin:0;font-family:var(--fx);font-weight:700;font-size:max(40px, calc(124 * var(--u)));line-height:.86;letter-spacing:-.07em;text-transform:uppercase;white-space:nowrap;color:#FFFFFF}
+.pj6-sub{grid-column:1 / 3;margin:calc(40 * var(--u)) 0 0 var(--w2x, calc(347 * var(--u)));max-width:calc(470 * var(--u));font-family:var(--fx);font-weight:400;font-size:max(15px, calc(28 * var(--u)));line-height:1;letter-spacing:-.03em;text-transform:uppercase;color:#96A8BF}
+.pj6-lead{display:contents}
+.pj6-lead p{position:relative;box-sizing:border-box;margin:calc(40 * var(--u)) 0 0;padding:calc(18 * var(--u)) calc(56 * var(--u)) 0 0;font-family:var(--fz);font-weight:400;font-size:max(13px, calc(20 * var(--u)));line-height:1.15;letter-spacing:-.05em;color:#FFFFFF}
+.pj6-lead p + p{padding-right:calc(84 * var(--u))}
+.pj6-lead p::before{content:"";position:absolute;left:0;right:calc(12 * var(--u));top:0;height:1px;background:rgba(255,255,255,.3)}
+.pj6-lead p::after{content:"";position:absolute;left:0;top:1px;width:1px;height:5px;background:rgba(255,255,255,.3)}
+.pj6-run{position:relative}
+.pj6-pin{position:sticky;top:0;height:100vh;min-height:520px;overflow:hidden;--H:max(240px, min(calc(100vh - 260 * var(--u) - 90px), 48vw));--g:calc(8 * var(--u))}
+.pj6-line{position:absolute;left:0;top:calc(130 * var(--u));box-sizing:border-box;display:flex;align-items:flex-start;gap:var(--g);width:max-content;padding:0 var(--pm);will-change:transform}
+.pj6-i{flex:none;display:block;width:calc(var(--H) * var(--fw));color:#FFFFFF;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.pj6-i.w{--fw:1.27;--fh:1} .pj6-i.s{--fw:.667;--fh:.667} .pj6-i.n{--fw:.567;--fh:1}
+.pj6-ph{position:relative;display:block;height:calc(var(--H) * var(--fh));overflow:hidden;background:#101112}
+.pj6-ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.pj6-ph .sqd{position:absolute;right:calc(16 * var(--u));top:calc(16 * var(--u));width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));background:#FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,.18);opacity:0;transform:scale(.4);transition:opacity .35s, transform .6s cubic-bezier(.16,1,.3,1)}
+.pj6-ph .ln{position:absolute;display:block;background:#FFFFFF;box-shadow:0 0 3px rgba(0,0,0,.35);transition:transform .55s cubic-bezier(.65,0,.35,1)}
+.pj6-ph .lh{right:calc(24 * var(--u) + max(5px, calc(8 * var(--u))) - calc(8 * var(--u)));top:calc(16 * var(--u) + max(5px, calc(8 * var(--u))) / 2);height:1px;width:calc(66 * var(--u));transform:scaleX(0);transform-origin:100% 50%}
+.pj6-ph .lv{right:calc(16 * var(--u) + max(5px, calc(8 * var(--u))) / 2);top:calc(24 * var(--u) + max(5px, calc(8 * var(--u))) - calc(8 * var(--u)));width:1px;height:calc(40 * var(--u));transform:scaleY(0);transform-origin:50% 0}
+.pj6-cap{display:flex;flex-direction:column;gap:calc(10 * var(--u));padding-top:calc(18 * var(--u))}
+.pj6-cap .k{font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)));line-height:1;color:#96A8BF;transition:color .45s}
+.pj6-cap .n{font-family:var(--fx);font-weight:400;font-size:max(16px, calc(34 * var(--u)));line-height:1;letter-spacing:-.03em;text-transform:uppercase}
+.pj6-cap .m{font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)));line-height:1.14;text-transform:uppercase;color:#FFFFFF}
+@media (hover:hover){
+  .pj6-i:hover .pj6-ph img, .pj6-i:focus-visible .pj6-ph img{transform:scale(1.045)}
+  .pj6-i:hover .sqd, .pj6-i:focus-visible .sqd{opacity:1;transform:none}
+  .pj6-i:hover .ln, .pj6-i:focus-visible .ln{transform:none;transition:transform 1.15s cubic-bezier(.16,1,.3,1)}
+  .pj6-i:hover .lh, .pj6-i:focus-visible .lh{transition-delay:.1s}
+  .pj6-i:hover .k, .pj6-i:focus-visible .k{color:#FFFFFF}
+}
+.pj6-i:focus-visible{outline:1px solid #FFFFFF;outline-offset:calc(6 * var(--u))}
+.pj6-end{flex:none;display:flex;align-items:flex-end;height:var(--H);padding-left:calc(40 * var(--u))}
+/* the row comes in once, frame after frame (js/r4.js sets .js on the block, then .in on the row) */
+.pj6.js .pj6-i, .pj6.js .pj6-end{opacity:0;transform:translateY(calc(70 * var(--u)));transition:opacity 1s ease calc(var(--i, 5) * .09s), transform 1.3s cubic-bezier(.16,1,.3,1) calc(var(--i, 5) * .09s)}
+.pj6.js .pj6-run.in .pj6-i, .pj6.js .pj6-run.in .pj6-end{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){ .pj6.js .pj6-i, .pj6.js .pj6-end{opacity:1;transform:none;transition:none} .pj6-ph img, .pj6-ph .ln, .pj6-ph .sqd{transition:none} }
+/* not pinned: a strip moved by hand */
+@media (max-aspect-ratio: 1/1), (max-width:900px), (prefers-reduced-motion:reduce){
+  .pj6-run{height:auto!important}
+  .pj6-pin{position:relative;height:auto;min-height:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:calc(60 * var(--u)) 0 calc(90 * var(--u))}
+  .pj6-line{position:relative;top:auto;transform:none!important}
+}
 @media (max-aspect-ratio: 1/1), (max-width:900px){
-  .pj5-stage{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}
-  .pj5-veil{background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,.4) 55%,rgba(0,0,0,.88) 100%)}
-  .pj5-hd{position:relative;left:auto;top:auto;width:auto;padding:calc(var(--hdr) + 36px) 20px 0}
-  .pj5-ttl{font-size:10.2vw}   /* «Our Projects» keeps one line (the typograph never leaves a short word at a line's end) */
-  .pj5-sub{margin-top:16px;max-width:none;font-size:17px}
-  .pj5-lead{margin-top:14px;max-width:none} .pj5-lead p{font-size:14px;letter-spacing:-.03em;margin-bottom:8px}
-  .pj5-bar{position:relative;left:auto;right:auto;bottom:auto;flex-wrap:wrap;gap:14px;padding:40px 20px 28px}
-  .pj5-cs{flex:1 1 100%;height:92px;min-height:0}
-  .pj5-c{gap:8px;padding-top:12px} .pj5-c .n{font-size:22px}
-  .pj5-th{flex:1 1 100%;gap:6px} .pj5-th li{flex:1 1 0;min-width:0} .pj5-th button{width:100%;height:auto;aspect-ratio:1;min-width:0;min-height:0}
-  .pj5-ctl{flex:1 1 100%;justify-content:space-between} .pj5 .pj5-cta{margin-left:auto}
+  .pj6{--pm:20px}
+  .pj6-hd{display:block;padding:calc(var(--hdr) + 44px) 20px 0}
+  .pj6-ttl{font-size:10.2vw}   /* «Our Projects» keeps one line */
+  .pj6-sub{margin:18px 0 0 min(var(--w2x, 28vw), 34%);max-width:none;font-size:17px}
+  .pj6-lead{display:block;margin-top:26px}
+  .pj6-lead p, .pj6-lead p + p{margin:0 0 18px;padding:12px 0 0;font-size:14px;letter-spacing:-.03em}
+  .pj6-lead p::before{right:0}
+  .pj6-pin{--H:78vw;--g:6px;padding:14px 0 54px;scroll-snap-type:x proximity;scrollbar-width:none}
+  .pj6-pin::-webkit-scrollbar{display:none}
+  .pj6-i{scroll-snap-align:start;scroll-margin-left:20px}
+  .pj6-i.w{--fw:1.02} .pj6-i.s{--fw:.72;--fh:.72} .pj6-i.n{--fw:.62}
+  .pj6-cap{gap:8px;padding-top:12px} .pj6-cap .n{font-size:18px}
+  .pj6-end{padding-left:20px}
 }
 
 /* ---------- reveal on entry for the still blocks of r4 (js/r4.js adds .in once a block is a quarter on screen) */

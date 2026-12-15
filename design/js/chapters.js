@@ -758,14 +758,32 @@
       layers.forEach(function(L){ var t = tgt[L.i]; L.ty = t.y; L.to = t.o; if (first){ L.y = t.y; } var k = set.indexOf(L.i); if (k >= 0) txt(L.num, (k < 9 ? '0' : '') + (k + 1));
         L.g.classList.toggle('add', L.i === 9 || (well && L.i === 6)); });
       if (first){ topN = tgt.top; botN = tgt.bot; }
-      txt(cnt, set.length);
+      if (cnt) txt(cnt, set.length);   /* r4, 15.12: the count under the stack is gone from the page (the user: «текст этот не пишем») */
       tabs.forEach(function(b, i){ b.classList.toggle('on', i === tier); b.setAttribute('aria-selected', i === tier ? 'true' : 'false'); });
       descs.forEach(function(d, i){ d.classList.toggle('on', i === tier); });
-      [].forEach.call(sec.querySelectorAll('.su-ph img'), function(m, i){ m.classList.toggle('on', i === tier); });
+      pjK = 0; showPj();
       if (sw){ sw.classList.toggle('on', well); sw.setAttribute('aria-pressed', well ? 'true' : 'false'); }
       cyc = well ? Math.max(set.indexOf(9), set.indexOf(6)) : -1; restartCycle(); kick();
     }
-    function restartCycle(){ clearInterval(cycT); if (!inView || reduced) return;
+    /* r4 (the user, 15.12 22:06: «должна быть фотография проекта, который относится к этой услуге… может быть, чтобы она менялась»): the
+       photograph beside the stack is a home built through the chosen level. Each solution's own page names three (ci-turnkey.html,
+       ci-core.html, ci-curated.html — .tk-pj) and puts another one first: PORD is those orders over the three photographs in the block
+       (Collectors Home, Room To Breathe, Urban Sanctuary). The level's first home shows when the level is chosen; the others follow,
+       6 s each, while the block is on screen and the pointer is not on the photograph. The small button opens the home that is shown. */
+    var phBox = sec.querySelector('.su-ph'), phImgs = phBox ? [].slice.call(phBox.querySelectorAll('img')) : [], phIx = phBox ? [].slice.call(phBox.querySelectorAll('.su-ph-ix i')) : [],
+        pjN = sec.querySelector('#suPjN'), pjGo = sec.querySelector('#suPjGo'), PORD = [[0, 1, 2], [2, 0, 1], [1, 2, 0]], pjK = 0, pjT = null, phHold = false;
+    function showPj(){
+      if (!phImgs.length) return; var ord = PORD[tier] || PORD[0], cur = ord[pjK % ord.length], m = phImgs[cur];
+      phImgs.forEach(function(e, i){ e.classList.toggle('on', i === cur); });
+      phIx.forEach(function(e, i){ e.classList.toggle('on', i === pjK); });
+      if (pjN) txt(pjN, m.alt);
+      if (pjGo){ pjGo.setAttribute('href', m.getAttribute('data-h')); pjGo.setAttribute('aria-label', 'Open project: ' + m.alt); }
+    }
+    function restartPj(){ clearInterval(pjT); if (!inView || reduced || phImgs.length < 2) return;
+      pjT = setInterval(function(){ if (phHold || document.hidden) return; pjK = (pjK + 1) % phImgs.length; showPj(); }, 6000); }
+    if (phBox){ phBox.addEventListener('pointerenter', function(e){ if (e.pointerType !== 'touch') phHold = true; }); phBox.addEventListener('pointerleave', function(){ phHold = false; });
+      phBox.addEventListener('focusin', function(){ phHold = true; }); phBox.addEventListener('focusout', function(){ phHold = false; }); }
+    function restartCycle(){ restartPj(); clearInterval(cycT); if (!inView || reduced) return;
       cycT = setInterval(function(){ if (hoverL >= 0) return; var n = curSet().length; cyc = (cyc + 1) % n; kick(); }, 2000); }
     function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
     function frame(){
@@ -807,7 +825,7 @@
     var chs = txs.map(function(t){ var s = t.dataset.t, out = []; t.textContent = ''; for (var i = 0; i < s.length; i++){ var c = document.createElement('i'); c.textContent = s[i]; c.style.setProperty('--i', i + 1); t.appendChild(c); out.push(c); } t.setAttribute('aria-label', s); return out; }), curC = [];
     var XS = [-2, -1, 0, 1, 2], ZS = [-1.5, -.5, .5, 1.5], EXT = .75, LV = [0, .95, 1.9, 2.75];   /* axes, overrun, floor levels */
     var Q0 = .11, QD = .09, QT = .055;                                    /* question i types over [Q0 + i·QD, + QT] */
-    var gGrid = el('g', {}, svg), gFrame = el('g', {}, svg), gBub = el('g', {}, svg);
+    var gGrid = el('g', {}, svg), gBub = el('g', {}, svg), gFrame = el('g', {}, svg);   /* r4 (the user, 15.12 22:08: «цифры и буквы в кружочках должны быть серыми на заднем фоне»): the axis bubbles lie under the frame, not over it */
     var mk = function(g, cls){ return el('path', {'class': cls, 'vector-effect': 'non-scaling-stroke'}, g); };
     var axN = XS.map(function(){ return mk(gGrid, 'ap-ax'); }), axL = ZS.map(function(){ return mk(gGrid, 'ap-ax'); });
     var foot = mk(gFrame, 'ap-ft'), cols = mk(gFrame, 'ap-col'), slabs = LV.slice(1).map(function(){ return mk(gFrame, 'ap-sl'); }), beams = LV.slice(1).map(function(){ return mk(gFrame, 'ap-bm'); });
@@ -877,10 +895,13 @@
         if (apIn.__k !== key){ apIn.__k = key; ['--sp', '--gr', '--qk', '--pho', '--out'].forEach(function(n, i){ apIn.style.setProperty(n, vals[i].toFixed(3)); }); apIn.style.visibility = out >= 1 ? 'hidden' : ''; } }
       phases.forEach(function(e){ phase(e, p); });
       /* the questions type themselves; the one being asked is bright, the answered ones settle */
-      var act = -1;
+      /* r4 (the user, 15.12 22:07: «Тут какой-то баг. Вот эта цифра 1 в кружочке. Тут её не должно быть»): while the title parts and the
+         photograph grows the scene's clock stands at .1, where the first question's row is already a sixth lit — its number, a 1 in a
+         ring, hung over the title. The rows wait for the title to leave and come as it goes out. */
+      var act = -1, gate = apIn ? sg(pi, AI - .012, AI + .03) : 1;
       rows.forEach(function(r, i){ var a = Q0 + i * QD, t = sg(p, a, a + QT), full = txs[i].dataset.t, n = Math.ceil(full.length * eo(t) - 1e-6);
         if (txs[i].__n !== n){ txs[i].__n = n; txs[i].style.setProperty('--n', n); var c = chs[i][Math.max(0, n - 1)]; if (curC[i] !== c){ if (curC[i]) curC[i].classList.remove('ap-c'); c.classList.add('ap-c'); curC[i] = c; } }
-        r.style.opacity = (sg(p, a - .012, a)).toFixed(3); if (p >= a) act = i;
+        r.style.opacity = (sg(p, a - .012, a) * gate).toFixed(3); if (p >= a) act = i;
         r.classList.toggle('typing', t > 0 && t < 1); });
       rows.forEach(function(r, i){ r.classList.toggle('on', i === act && p < .6); });
       /* the camera: a plan from straight above, then it tips over into a three-quarter view and drifts */
@@ -898,7 +919,11 @@
         r.style.opacity = (+r.style.opacity * qo).toFixed(3); });
       else rows.forEach(function(r){ r.style.opacity = (+r.style.opacity * qo).toFixed(3); });
       /* the grid axes: question i draws axis i+1 and (to D) one lettered axis */
-      var xa = XS[0] - EXT, xb = XS[4] + EXT, za = ZS[0] - EXT, zb = ZS[3] + EXT, bs = narrow ? ' scale(.72)' : '', bf = 1;   /* polish: the bubble labels are text: they stay full */
+      /* r4 (the user, 15.12 22:08, of the last screen — «Personalized is not a finish / It is the CI process»: «чертеж должен быть белым,
+         а эти цифры и буквы в кружочках должны быть серыми на заднем фоне»): as the last words come the frame's lines go to full white
+         (--fin, css/r4.css) and the bubbles step back to grey */
+      var fin = sg(p, .86, .9), fk = fin.toFixed(3); if (svg.__fin !== fk){ svg.__fin = fk; svg.style.setProperty('--fin', fk); }
+      var xa = XS[0] - EXT, xb = XS[4] + EXT, za = ZS[0] - EXT, zb = ZS[3] + EXT, bs = narrow ? ' scale(.72)' : '', bf = 1 - .64 * fin;   /* polish: the bubble labels are text: they stay full — until the last screen */
       XS.forEach(function(x, i){ var a = Q0 + i * QD, k = eo(sg(p, a + .01, a + QT)); axN[i].setAttribute('d', k > 0 ? part([x, 0, za], [x, 0, zb], k) : '');
         var b = pr(x, 0, za - .32); bN[i].setAttribute('transform', 'translate(' + f1(b[0]) + ' ' + f1(b[1]) + ')' + bs); bN[i].style.opacity = (sg(p, a + QT * .7, a + QT) * bf).toFixed(3); });
       ZS.forEach(function(z, i){ var a = Q0 + i * QD + .02, k = eo(sg(p, a + .01, a + QT)); axL[i].setAttribute('d', k > 0 ? part([xa, 0, z], [xb, 0, z], k) : '');
