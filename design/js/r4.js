@@ -4,6 +4,49 @@
   'use strict';
   function qa(root, s){ return [].slice.call(root.querySelectorAll(s)); }
 
+  /* ---------------------------------------------------------------- the header's page names (About Us, Portfolio, Solutions) stand on the page with no plate under them
+     (the user, 15.12: «не в рамке, просто текстом»), so each one reads what lies under it, the way the rail's chapters do (js/chapters.js
+     chapInk): over a light panel — the white card of The CI Difference, an open answer of the FAQ — a name takes ink (.lt, css/r4.css),
+     over photographs and dark fields it stays light. Read while the page scrolls and twice a second besides (a panel can open in place). */
+  (function(){
+    var hdr = document.getElementById('hdr'); if (!hdr) return;
+    var as = qa(hdr, '.nav a').slice(0, 3), chap = document.getElementById('chap'), cur = document.getElementById('cur'), last = 0, tail = 0;
+    if (!as.length || !document.elementsFromPoint) return;
+    function lum(c){ var m = c && c.match(/[\d.]+/g); if (!m || (m.length > 3 && +m[3] < .5)) return -1; return (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255; }
+    function under(x, y){
+      var st = document.elementsFromPoint(x, y);
+      for (var i = 0; i < st.length; i++){
+        var e = st[i]; if (hdr.contains(e) || (chap && chap.contains(e)) || (cur && cur.contains(e))) continue;
+        var cs = getComputedStyle(e); if (cs.visibility === 'hidden' || +cs.opacity < .5) continue;
+        var t = e.tagName; if (t === 'IMG' || t === 'VIDEO' || t === 'CANVAS' || t === 'image') return 0;
+        if (cs.backgroundImage.indexOf('url(') >= 0) return 0;
+        var l = lum(cs.backgroundColor); if (l >= 0) return l;
+      }
+      return 0;
+    }
+    function read(){
+      for (var i = 0; i < as.length; i++){
+        var r = as[i].getBoundingClientRect(); if (!r.width) continue;
+        var lt = under(r.left + Math.min(r.width / 2, 40), r.top + r.height / 2) > .6;
+        if (lt !== as[i]._lt){ as[i]._lt = lt; as[i].classList.toggle('lt', lt); }
+      }
+    }
+    function ask(){ var now = performance.now(); if (now - last > 90){ last = now; requestAnimationFrame(read); } clearTimeout(tail); tail = setTimeout(read, 260); }
+    window.addEventListener('scroll', ask, {passive: true}); window.addEventListener('resize', ask);
+    setInterval(function(){ if (!document.hidden) read(); }, 500);
+    ask();
+  })();
+
+  /* ---------------------------------------------------------------- Philosophy: the small list «Architecture, materials, lighting…» begins under the word «lifestyle»
+     of the large lines over it (the user, 15.12: «где начинается слово lifestyle, под этим текстом расположить мелко вот этот текст»).
+     Where that word stands depends on how the large lines wrap, so it is measured: its left edge inside the paragraph → --lsx. */
+  (function(){
+    var w = document.querySelector('.ch-phil .ph-ls'), sm = document.querySelector('.ch-phil .ph-env-s'); if (!w || !sm) return;
+    function set(){ var x = w.offsetLeft - w.parentNode.offsetLeft; if (w.offsetParent === w.parentNode) x = w.offsetLeft; sm.style.setProperty('--lsx', Math.max(0, x) + 'px'); }
+    set(); window.addEventListener('resize', set); window.addEventListener('load', set);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+  })();
+
   /* ---------------------------------------------------------------- Our Projects: arrows, the square index, swipe, keys; 7 s a slide */
   (function(){
     var sec = document.querySelector('.pj5'); if (!sec) return;

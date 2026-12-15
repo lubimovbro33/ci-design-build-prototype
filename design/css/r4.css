@@ -5,22 +5,46 @@
 .hpin{height:940vh}
 
 /* ---------- header: the site's key pages are visible at once and stay while scrolling (the client's call, 11.12: «ключевые пункты меню
-   сайта сразу наверх… и оно там остаётся»). A plate of the header's own height beside the button — its dark glass keeps the three
-   words readable over any block; the full menu is still under the square, the rail at the bottom is still the page's own blocks. */
+   сайта сразу наверх… и оно там остаётся»). They stand beside the logo and are drawn the way the rail at the foot of the page draws its
+   chapters: a hairline with a tick at its left end, the word under it, no plate — the user, 15.12: «меню (About Us, Portfolio,
+   Solutions) должно быть расположено ближе к логотипу… и оформлено в стилистике меню, которое у нас внизу… слева от него такой
+   знак… не в рамке, просто текстом… При наведении оно серое, становится белым». Same face, size and measures as .chap a (36 px high,
+   12 px apart, the tick 5 px); grey at rest, on hover the word turns white and the hairline fills from the tick, as the rail's does
+   while a chapter is read. The hairlines lie on the line of the mark's top edge and of the buttons' top edge (24u).
+   · The logo shrinks with the first half-screen (js/site.js updateLogo writes its scale to --lk on the header): the words keep the
+     same distance from the mark on the way.
+   · With no plate under them the words read what lies under them, as the rail's chapters do (js/r4.js sets .lt): ink over a light
+     panel — the white card of The CI Difference, an open answer of the FAQ; over photographs a soft shadow keeps the grey readable.
+   The full menu is still under the square. */
 @media (min-width:901px){
-  html body .hdr .cell:first-child{display:flex!important;position:absolute;left:auto;top:calc(24 * var(--u));height:max(44px, calc(78 * var(--u)));
-    right:calc(48 * var(--u) + max(44px, calc(78 * var(--u))) + max(150px, calc(295 * var(--u))));
-    align-items:center;padding:0 calc(30 * var(--u));box-sizing:border-box;border:1px solid rgba(255,255,255,.2);background:rgba(10,14,18,.66);
-    -webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);transition:opacity .5s, background-color .4s}
+  html body .hdr .cell:first-child{display:flex!important;position:absolute;right:auto;left:calc(145 * var(--u));top:calc(24 * var(--u));height:36px;
+    align-items:stretch;gap:0;transform:translateX(calc((var(--lk, 1) - .609) * 133 * var(--u)));transition:opacity .5s}
   html body .hdr .cell:first-child::before{display:none}
-  .hdr .nav{display:flex;gap:calc(34 * var(--u));align-items:center}
-  .hdr .nav a{color:#FFFFFF;text-decoration:none;position:relative;padding:6px 0;font-size:max(11px, calc(15 * var(--u)))!important;white-space:nowrap}
-  .hdr .nav a:nth-child(n+4){display:none}
-  .hdr .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.25,1,.5,1)}
-  .hdr .nav a:hover::after{transform:scaleX(1)}
+  .hdr .nav{display:flex;gap:12px;align-items:stretch}
+  html body .hdr .nav a{--c:255,255,255;display:flex;align-items:center;position:relative;overflow:visible;padding:0 calc(30 * var(--u)) 0 0;color:rgba(var(--c),.55);
+    text-decoration:none;white-space:nowrap;opacity:1;text-shadow:0 0 14px rgba(0,0,0,.55), 0 0 3px rgba(0,0,0,.4);transition:color .45s var(--e-out)}
+  html body .hdr .nav a.lt{--c:29,29,29;color:rgba(var(--c),.62);text-shadow:none}
+  .hdr .nav a:nth-child(n+4){display:none!important}
+  .hdr .nav a .t, html body .hdr .nav a:hover .t{transform:none;transition:none}
+  .hdr .nav a::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+    background:linear-gradient(rgb(var(--c)), rgb(var(--c))) 0 0 / 0% 100% no-repeat, rgba(var(--c),.3);transition:background-size .7s cubic-bezier(.16,1,.3,1)}
+  .hdr .nav a::before{content:"";position:absolute;left:0;top:1px;width:1px;height:5px;background:rgba(var(--c),.3);transition:background-color .3s}
+  html body .hdr .nav a:hover, html body .hdr .nav a:focus-visible{color:rgb(var(--c))}
+  .hdr .nav a:hover::after, .hdr .nav a:focus-visible::after{background-size:100% 100%, auto}
+  .hdr .nav a:hover::before, .hdr .nav a:focus-visible::before{background:rgb(var(--c))}
+  .hdr .nav a:focus-visible{outline:1px solid rgb(var(--c));outline-offset:4px}
   body.is-intro .hdr .cell:first-child{opacity:0;pointer-events:none}
   html.mn-open .hdr .cell:first-child{opacity:0;pointer-events:none}
 }
+@media (min-width:901px) and (prefers-reduced-motion:reduce){ .hdr .nav a::after{transition:none} }
+
+/* ---------- header, the button «Build Your Better Life» (the user, 15.12: «что-то очень съехали поля слева. Нужно расположить текст в
+   этой кнопке слева, чтобы поля были равны верхним и нижним»). The label stood in the middle of the plaque (css/site.css, 04.12), so
+   its left field was 52u against 22u above and under the words. Now it stands at the left: the letters begin as far from the left edge
+   as the first line's caps are from the top and the last line's feet from the bottom. Half the button's height less .99em gives
+   that at every size (the two lines are 2.32em high; the caps sit .19em under the line's top, the feet .24em over its bottom, «B»
+   starts .045em inside its box). The lines stay as far apart as they were. */
+html body .hdr .cta-blk .t{left:calc(max(44px, calc(78 * var(--u))) / 2 - .99em);top:50%;transform:translateY(-50%)}
 
 /* ---------- hero: the dark field under «Redefining the art of living» (the client's call, 11.12) is taken off again — the user,
    14.12: «затемнение уберём на главном экране и на прелоадере». It lay in .hero-ui, over the film of the intro as well. The hero
@@ -29,9 +53,52 @@
 /* ---------- the story: the words of the squares are larger; on the layers' screen the three lines are larger and stand in one column.
    The photographs of this block (one in each square and a dimmed one behind them — the client's call, 11.12) are taken off again:
    the user, 14.12: «уберём фотки со второго блока». The squares stand on black, as on the approved page. */
-.story .st-ph p{font-size:max(15px, calc(var(--S) * .08))!important;line-height:.95!important;margin-bottom:calc(var(--S) * -.0067)!important}   /* 15.12: the letters' feet stand one field from the square's foot, as their left edge does from its side (the line box left 3 px more) */
+.story .st-ph p{font-size:max(12px, calc(var(--S) * .0777))!important;line-height:.95!important;margin-bottom:calc(var(--S) * -.0067)!important}   /* 15.12: the letters' feet stand one field from the square's foot, as their left edge does from its side (the line box left 3 px more) */
+/* 15.12, later (the user: «этот текст в этой карточке тоже сейчас нехорошо выглядит… Your home / should reflect / how you want / to live»):
+   the first phrase stands in the four lines set by hand (index.html; js/site.js keeps the breaks). «Should reflect» is its longest
+   line: at .08 it was 7 px wider than the square's inner width and broke in two; at .0777 it runs from field to field — the words of
+   all three squares are set at this one size (2.9 % smaller). The line never wraps: on a very small square it would rather reach
+   into the field than fall apart again. */
+.story #ph0 p{white-space:nowrap}
 .story .st-tk p{font-size:max(24px, calc(var(--S) * .1418))!important;margin-bottom:calc(var(--S) * -.0094)!important}   /* 15.12 (the user: «слово turnkey слишком впивается справа в край… одинаковые поля… справа, слева, сверху и снизу»): at .15 the word ran into the right field; at .1418 it ends where the field begins, as the words of the three squares do */
 .story .st-part p{font-size:max(15px, calc(30 * var(--u)))!important;line-height:1.12!important}   /* 15.12: the three lines stand alone beside the layers now — larger, in a wider column */
+
+/* ---------- Philosophy: the scale bar under the plan — the day's ruler, the part of it that fills to 75 %, the hour's mark that ran
+   along it — is taken off (the user, 15.12: «Вот эту линию под чертежом, где блок философии, где мы говорим про 75%, убираем»).
+   The count «75 %» and its words stay; the day is still told by the light on the plan. Drawn by js/chapters.js (philosophy). */
+#phPlan .ph-rule, #phPlan .ph-fill, #phPlan .ph-cur{display:none!important}
+
+/* ---------- Philosophy, «Rather than designing around a predetermined aesthetic…» (the user, 15.12: «этот текст, где architecture,
+   materials, lighting и так далее: его нужно сделать меньше, как текст выше по размеру, и расположить не прям под этим текстом, а чуть
+   со смещением вправо… где начинается слово lifestyle… и после lifestyle убрать точку»). The paragraph was one: now the large
+   lines end with «lifestyle» (no full stop), and the list is a small paragraph of its own, set as the line over the block is (.t20),
+   under the large lines and beginning where the word «lifestyle» begins (js/r4.js measures the word and writes --lsx; 315u until then).
+   It keeps inside the large paragraph's column, but is never narrower than 300u — on a narrow screen it steps back to the left. */
+.ch-phil .ph-env-s{--lw:calc(650 * var(--u));box-sizing:border-box;margin:calc(30 * var(--u)) 0 0 min(var(--lsx, calc(315 * var(--u))), calc(var(--lw) - 300 * var(--u)));
+  width:calc(var(--lw) - min(var(--lsx, calc(315 * var(--u))), calc(var(--lw) - 300 * var(--u))));max-width:none}
+@media (max-aspect-ratio: 1/1), (max-width:900px){ .ch-phil .ph-env-s{--lw:calc(100vw - 40px);margin-top:16px;margin-left:min(var(--lsx, 0px), calc(var(--lw) * .34));width:calc(var(--lw) - min(var(--lsx, 0px), calc(var(--lw) * .34)))} }
+
+/* ---------- Approach, the opening «Designed Around How You Live» (the user, 15.12: «изначально нужно сделать расстояние между строками
+   Designed, Around и How You Live одинаковым… слово Around исчезает, и между строкой Designed и строкой How you live появляется
+   картинка, как оно есть сейчас. Давай сделаем так»). Three lines at one distance, the middle one on the middle of the screen. As the
+   block is pinned «Around» melts away and the photograph opens in its place (the same photograph, at the same size and time as
+   before); «Designed» and «How You Live» step apart just enough to hold it — one and the same distance over and under the picture
+   (--tg, from the letters, not from the line boxes) — and then leave with it as they did. --phs is the picture's first scale
+   (css/r3.css: .1255, on a phone .3). */
+#approach .ap-in{--phs:.1255;--tg:calc(56 * var(--u))}   /* measured at 1440 × 810: 47 px from the feet of «Designed» to the picture, 47 px from the picture to the heads of «How You Live» */
+#approach .ap-in .ap-ttl{top:calc(50% - 1.284em)}
+#approach .ap-in .ap-ttl .a{transform:translateY(calc(var(--sp) * -1 * (var(--phs) * 50vh + var(--tg) - .428em - var(--db, 0em)) - var(--gr) * 44vh))}
+#approach .ap-in .ap-ttl .b{transform:translateY(calc(var(--sp) * (var(--phs) * 50vh + var(--tg) - .428em - var(--dt, 0em)) + var(--gr) * 44vh))}
+#approach .ap-in .ap-ttl .m{--fm:clamp(0, calc(var(--sp) * 2.2), 1);opacity:calc(1 - var(--fm));filter:blur(calc(var(--fm) * 10px));transform:scale(calc(1 - .05 * var(--fm)))}
+@media (max-aspect-ratio: 1/1){ #approach .ap-in{--phs:.3;--tg:5vw} }
+
+/* ---------- Approach, «…answers become the foundation»: the small paragraph «From architecture and circulation…» stood alone in the
+   lower left corner; it stands under the heading now, one height of the heading's letters below it (the user, 15.12: «Этот текст
+   мелкий в нижнем левом углу: поднять выше к заголовку, поставить его под заголовком с расстоянием, примерно как высота букв в
+   заголовке»). The heading's caps are .7em high (42u at 60u); the margin is set so that this is the clear distance from the feet
+   of «foundation» to the top of the small line's letters. */
+.ch-appr .ap-from{margin-top:calc(var(--afm, 31) * var(--u))!important}
+@media (max-aspect-ratio: 1/1), (max-width:900px){ .ch-appr .ap-from{margin-top:18px!important} }
 
 /* ---------- Turnkey (The CI Difference), phones: the title of the opening is one line of 17 letters; at 11vw it was wider than the
    screen and lost its last letters at the right edge (so on the approved page too). 15.12: it fits, with the page's side fields. */

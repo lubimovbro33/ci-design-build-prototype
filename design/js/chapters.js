@@ -659,9 +659,15 @@
     var sec = document.getElementById('suite'); if (!sec || !sec.classList.contains('ch')) return null;
     var pin = sec.querySelector('.ch-pin'), svg = sec.querySelector('#suDraw'), stage = sec.querySelector('.ch-stage'), phases = [].slice.call(sec.querySelectorAll('.ch-t > [data-a]'));
     var tabs = [].slice.call(sec.querySelectorAll('.su-tab')), descs = [].slice.call(sec.querySelectorAll('.su-desc > div')), sw = sec.querySelector('#suSw'), cnt = sec.querySelector('#suCnt');
-    var PW = 360, PD = 240, T = 14,   /* r4 (the client's call, 11.12: «сделать эти плиты меньше, без дополнительных чертежей») — were 1000 × 640 */
+    /* r4 (the client's call, 11.12: «сделать эти плиты меньше, без дополнительных чертежей») — the plates were 1000 × 640 with a drawing on
+       each; they became plain sheets of 360 × 240. 15.12, the user: «нужно их сделать такими, как они были, то есть с рисунками чертежа, и
+       уменьшить еще чуть-чуть: примерно в 1,7 раза, может, даже в 1,3 раза, потому что пока что блок Services очень нагроможден». The
+       drawings are back: each plate is drawn on its own 1000 × 640 plan again, and the plan is set on paper at K. K = .277 makes a plate
+       1.3 times smaller than the plain sheet was (.36); the distance between the plates is 1.3 times smaller too (layout below), so the
+       whole stack is — the names beside it keep their size. */
+    var PW = 1000, PD = 640, T = 14, K = .277, SHR = 1.3,
         CA = Math.cos(15 * Math.PI / 180), SA = Math.sin(15 * Math.PI / 180), CB = Math.cos(31 * Math.PI / 180), SB = Math.sin(31 * Math.PI / 180), SQ = .8;
-    function P(x, y){ return [x * CA - y * CB, (x * SA + y * SB) * SQ]; }
+    function P(x, y){ return [(x * CA - y * CB) * K, (x * SA + y * SB) * SQ * K]; }
     function pd(pts, dy){ dy = dy || 0; return pts.map(function(q, i){ var r = P(q[0], q[1]); return (i ? 'L' : 'M') + f1(r[0]) + ' ' + f1(r[1] + dy); }).join(''); }
     function rp(x, y, w, h){ return [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]]; }
     function cp(cx, cy, r, a0, a1, n){ var a = []; a0 = a0 || 0; a1 = a1 == null ? 2 * Math.PI : a1; n = n || 28; for (var i = 0; i <= n; i++){ var t = a0 + (a1 - a0) * i / n; a.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); } return a; }
@@ -670,7 +676,7 @@
     var ST = [[0, 1, 2, 3, 4, 6, 7, 8], [0, 1, 2], [0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 4, 5, 9]];   /* Turnkey · Core · Curated · + CI Wellness */
     var WIN = { n: [[590, 730]], s: [[60, 280], [380, 520], [560, 680], [770, 960]], e: [[60, 170], [300, 420], [460, 580]], w: [[50, 190], [330, 560]] };
     var IW = [[0, 240, 70, 240], [270, 240, 340, 240], [540, 240, 600, 240], [660, 240, 800, 240], [860, 240, 1000, 240], [300, 0, 300, 150], [300, 210, 300, 240], [560, 0, 560, 60], [560, 120, 560, 240], [770, 0, 770, 240], [330, 240, 330, 300], [330, 560, 330, 640], [710, 240, 710, 470], [710, 530, 710, 640]];
-    var PLAIN = true, gAll = el('g', {transform: 'translate(230 0)'}, svg), gSpine = el('g', {}, gAll), layers = [];
+    var PLAIN = false, gAll = el('g', {transform: 'translate(243 0)'}, svg), gSpine = el('g', {}, gAll), layers = [];
     var spine = [LC, FC, RC].map(function(){ return el('path', {'class': 'su-spine', 'vector-effect': 'non-scaling-stroke'}, gSpine); });
     ORDER.forEach(function(name, li){
       var g = el('g', {'class': 'su-layer' + (li === 9 ? ' add' : '')}, gAll), gd = el('g', {'class': 'dg'}, g), n = 0;
@@ -734,7 +740,7 @@
     });
     var VBH = 1200, HS = 1040, PH = FC[1];                               /* plate height on paper */
     function layout(set){                                                 /* each layer's place: present ones stacked, absent ones lifted out */
-      var N = set.length, gp = Math.min(150, (HS - PH) / Math.max(1, N - 1)), top = (VBH - (PH + (N - 1) * gp)) / 2, out = {};
+      var N = set.length, gp = Math.min(150 / SHR, (HS / SHR - PH) / Math.max(1, N - 1)), top = (VBH - (PH + (N - 1) * gp)) / 2, out = {};
       ORDER.forEach(function(_, li){
         var k = set.indexOf(li);
         if (k >= 0) out[li] = {y: top + (N - 1 - k) * gp, o: 1};

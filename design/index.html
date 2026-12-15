@@ -10,7 +10,7 @@
 <!-- the 3D intro starts sooner (user 09.11 "we still wait half a second or a second"): the import map comes first, the whole
      module graph is fetched in parallel instead of three waves, and the intro's textures start with the HTML instead of after three.js -->
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
-<link rel="modulepreload" href="js/pre3d.js?v=6648d371">
+<link rel="modulepreload" href="js/pre3d.js?v=290d257e">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
 <link rel="modulepreload" href="assets/vendor/three/addons/postprocessing/EffectComposer.js">
 <link rel="modulepreload" href="assets/vendor/three/addons/postprocessing/RenderPass.js">
@@ -27,15 +27,15 @@
 <link rel="modulepreload" href="assets/vendor/three/addons/shaders/OutputShader.js">
 <link rel="preload" href="assets/fonts/tg-ext.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/tg-ext-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=6648d371">
-<link rel="stylesheet" href="css/story.css?v=6648d371">
-<link rel="stylesheet" href="css/chapters.css?v=6648d371">
-<link rel="stylesheet" href="css/type.css?v=6648d371">
-<link rel="stylesheet" href="css/polish.css?v=6648d371">
-<link rel="stylesheet" href="css/v10.css?v=6648d371">
-<link rel="stylesheet" href="css/r3.css?v=6648d371">
-<link rel="stylesheet" href="css/form.css?v=6648d371">
-<link rel="stylesheet" href="css/r4.css?v=6648d371">
+<link rel="stylesheet" href="css/site.css?v=290d257e">
+<link rel="stylesheet" href="css/story.css?v=290d257e">
+<link rel="stylesheet" href="css/chapters.css?v=290d257e">
+<link rel="stylesheet" href="css/type.css?v=290d257e">
+<link rel="stylesheet" href="css/polish.css?v=290d257e">
+<link rel="stylesheet" href="css/v10.css?v=290d257e">
+<link rel="stylesheet" href="css/r3.css?v=290d257e">
+<link rel="stylesheet" href="css/form.css?v=290d257e">
+<link rel="stylesheet" href="css/r4.css?v=290d257e">
 <script>(function(){var h=location.hostname,q=location.search;if(/^ci-hero|^ci-preloader/.test(h)||/[?&]hero(=|&|$)/.test(q))document.documentElement.classList.add('hero-only');})();</script>
 <script>(function(){var d=document.documentElement,m=window.matchMedia,c=m&&m('(pointer: coarse)').matches,s=Math.max(screen.width||9999,screen.height||9999);if(c||s<1000||/[?&]lite/.test(location.search))d.classList.add('lite');})();</script>
 <script>(function(){if(!window.WebGL2RenderingContext)return;   /* the intro's textures, same picks as js/pre3d.js (hiDPI, room 1k/2k) */
@@ -120,7 +120,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
     <p class="t34 hero-pos" id="heroPos">A higher standard is expected<br>We build around it</p>
     <div class="hero-ctas" id="row">
       <a class="blk fill" href="#philosophy"><span class="t">Explore<br>CI</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a>
-      <a class="blk line" href="contact.html"><span class="t">Build<br>Your<br>Better<br>Life</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a>
+      <a class="blk line" href="contact.html"><span class="t no-typo">Build<br>Your<br>Better Life</span><i class="ln lv" aria-hidden="true"></i><i class="ln lh" aria-hidden="true"></i><i class="sqd" aria-hidden="true"></i></a>
     </div>
   </div>
   <button class="skip mono" id="skip" type="button"><span class="ln"></span>SKIP</button>
@@ -136,7 +136,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
       <path class="sq gold" id="sqC" pathLength="1"/>
       <rect class="hd" id="hdL" width="7" height="7"/><rect class="hd" id="hdR" width="7" height="7"/>
     </svg>
-    <div class="st-ph" id="ph0"><p>Your home should reflect how you want to live</p></div>
+    <div class="st-ph" id="ph0"><p>Your home<br>should reflect<br>how you want<br>to live</p></div>
     <div class="st-ph" id="ph1"><p>Support how you feel</p></div>
     <div class="st-ph" id="ph2"><p>Perform as beautifully as it appears</p></div>
     <div class="st-tk" id="stTk"><span class="lab">CI Design + Build</span><p>This is<br><span class="amber">turnkey</span></p></div>
@@ -162,7 +162,7 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
         <div data-a=".25" data-b=".35" class="r3p" style="--x:48;--y:155"><h3 class="t34 up">We believe the best<br>homes <span class="cb">begin with life,</span><br>not a look</h3></div>
         <div data-a=".35" data-b=".86" class="r3p ph-vs row1" style="--x:48;--y:175"><p class="t34 up cb ph-vin">How you want to</p><p class="ph-verbs ph-vl"><span class="vr"><span class="vt"><span class="vb">wake up</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">recharge</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">collect</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">recover</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">entertain</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">gather</span></span><i></i></span><span class="vr"><span class="vt"><span class="vb">sleep</span></span><i></i></span></p></div>
         <div data-a=".35" data-b=".86" class="r3p r3b row2" style="--x:48;--yb:178"><p class="t20 ph-day" style="--w:362"><span class="ph-ms"><span class="ph-m on" data-k="wake up">how you want light to move through your morning</span><span class="ph-m wc" data-k="recharge">where the middle of the day gives your energy back</span><span class="ph-m wc" data-k="collect">how the art you live with is placed, lit, and seen</span><span class="ph-m wc" data-k="recover">how heat, water, and stillness restore you by evening</span><span class="ph-m wc" data-k="entertain">how the table and the light welcome the people you invite</span><span class="ph-m wc" data-k="gather">where those closest to you end the day together</span><span class="ph-m wc" data-k="sleep">how the home dims, cools, and goes quiet for the night</span></span><span class="cb">What you want your life to feel like and be in five, ten, or twenty years from now</span></p></div>
-        <div data-a=".86" data-b=".93" class="r3p" style="--x:48;--y:163"><p class="t20">This is part of the<br>CI concierge-level service</p><p class="t34" style="--w:650;--mt:59">Rather than designing around a&nbsp;predetermined aesthetic, we design around your lifestyle. Architecture, <span class="cb">materials, lighting, furnishings, technology, art, and wellness become part of&nbsp;one considered environment</span></p></div>
+        <div data-a=".86" data-b=".93" class="r3p" style="--x:48;--y:163"><p class="t20">This is part of the<br>CI concierge-level service</p><p class="t34 ph-env" style="--w:650;--mt:59">Rather than designing around a&nbsp;predetermined aesthetic, we design around your&nbsp;<span class="ph-ls">lifestyle</span></p><p class="t20 ph-env-s">Architecture, <span class="cb">materials, lighting, furnishings, technology, art, and wellness become part of&nbsp;one considered environment</span></p></div>
         <div data-a=".93" data-b="9" class="st r3fin"><p class="t20 fa">Because</p><h3 class="t60 fb">good design<br>should<br>change <span class="cm">more<br>than the<br>home</span></h3><p class="t20 fc">It should change the experience<br>of living in it</p></div>
       </div>
       <div class="r3-ph" aria-hidden="true"><img src="assets/r3/phil.webp" srcset="assets/r3/phil_m.webp 1280w, assets/r3/phil.webp 2560w" sizes="100vw" alt="" loading="lazy" decoding="async"><i class="rh"></i><i class="rv"></i></div>
@@ -260,17 +260,22 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
   <div class="ch-pin" id="apPin">
     <div class="ch-stage">
       <div class="ch-t">
-        <div data-a=".1" data-b=".6" class="r3p ap-side" style="--x:48;--y:155"><p class="t20">We begin with questions</p><p class="t60" style="--mt:24">not about<br>style,<br>but about life</p></div>
-        <div data-a=".6" data-b=".88" class="r3p row1" style="--x:48;--y:155"><p class="t60" style="--w:700">The answers<br>become the<br>foundation</p></div>
-        <div data-a=".6" data-b=".88" class="r3p r3b row2" style="--x:48;--yb:50"><p class="t20" style="--w:306">From architecture and circulation to lighting, materials, wellness systems, and art, every decision earns its place</p></div>
+        <!-- r4, 15.12 (the user: «Текст "we begin with question" полностью убираем… Нужно немножко перефразировать текст, потому что мы
+             уже не говорим о том, что мы начинаем с вопросов»). The small line is gone; the large one stands alone beside the five
+             questions. «The answers become the foundation» pointed back at the line that is gone: «Your answers…» points at the
+             questions the reader has just been asked. That one word is working copy (.wc), for approval. -->
+        <div data-a=".1" data-b=".6" class="r3p ap-side" style="--x:48;--y:155"><p class="t60">not about<br>style,<br>but about life</p></div>
+        <div data-a=".6" data-b=".88" class="r3p row1" style="--x:48;--y:155"><p class="t60" style="--w:700"><span class="wc">Your</span> answers<br>become the<br>foundation</p><p class="t20 ap-from" style="--w:306">From architecture and circulation to lighting, materials, wellness systems, and art, every decision earns its place</p></div>
         <div data-a=".88" data-b="9" class="r3p" style="--x:48;--y:155"><h3 class="t60">Personalized<br>is not a finish</h3></div>
         <div data-a=".88" data-b="9" class="r3p r3b r3r" style="--xr:50;--yb:50"><h3 class="t60 cb">It is the CI<br>process</h3></div>
       </div>
       <div class="ap-in" id="apIn" aria-hidden="false">
         <div class="ap-ph"><img src="assets/r3/appr.webp" srcset="assets/r3/appr_m.webp 1280w, assets/r3/appr.webp 2560w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
         <i class="rh"></i><i class="rv"></i>
-        <h2 class="ap-ttl t111"><span class="a">Designed<br>Around</span><span class="b">How<br>You Live</span></h2>
-        <!-- r4 (the client's call 11.12): the line "We begin with questions…" is said once — at the side, beside the questions -->
+        <!-- r4, 15.12 (the user): three lines at one distance first; then «Around» goes and the photograph opens in its place, between
+             «Designed» and «How You Live» (css/r4.css). The second half was set «How<br>You Live»: the typograph moved its break to the
+             front, which left an empty line over it — the uneven distance of the screenshot. -->
+        <h2 class="ap-ttl t111"><span class="a">Designed</span><span class="m">Around</span><span class="b">How You Live</span></h2>
       </div>
       <!-- v13 (user 09.11 15:16): the drawing leads, centred; each question hangs on its own axis of the plan, at the end of the
            lettered line it draws (A, C on the left, B, D on the right, 5 by its bubble top right) -->
@@ -504,13 +509,13 @@ L.forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as=
   <a href="#cta" data-ch="cta"><span>08</span><span class="t">Contact</span><i></i></a>
 </nav>
 
-<script type="module" src="js/pre3d.js?v=6648d371"></script>
-<script src="js/typo.js?v=6648d371"></script>
-<script src="js/site.js?v=6648d371"></script>
-<script src="js/chapters.js?v=6648d371"></script>
-<script src="js/v10.js?v=6648d371"></script>
-<script src="js/r3.js?v=6648d371"></script>
-<script src="js/r4.js?v=6648d371"></script>
-<script src="js/form.js?v=6648d371"></script>
+<script type="module" src="js/pre3d.js?v=290d257e"></script>
+<script src="js/typo.js?v=290d257e"></script>
+<script src="js/site.js?v=290d257e"></script>
+<script src="js/chapters.js?v=290d257e"></script>
+<script src="js/v10.js?v=290d257e"></script>
+<script src="js/r3.js?v=290d257e"></script>
+<script src="js/r4.js?v=290d257e"></script>
+<script src="js/form.js?v=290d257e"></script>
 </body>
 </html>

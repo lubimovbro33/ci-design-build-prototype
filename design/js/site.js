@@ -316,16 +316,18 @@
   var hpin = $('hpin'), story = $('story'), stBg = $('stBg'), stLay = $('stLay'), sqC = $('sqC'), sqL = $('sqL'), sqR = $('sqR'),
       hdL = $('hdL'), hdR = $('hdR'), ldL = $('ldL'), ldR = $('ldR'), ldqL = $('ldqL'), ldqR = $('ldqR'),
       phs = [$('ph0'), $('ph1'), $('ph2')], stTk = $('stTk'), pts = [$('pt0'), $('pt1'), $('pt2')], stSlog = $('stSlog');
-  var ST = {on:false, s:-1, push:0, R:null, words:[], lay:[], ld:[]}, S_END = 8.4;   /* r4 (client call, Dec 2026): the three squares come at once and merge in one move — 2.2 screens less scroll */
+  var ST = {on:false, s:-1, push:0, R:null, words:[], ps:[], lay:[], ld:[]}, S_END = 8.4;   /* r4 (client call, Dec 2026): the three squares come at once and merge in one move — 2.2 screens less scroll */
   var NS = 'http://www.w3.org/2000/svg';
   function sg(s, a, b){ return clamp01((s - a) / (b - a)); }
   function eo(u){ return 1 - Math.pow(1 - clamp01(u), 3); }                       /* ease out */
   function eio(u){ u = clamp01(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
   /* phrases: one masked span per word */
+  /* r4, 15.12.2026: a phrase may come with its lines set by hand (<br>) — the user: «Your home / should reflect / how you want /
+     to live». The breaks stay where they are set; a space stands before each, so the phrase still reads as words (the layers below) */
   phs.forEach(function(el, k){
-    var p = qs('p', el), ws = p.textContent.split(' ');
-    p.innerHTML = ws.map(function(w){ return '<span class="w"><span>' + w + '</span></span>'; }).join(' ');
-    ST.words[k] = qsa('.w > span', p);
+    var p = qs('p', el), lines = p.innerHTML.split(/<br\s*\/?>/i);
+    p.innerHTML = lines.map(function(l){ return l.replace(/<[^>]*>/g, '').trim().split(/ +/).map(function(w){ return '<span class="w"><span>' + w + '</span></span>'; }).join(' '); }).join(' <br>');
+    ST.words[k] = qsa('.w > span', p); ST.ps[k] = p;
   });
   function revealWords(k, q){ var ws = ST.words[k], n = ws.length; for (var i = 0; i < n; i++) { var u = eo(clamp01(q * (n + 1.2) - i)); ws[i].style.transform = 'translateY(' + ((1 - u) * 105).toFixed(1) + '%)'; } }
   /* iso layers (bottom → top in the DOM so the top one covers) */
@@ -430,12 +432,24 @@
     var hl = headAt(rl[0], rl[1], rl[2], rl[3], dl), hr = headAt(rr[0], rr[1], rr[2], rr[3], dr);
     hdL.setAttribute('x', hl[0] - 3.5); hdL.setAttribute('y', hl[1] - 3.5); hdL.style.opacity = dl > 0 && dl < 1 ? 1 : 0;
     hdR.setAttribute('x', hr[0] - 3.5); hdR.setAttribute('y', hr[1] - 3.5); hdR.style.opacity = dr > 0 && dr < 1 ? 1 : 0;
-    var pad = S * .085, phOut = 1 - sg(sL, 4.5, 4.8);
+    /* r4, 15.12.2026 (the user: «когда карточки смещаются, текст правой и левой карточек крайних должен размываться, и они, как в
+       размытии, совмещаются: все три карточки»). The phrases used to stay sharp while the squares slid over one another, so for a
+       moment three texts lay across each other. Now the side phrases melt into a blur as soon as their squares set off, the centre
+       one follows them, and «This is turnkey» comes into focus out of the same blur. Phones (LITE: no per-frame blur filters) get
+       the same order as a plain fade — sharp lines do not cross there either. */
+    var pad = S * .085, mS = sg(sL, 4.25, 4.62), mC = sg(sL, 4.42, 4.9), bl = S * .042;
     var rects = [target, rl, rr], qs3 = [sg(sL, 2.95, 3.45), sg(sL, 3.05, 3.55), sg(sL, 3.15, 3.65)];
-    for (var k = 0; k < 3; k++) { placeBox(phs[k], rects[k], pad); revealWords(k, qs3[k]); phs[k].style.opacity = qs3[k] > 0 ? phOut : 0; }
+    for (var k = 0; k < 3; k++) {
+      var mk = k ? mS : mC, pk = ST.ps[k], fk = mk > 0 && !LITE ? 'blur(' + (bl * eo(mk)).toFixed(1) + 'px)' : '';
+      placeBox(phs[k], rects[k], pad); revealWords(k, qs3[k]);
+      phs[k].style.opacity = qs3[k] > 0 ? 1 - eio(LITE ? sg(mk, 0, .7) : sg(mk, .25, 1)) : 0;
+      if (pk.__f !== fk) { pk.__f = fk; pk.style.filter = fk; }
+    }
     /* --- the finale: one panel, "This is turnkey." */
     placeBox(stTk, target, pad);
-    stTk.style.opacity = eo(tkq) * tkOut; qs('p', stTk).style.transform = 'translateY(' + ((1 - eo(tkq)) * 18).toFixed(1) + 'px)';
+    var tkP = qs('p', stTk), tkF = tkq > 0 && tkq < 1 && !LITE ? 'blur(' + (bl * .8 * (1 - eo(tkq))).toFixed(1) + 'px)' : '';
+    stTk.style.opacity = eo(tkq) * tkOut; tkP.style.transform = 'translateY(' + ((1 - eo(tkq)) * 18).toFixed(1) + 'px)';
+    if (tkP.__f !== tkF) { tkP.__f = tkF; tkP.style.filter = tkF; }
     /* --- it splits into three layers (isometric); each part of the CI paragraph on a line with a square end */
     var thz = isoE * Math.PI / 4, thx = isoE * 54.7 * Math.PI / 180, sc = lerp(1, horiz ? .72 : .6, isoE), D = S * .34 * isoE;
     var czz = Math.cos(thz), szz = Math.sin(thz), cxx = Math.cos(thx), sxx = Math.sin(thx);
@@ -467,9 +481,13 @@
     if (horiz) {
       var key = vw + '|' + vh + '|' + (document.fonts ? document.fonts.status : '');
       if (ST.pk !== key) { ST.pk = key; ST.pH = pts.map(function(P){ P.style.width = wP + 'px'; return P.offsetHeight; }); }
-      var gy = 40 * uu, tot = ST.pH[0] + ST.pH[1] + ST.pH[2] + 2 * gy, yy = cy - tot / 2, ys = [];
-      for (var i3 = 0; i3 < 3; i3++) { ys[i3] = yy + ST.pH[i3] / 2; yy += ST.pH[i3] + gy; }
+      /* r4, 15.12.2026 (the user: «второй квадратик должен находиться посередине линии, которая идет от вот этой геометрии…
+         сейчас он смещен… чуть выше расположи верхний текст, чтобы расстояние между текстом было пропорциональным»). The column
+         was centred as a whole, and as its first part is a line longer than its last, the middle one sat below the leader. Now the
+         middle part is centred on the leader itself — its square lies on the line that comes from the stack — and the other two
+         stand above and below it at one and the same distance. */
       var eR = ext[1].r, x1 = eR[0] + 64, ldH = eio(sg(sL, 6.6, 6.9)), ldV = eio(sg(sL, 6.85, 7.15));
+      var gy = 40 * uu, ys = [eR[1] - ST.pH[1] / 2 - gy - ST.pH[0] / 2, eR[1], eR[1] + ST.pH[1] / 2 + gy + ST.pH[2] / 2];
       var Ls = [ST.ld[0].l, ST.ld[1].l, ST.ld[2].l];
       Ls[0].setAttribute('d', 'M' + eR[0].toFixed(1) + ' ' + eR[1].toFixed(1) + 'H' + x1.toFixed(1));
       Ls[1].setAttribute('d', 'M' + x1.toFixed(1) + ' ' + eR[1].toFixed(1) + 'V' + ys[0].toFixed(1));
@@ -998,7 +1016,7 @@
     var p = clamp01(y / (vh * .5)), t = 1 - (1 - LOGO_S) * (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
     if (logoK < 0) logoK = t; else logoK += (t - logoK) * .2;
     if (Math.abs(t - logoK) < .0005) logoK = t;
-    var v = logoK.toFixed(4); if (v !== wmCell.__k) { wmCell.__k = v; wmCell.style.transform = 'scale(' + v + ')'; }
+    var v = logoK.toFixed(4); if (v !== wmCell.__k) { wmCell.__k = v; wmCell.style.transform = 'scale(' + v + ')'; if (hdr) hdr.style.setProperty('--lk', v); }   /* --lk: the header's page names keep their distance from the mark (css/r4.css) */
   }
   function loop(now){
     var y = window.scrollY || window.pageYOffset, vh = window.innerHeight;
