@@ -454,37 +454,54 @@ html body .hdr .cta-blk .t{left:calc(max(44px, calc(78 * var(--u))) / 2 - .99em)
   .rv7-q .qm{margin-bottom:16px} .rv7-q p{font-size:19px} .rv7-q footer{margin-top:18px;padding-top:12px}
 }
 
-/* ---------- The last block (rebuilt): a still screen — CI's lounge, the words, the button */
+/* ---------- The last block: a still screen — CI's lounge, the words, the button.
+   The user, 15.12: «композицию интереснее, чище, как по последним референсам… Оставить картинку на заднем плане обязательно».
+   One axis: the title in the middle in the site's light weight, its sentence and the button under it; a hairline at the foot, the
+   two short texts at its ends. */
 .ct2{position:relative;z-index:2;background:#000;color:#FFFFFF;overflow:hidden}
 .ct2-bg{position:absolute;inset:0}
-.ct2-bg img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.62) saturate(.95)}
-.ct2-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.38) 46%,rgba(0,0,0,.22) 100%),linear-gradient(0deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,0) 46%)}
-.ct2-in{position:relative;box-sizing:border-box;min-height:100vh;padding:max(104px, calc(150 * var(--u))) calc(48 * var(--u)) max(calc(64 * var(--u)), 70px);display:flex;flex-direction:column;justify-content:space-between;gap:calc(60 * var(--u))}
-.ct2-h{margin:0;font-family:var(--fx);font-weight:700;font-size:max(34px, calc(111 * var(--u)));line-height:.856;letter-spacing:-.072em;text-transform:uppercase}
+.ct2-bg img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.56) saturate(.9)}
+.ct2-veil{position:absolute;inset:0;background:radial-gradient(ellipse 62% 56% at 50% 44%, rgba(0,0,0,.46) 0%, rgba(0,0,0,.2) 62%, rgba(0,0,0,.36) 100%),linear-gradient(0deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,0) 40%)}
+.ct2-in{position:relative;box-sizing:border-box;min-height:100vh;padding:max(96px, calc(130 * var(--u))) calc(48 * var(--u)) max(calc(50 * var(--u)), 58px);display:flex;flex-direction:column}
+.ct3-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:calc(20 * var(--u))}
+.ct2-h{margin:0;font-family:var(--fx);font-weight:400;font-size:max(30px, calc(104 * var(--u)));line-height:.86;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap}
+.ct2-h > span{display:block}
 .ct2-h .acc{color:#96A8BF}
-.ct2-side{display:grid;grid-template-columns:calc(700 * var(--u)) calc(360 * var(--u)) calc(360 * var(--u)) minmax(0, 1fr);column-gap:calc(50 * var(--u));align-items:end}
-.ct2-say{margin:0;font-family:var(--fz);font-weight:400;font-size:max(18px, calc(36.77 * var(--u)));line-height:1.08;letter-spacing:-.04em;color:#F4F4F4}
-.ct2-say .t2{color:#B9C6D6}
-.ct2-p{margin:0;font-family:var(--fz);font-size:max(13px, calc(20 * var(--u)));line-height:1.15;letter-spacing:-.05em;color:#F4F4F4}
-.ct2-btn{justify-self:end}
+.ct2-say{margin:calc(44 * var(--u)) 0 0;max-width:calc(700 * var(--u));font-family:var(--fz);font-weight:400;font-size:max(16px, calc(30 * var(--u)));line-height:1.1;letter-spacing:-.04em;color:#F4F4F4}
+.ct2-say .t2{display:block;color:#B9C6D6}
+.ct2-btn{margin-top:calc(48 * var(--u))}
+.ct2-btn .t{text-align:left}
+.ct3-ft{display:flex;justify-content:space-between;align-items:flex-start;gap:calc(60 * var(--u));padding-top:calc(30 * var(--u));border-top:1px solid rgba(255,255,255,.4)}
+.ct2-p{margin:0;max-width:calc(470 * var(--u));font-family:var(--fz);font-size:max(13px, calc(20 * var(--u)));line-height:1.15;letter-spacing:-.05em;color:#F4F4F4}
+.ct3-ft .ct2-p:first-child{max-width:calc(330 * var(--u))}
 @media (max-aspect-ratio: 1/1), (max-width:900px){
-  .ct2-in{padding:calc(var(--hdr) + 40px) 20px 44px;gap:40px;min-height:100svh}
-  .ct2-h{font-size:6.9vw;line-height:.9}   /* its last line («With a Conversation») is one unbreakable line for the typograph */
-  .ct2-side{display:block} .ct2-say{font-size:20px} .ct2-p{margin-top:14px;font-size:14px;letter-spacing:-.03em} .ct2-btn{margin-top:26px}
+  .ct2-in{padding:calc(var(--hdr) + 30px) 20px 44px;min-height:100svh}
+  .ct2-h{font-size:min(7.2vw, 44px);line-height:.9}
+  .ct2-say{margin-top:24px;font-size:18px;max-width:330px} .ct2-btn{margin-top:28px}
+  .ct3-ft{display:block;padding-top:18px} .ct2-p{max-width:none!important;font-size:14px;letter-spacing:-.03em} .ct2-p + .ct2-p{margin-top:12px}
 }
 
-/* ---------- Footer (the client's call: «футер чуть-чуть не туда… может что-то с логотипом»): the logo larger, the address beside it in the
-   first column, the three lists in three even columns at the right; the line under it reads «Building You a Better Life» with its spaces */
-@media (min-aspect-ratio: 1/1) and (min-width: 901px){
-  /* the address stands beside the logo, not under it: the footer stays lower than a 16:9 screen, so at the end of the page its
-     first row is clear of the header (stacked, it ran under the header's logo and menu) */
-  html body .ch-ftr .ft-top{grid-template-columns:calc(720 * var(--u) - var(--m)) repeat(3, calc(400 * var(--u)));grid-template-rows:auto;column-gap:0}
-  html body .ch-ftr .ft-logo{grid-column:1;grid-row:1;justify-self:start}
-  html body .ch-ftr .ft-logo img{width:max(96px, calc(168 * var(--u)))}
-  html body .ch-ftr .ft-addr{grid-column:1;grid-row:1;align-self:start;margin-left:calc(max(96px, 168 * var(--u)) + 44 * var(--u))}
-  html body .ch-ftr .ft-col{grid-row:1}
+/* ---------- Footer (the user, 15.12: «максимально минималистичным… без этой графики домов… без этой фразы… Главное, чтобы там
+   были все контакты»): one row on a four-column grid — the logo, the address, the telephone and the e-mail, the social pages —
+   in the site's small capitals; a hairline; the two cities. Nothing else. */
+html body .ch-ftr.ft5{padding:0;background:#000;overflow:hidden}
+.ft5-row{display:grid;grid-template-columns:repeat(3, calc(456 * var(--u))) minmax(0, 1fr);align-items:start;padding:calc(72 * var(--u)) calc(48 * var(--u)) calc(76 * var(--u))}
+html body .ch-ftr.ft5 .ft-logo{display:block;width:max-content}
+html body .ch-ftr.ft5 .ft-logo img{display:block;width:max(60px, calc(92 * var(--u)));height:auto}
+.ft5-c{display:flex;flex-direction:column;align-items:flex-start;gap:calc(7 * var(--u));margin:0;font-style:normal;font-family:var(--fx);font-weight:400;font-size:max(10px, calc(14 * var(--u)));line-height:1.36;letter-spacing:0;text-transform:uppercase;color:#FFFFFF}
+address.ft5-c{display:block;line-height:calc(1.36em + 7 * var(--u))}
+.ft5-c > :first-child{margin-top:0}
+.ft5-c a{position:relative;color:#FFFFFF;text-decoration:none;white-space:nowrap}
+.ft5-c a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:#96A8BF;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){ .ft5-c a:hover::after{transform:none} }
+html body .ch-ftr.ft5 .ft-bot{display:flex;justify-content:space-between;margin:0 calc(48 * var(--u));padding:calc(22 * var(--u)) 0 max(calc(28 * var(--u)), 20px);border-top:1px solid rgba(255,255,255,.3);color:#96A8BF}
+@media (max-aspect-ratio: 1/1), (max-width:900px){
+  .ft5-row{grid-template-columns:1fr 1fr;gap:30px 20px;padding:44px 20px 40px}
+  html body .ch-ftr.ft5 .ft-logo{grid-column:1 / -1}
+  .ft5-c{font-size:11px;gap:6px} address.ft5-c{line-height:calc(1.36em + 6px)}
+  nav.ft5-c{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+  html body .ch-ftr.ft5 .ft-bot{margin:0 20px;padding:16px 0 22px;font-size:10px}
 }
-
 
 /* ---------------------------------------------------------------- back on the first screen from inside the site: no film, no still (js/site.js `direct`) */
 html.direct .pre .poster{display:none!important}
