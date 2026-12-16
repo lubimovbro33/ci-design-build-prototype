@@ -495,18 +495,7 @@
       svG.setAttribute('opacity', sg(pc, .725, .75).toFixed(2)); txt(svV, Math.round(20 * eo(ks))); txt(pctEl, Math.round(20 * eo(ks)));
     }
     function ctick(now){ if (!CT.on) return; if (!CT.t0) CT.t0 = now; CT.v = clamp01((now - CT.t0) / 2600); chart(lerp(.63, .76, CT.v)); if (CT.v < 1) requestAnimationFrame(ctick); }
-    /* r4, 15.12: the chapter's rests for the hooks (js/r4.js), as fractions of the pinned way — «One ___», the old model, the CI
-       model (its two texts), «Your time…», the finished chart (the middle of its hold), the closing screen. The way from the
-       chapter's own progress back to the scroll is the mapping below, turned round. */
-    var stopsKey = '';
-    function writeStops(){
-      var vhp = window.innerHeight, Ln = Math.max(1, pin.offsetHeight - vhp), key = vhp + '/' + Ln; if (key === stopsKey) return; stopsKey = key;
-      var want = (HOLD + SOLO) * vhp / 100, ex = Math.min(want, Ln * .5), Lo = Ln - ex, E = HOLD * vhp / 100 * (ex / want) / Lo, E2 = SOLO * vhp / 100 * (ex / want) / Lo;
-      function inv(p){ var q = IN + (p - .2) / .8 * (1 - IN), raw = q <= HA ? q : q <= HA + HS ? HA + (q - HA) * (HS + E) / HS : q + E; if (q > SA) raw += E2; return raw / (1 + E + E2); }
-      pin.setAttribute('data-stops', [0, inv(.31), inv(.488), inv(.58), inv(.68), (HA + (HS + E) * .5) / (1 + E + E2), inv(.985)].map(function(v){ return Math.min(1, v).toFixed(4); }).join(' '));
-    }
     function update(pi){
-      writeStops();
       if (pi === last) return; last = pi;
       /* 26.11.2026: the finished time chart — both cards counted, its text beside it — used to stand for 15 vh of scroll, between
          the last card and the chart's leaving: nobody could read it. The pin is 60 vh longer (css) and all of that goes here: the
