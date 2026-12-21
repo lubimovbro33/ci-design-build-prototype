@@ -142,13 +142,14 @@
     var start = performance.now(), from = Math.max(state.t, T.litA);
     (function f(now){ var p = clamp01((now - start) / 900); var t = lerp(from, T.end, E.expo(p)); state.t = t; render(t); if (p < 1) requestAnimationFrame(f); else finish(); })(start);
   }
-  function idleLoop(){ (function f(){ if (slide.cur === 0 && !tr && !loopOn && !document.hidden) { var dx = mx - pmx, dy = my - pmy; if (Math.abs(dx) + Math.abs(dy) > .0005) { pmx += dx * .06; pmy += dy * .06; render(T.end + 1); } } requestAnimationFrame(f); })(); }
+  function idleLoop(){ (function f(){ if (slide.cur === 0 && !tr && !loopOn && !ST.on && !document.hidden) { var dx = mx - pmx, dy = my - pmy; if (Math.abs(dx) + Math.abs(dy) > .0005) { pmx += dx * .06; pmy += dy * .06; render(T.end + 1); } } requestAnimationFrame(f); })(); }
 
   /* ================================================================== the hero slider (interiors): slide 0 = the room we entered */
   /* the five interiors the user picked on the Figma board "Hero — интерьеры (отбор)" (02.11, 18:07): professional photos */
   var HSZ = Math.max(window.innerWidth, window.innerHeight * 16 / 9) * Math.min(window.devicePixelRatio || 1, 2) > 1700 ? '_2560.jpg' : '_1600.jpg';
   var SL = [{k:'v15', dur:7, th:'assets/v15/room_1k.jpg'}].concat(['h1_city', 'h2_kitchen', 'h3_fireplace', 'h4_skyline', 'h5_double'].map(function(n){
-    return {k:'img', src:'assets/hero/' + n + HSZ, bg:'assets/hero/' + n + '_bg' + HSZ, dep:'assets/hero/' + n + '_dep.png', th:'assets/hero/' + n + '_th.jpg', dur:6.5};
+    return {k:'img', src:'assets/hero/' + n + HSZ, bg:'assets/hero/' + n + '_bg' + HSZ, dep:'assets/hero/' + n + '_dep.png', th:'assets/hero/' + n + '_th.jpg', dur:6.5,
+            sko:'assets/hero/' + n + '_sk.jpg', skb:'assets/hero/' + n + '_bg_sk.jpg'};
   }));
   var slide = {cur:0, timer:null, on:false, els:[], ready:false, start:[]};
   var pvImgs = preview ? qsa('.pv-img img', preview) : [];
@@ -163,7 +164,7 @@
   function kbOf(i, now){ return i === 0 ? 0 : clamp01((now - (slide.start[i] || now)) / ((SL[i].dur + TR_DUR) * 1000)); }
   function glFrame(a, b, p, now){ window.__pre3d.slideFrame({a:a - 1, b:b - 1, p:p, ka:kbOf(a, now), kb:kbOf(b, now), mx:pmx, my:pmy, scroll:scrollZoom, T:T}); }
   function glLoop(now){
-    if (document.hidden) { loopOn = false; return; }
+    if (document.hidden || ST.on) { loopOn = false; return; }
     pmx += (mx - pmx) * .06; pmy += (my - pmy) * .06;
     if (tr) {
       var p = clamp01((now - tr.t0) / (TR_DUR * 1000));
@@ -175,7 +176,7 @@
     requestAnimationFrame(glLoop);
   }
   function ensureLoop(){ if (loopOn) return; loopOn = true; requestAnimationFrame(glLoop); }
-  function drawIdle(){ if (GLS && (slide.cur !== 0 || tr)) { ensureLoop(); return; } render(T.end + 1); }
+  function drawIdle(){ if (ST.on) return; if (GLS && (slide.cur !== 0 || tr)) { ensureLoop(); return; } render(T.end + 1); }
   function setPreview(){
     for (var j = 0; j < pvImgs.length; j++) { var s = SL[(slide.cur + 1 + j) % SL.length]; pvImgs[j].src = s.th; pvImgs[j].parentNode.setAttribute('data-i', (slide.cur + 1 + j) % SL.length); }
   }
@@ -200,19 +201,19 @@
     slide.timer = setTimeout(nextSlide, next.dur * 1000);
     setPreview();
   }
-  function nextSlide(){ if (!slide.on) return; showSlide((slide.cur + 1) % SL.length); }
+  function nextSlide(){ if (!slide.on || ST.on) return; showSlide((slide.cur + 1) % SL.length); }
   function startSlider(){
     if (slide.on) return; slide.on = true;
     if (gl3() && window.__pre3d.slidesInit) {
       GLS = true;
       setTimeout(function(){                                     /* after the title has landed */
-        window.__pre3d.slidesInit(SL.slice(1).map(function(s){ return {src:s.src, bg:s.bg, dep:s.dep}; })).then(function(){ slide.ready = true; slide.readyAt = performance.now(); }, function(){ GLS = false; buildSlides(); });
+        window.__pre3d.slidesInit(SL.slice(1).map(function(s){ return {src:s.src, bg:s.bg, dep:s.dep, sko:s.sko, skb:s.skb}; })).then(function(){ slide.ready = true; slide.readyAt = performance.now(); }, function(){ GLS = false; buildSlides(); });
       }, 1200);
     } else buildSlides();
     setPreview();
     slide.timer = setTimeout(nextSlide, SL[0].dur * 1000);
     if (preview) qsa('.pv-img', preview).forEach(function(el){ el.style.pointerEvents = 'auto'; el.style.cursor = 'none'; el.addEventListener('click', function(){ var i = parseInt(el.getAttribute('data-i'), 10); if (!isNaN(i)) showSlide(i); }); });
-    document.addEventListener('visibilitychange', function(){ if (document.hidden) { clearTimeout(slide.timer); } else if (slide.on) { showSlide(slide.cur); } });
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) { clearTimeout(slide.timer); } else if (slide.on && !ST.on) { showSlide(slide.cur); } });
   }
 
   /* ---------- cursor + mouse */
@@ -225,11 +226,178 @@
   layout();
   window.addEventListener('resize', function(){ layout(); if (gl3()) window.__pre3d.resize(); if (state.done) drawIdle(); else render(state.t); onResize(); });
   render(0);
-  function heroScroll(hy, vh){
-    var p = clamp01(hy / vh);
-    scrollZoom = p * .08; heroOff = p >= 1;
-    dark.style.opacity = p * .8;
-    if (state.done) drawIdle();
-    heroIn.style.opacity = 1 - clamp01(p * 1.4); heroIn.style.transform = 'translateY(' + (hy * .12) + 'px)';
+  /* ================================================================== the story: hero → blocks 2–3 (user's whiteboard, 02.11 18:34)
+     The hero is pinned (.hpin, sticky) and the scroll plays one scene, s = viewport-heights scrolled into the pin:
+       hero UI out → (if a photo is up: the glass wave back to the room) → the camera flies back out of the room, through the
+       window, and pulls back from the tower → the golden outline draws round the window → the picture becomes an ink sketch →
+       only the CI window stays → it becomes the central square: phrase 01 → a square draws on the left (counter-clockwise),
+       phrase 02 → on the right, phrase 03 → the three merge into one, the CI paragraph types itself in, "This is turnkey." →
+       the square tilts into an isometric stack of three layers (the three phrases) → block 3's text left and right on lines
+       with square ends. Everything is a pure function of s (scrolling back plays it backwards). */
+  var hpin = $('hpin'), story = $('story'), stBg = $('stBg'), stLay = $('stLay'), sqC = $('sqC'), sqL = $('sqL'), sqR = $('sqR'),
+      hdL = $('hdL'), hdR = $('hdR'), ldL = $('ldL'), ldR = $('ldR'), ldqL = $('ldqL'), ldqR = $('ldqR'),
+      phs = [$('ph0'), $('ph1'), $('ph2')], stTk = $('stTk'), pts = [$('pt0'), $('pt1'), $('pt2')], stSlog = $('stSlog');
+  var ST = {on:false, s:-1, push:0, R:null, words:[], lay:[], ld:[]}, S_END = 10.6;
+  var NS = 'http://www.w3.org/2000/svg';
+  function sg(s, a, b){ return clamp01((s - a) / (b - a)); }
+  function eo(u){ return 1 - Math.pow(1 - clamp01(u), 3); }                       /* ease out */
+  function eio(u){ u = clamp01(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
+  /* phrases: one masked span per word */
+  phs.forEach(function(el, k){
+    var p = qs('p', el), ws = p.textContent.split(' ');
+    p.innerHTML = ws.map(function(w){ return '<span class="w"><span>' + w + '</span></span>'; }).join(' ');
+    ST.words[k] = qsa('.w > span', p);
+  });
+  function revealWords(k, q){ var ws = ST.words[k], n = ws.length; for (var i = 0; i < n; i++) { var u = eo(clamp01(q * (n + 1.2) - i)); ws[i].style.transform = 'translateY(' + ((1 - u) * 105).toFixed(1) + '%)'; } }
+  /* iso layers (bottom → top in the DOM so the top one covers) */
+  [2, 1, 0].forEach(function(i){
+    var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'lay' + (i === 0 ? ' top' : ''));
+    var path = document.createElementNS(NS, 'path'), tg = document.createElementNS(NS, 'g');
+    var n = document.createElementNS(NS, 'text'); n.setAttribute('class', 'n'); n.textContent = '0' + (i + 1);
+    var t = document.createElementNS(NS, 'text'), line = '', lines = [];          /* the phrase, wrapped to fit the layer */
+    qs('p', phs[i]).textContent.replace(/\s+/g, ' ').trim().toUpperCase().split(' ').forEach(function(w){ if ((line + ' ' + w).trim().length > 15 && line) { lines.push(line); line = w; } else line = (line + ' ' + w).trim(); });
+    lines.push(line);
+    lines.forEach(function(l){ var ts = document.createElementNS(NS, 'tspan'); ts.textContent = l; t.appendChild(ts); });
+    tg.appendChild(n); tg.appendChild(t); g.appendChild(path); g.appendChild(tg); stLay.appendChild(g);
+    ST.lay[i] = {g:g, path:path, tg:tg, n:n, t:t};
+  });
+  [0, 1, 2].forEach(function(i){
+    var l = document.createElementNS(NS, 'path'); l.setAttribute('class', 'ld'); l.setAttribute('pathLength', '1');
+    var q = document.createElementNS(NS, 'rect'); q.setAttribute('class', 'ldq'); q.setAttribute('width', 7); q.setAttribute('height', 7);
+    stLay.parentNode.appendChild(l); stLay.parentNode.appendChild(q); ST.ld[i] = {l:l, q:q};
+  });
+  function sqPath(x0, y0, x1, y1){ var cy = (y0 + y1) / 2; return 'M' + x1 + ' ' + cy + 'V' + y0 + 'H' + x0 + 'V' + y1 + 'H' + x1 + 'V' + cy; }   /* from the right middle, counter-clockwise */
+  function headAt(x0, y0, x1, y1, p){                                              /* the point at fraction p along sqPath */
+    var w = x1 - x0, h = y1 - y0, L = 2 * (w + h), d = p * L, cy = (y0 + y1) / 2;
+    if (d <= h / 2) return [x1, cy - d]; d -= h / 2;
+    if (d <= w) return [x1 - d, y0]; d -= w;
+    if (d <= h) return [x0, y0 + d]; d -= h;
+    if (d <= w) return [x0 + d, y1]; d -= w;
+    return [x1, y1 - d];
   }
+  function drawSq(el, r, p, op){ el.setAttribute('d', sqPath(r[0], r[1], r[2], r[3])); el.style.strokeDasharray = Math.max(p, 0.0001) + ' 2'; el.style.opacity = op; }
+  function placeBox(el, r, pad){ el.style.left = r[0] + 'px'; el.style.top = r[1] + 'px'; el.style.width = (r[2] - r[0]) + 'px'; el.style.height = (r[3] - r[1]) + 'px'; el.style.padding = pad + 'px'; }
+  function sqAt(cx, cy, S){ return [cx - S / 2, cy - S / 2, cx + S / 2, cy + S / 2]; }
+  function lerpR(a, b, k){ return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)]; }
+  var lastMx = 9, lastMy = 9;
+  function storyUpdate(vh){
+    if (!hpin || !story) return;
+    var vw = window.innerWidth, s = clamp01(-hpin.getBoundingClientRect().top / vh / S_END) * S_END;
+    var on = state.done && s > .002;
+    if (!on) {
+      if (ST.on) {                                                                   /* back on the hero */
+        ST.on = false; story.classList.remove('on'); heroIn.style.opacity = ''; heroIn.style.transform = ''; heroIn.style.visibility = ''; heroIn.style.filter = '';
+        st15.style.opacity = 1; if (window.__pre3d.setRoom) window.__pre3d.setRoom(-1);
+        if (slide.on) { if (slide.cur === 0) render(T.end + 1); showSlide(slide.cur); }
+      }
+      ST.s = s; return;
+    }
+    if (!ST.on) {                                                                    /* entering the story: the slider pauses */
+      ST.on = true; story.classList.add('on'); clearTimeout(slide.timer);
+      var cur = tr ? tr.b : slide.cur; tr = null; slide.cur = cur; ST.s = -1; ST.push = 0;
+      if (GLS && slide.ready && cur > 0 && window.__pre3d.setRoom) { window.__pre3d.setRoom(cur - 1); ST.push = .05 * kbOf(cur, performance.now()); }
+    }
+    pmx += (mx - pmx) * .06; pmy += (my - pmy) * .06;
+    var moved = Math.abs(pmx - lastMx) + Math.abs(pmy - lastMy) > .0004;
+    if (s === ST.s && !moved) return;
+    var sameS = s === ST.s;
+    ST.s = s; lastMx = pmx; lastMy = pmy;
+    /* --- the hero text blurs away while we already fly */
+    var ui = sg(s, 0, 1.0);
+    heroIn.style.opacity = 1 - eio(ui); heroIn.style.filter = ui > 0 ? 'blur(' + (18 * eo(ui)).toFixed(1) + 'px)' : '';
+    heroIn.style.transform = 'scale(' + (1 + .06 * eo(ui)).toFixed(4) + ')'; heroIn.style.visibility = ui >= 1 ? 'hidden' : '';
+    /* --- the squares' size: the window stops exactly at this size (no grow) */
+    var horiz = vw / vh > .95, S = horiz ? Math.min(vw * .27, vh * .46, 470) : Math.min(vh * .25, vw * .7);
+    story.style.setProperty('--S', S + 'px');
+    var gap = S * .12, cx = vw / 2, cy = vh / 2, step = S + gap;
+    /* --- WebGL: fly out of the window to that distance, outline, the sketch comes and goes, only the window stays */
+    var useGL = gl3() && window.__pre3d.storyFrame, glOn = s < 3.2;
+    stBg.style.opacity = useGL ? sg(s, 2.85, 3.15) : Math.min(1, sg(s, .2, 1.4));
+    /* v7 (user 03.11 10:16): a hairline (no gold, no glow) draws round the window; the facade turns into a vector drawing
+       behind one soft front from the window, the window stays a live photo; the drawing retracts into the window, whose line
+       becomes the panel's line at the very same pixels while the drone eases in to the panel's size */
+    var grow = eio(sg(s, 2.5, 3.05));
+    /* the panels ride with the window in 3D (user 03.11 19:48): while the canvas shows, the panel's line IS the window's rect;
+       after it, the whole story layer moves with the cursor exactly as the window would at that depth (one compositor shift) */
+    var par = [0, 0];
+    if (useGL && !glOn && window.__pre3d.storyRect) {
+      var R2 = window.__pre3d.storyRect({mx:pmx, my:pmy, push:ST.push, winPx:S, fly:1});
+      par = [(R2.x0 + R2.x1) / 2 - cx, (R2.y0 + R2.y1) / 2 - cy];
+    }
+    story.style.setProperty('--px', par[0].toFixed(1) + 'px'); story.style.setProperty('--py', par[1].toFixed(1) + 'px');
+    if (sameS && useGL && !glOn) return;                                               /* only the cursor moved: the shift is all */
+    if (useGL && glOn) {
+      var g0 = window.__perfLog ? performance.now() : 0;
+      ST.R = window.__pre3d.storyFrame({T:T, mx:pmx, my:pmy, push:ST.push, winPx:S * lerp(.78, 1, grow), fly:sg(s, 0, 1.6), ol:eio(sg(s, 1.05, 1.6)),
+                                       olOp:1 - sg(s, 2.45, 2.55), draw:eio(sg(s, 1.45, 2.3)), out:eio(sg(s, 2.45, 2.95))});
+      if (g0) ST.dbg = performance.now() - g0;
+    } else ST.dbg = 0;
+    var target = [cx - S / 2, cy - S / 2, cx + S / 2, cy + S / 2];
+    var win = ST.R && useGL && glOn ? [ST.R.x0, ST.R.y0, ST.R.x1, ST.R.y1] : target;
+    var rc = win;                                                                    /* exactly the window (after the canvas: the layer's shift) */
+    var cOp = useGL ? sg(s, 2.45, 2.55) : sg(s, 1.2, 1.6);
+    var sL = s - .3;                                                                 /* everything after the window: 0.3 later than v6 */
+    var iso = sg(sL, 7.8, 8.8), isoE = eio(iso);
+    var pL = horiz ? [cx - step, cy] : [cx, cy - step], pR = horiz ? [cx + step, cy] : [cx, cy + step];
+    /* --- three squares: centre (the window), left and right drawn counter-clockwise, then they merge */
+    var mg = eio(sg(sL, 5.8, 6.5)), dl = eio(sg(sL, 3.5, 4.1)), dr = eio(sg(sL, 4.5, 5.1));
+    var rl = sqAt(lerp(pL[0], cx, mg), lerp(pL[1], cy, mg), S), rr = sqAt(lerp(pR[0], cx, mg), lerp(pR[1], cy, mg), S);
+    var sideOp = 1 - sg(sL, 6.3, 6.5), tkq = sg(sL, 6.5, 7.0), tkOut = 1 - sg(sL, 7.6, 7.9);
+    drawSq(sqC, rc, 1, isoE > 0 ? 0 : cOp);
+    var fin = eo(tkq) * tkOut;                                                       /* the same 1 px Bright Gray as the drawing; only the finale glows */
+    sqC.style.stroke = '#EBEBEB'; sqC.style.strokeWidth = 1 + fin * .5;
+    sqC.style.filter = fin > .001 ? 'drop-shadow(0 0 ' + (14 * fin).toFixed(1) + 'px rgba(150,169,191,' + (.85 * fin).toFixed(2) + '))' : 'none';
+    drawSq(sqL, rl, dl, dl > 0 ? sideOp : 0); drawSq(sqR, rr, dr, dr > 0 ? sideOp : 0);
+    var hl = headAt(rl[0], rl[1], rl[2], rl[3], dl), hr = headAt(rr[0], rr[1], rr[2], rr[3], dr);
+    hdL.setAttribute('x', hl[0] - 3.5); hdL.setAttribute('y', hl[1] - 3.5); hdL.style.opacity = dl > 0 && dl < 1 ? 1 : 0;
+    hdR.setAttribute('x', hr[0] - 3.5); hdR.setAttribute('y', hr[1] - 3.5); hdR.style.opacity = dr > 0 && dr < 1 ? 1 : 0;
+    var pad = S * .085, phOut = 1 - sg(sL, 5.6, 5.9);
+    var rects = [target, rl, rr], qs3 = [sg(sL, 2.95, 3.45), sg(sL, 3.95, 4.45), sg(sL, 4.95, 5.45)];
+    for (var k = 0; k < 3; k++) { placeBox(phs[k], rects[k], pad); revealWords(k, qs3[k]); phs[k].style.opacity = qs3[k] > 0 ? phOut : 0; }
+    /* --- the finale: one panel, "This is turnkey." */
+    placeBox(stTk, target, pad);
+    stTk.style.opacity = eo(tkq) * tkOut; qs('p', stTk).style.transform = 'translateY(' + ((1 - eo(tkq)) * 18).toFixed(1) + 'px)';
+    /* --- it splits into three layers (isometric); each part of the CI paragraph on a line with a square end */
+    var thz = isoE * Math.PI / 4, thx = isoE * 54.7 * Math.PI / 180, sc = lerp(1, horiz ? .72 : .6, isoE), D = S * .34 * isoE;
+    var czz = Math.cos(thz), szz = Math.sin(thz), cxx = Math.cos(thx), sxx = Math.sin(thx);
+    var a = czz * sc, b = szz * cxx * sc, c = -szz * sc, d = czz * cxx * sc;
+    var hs = S / 2, corners = [[-hs, -hs], [hs, -hs], [hs, hs], [-hs, hs]], ext = [];
+    var labQ = sg(sL, 8.4, 8.9);
+    stLay.style.opacity = isoE > 0 ? 1 : 0;
+    for (var i = 0; i < 3; i++) {
+      var L = ST.lay[i], h = (1 - i) * D, ox = cx, oy = cy - h * sxx * sc;
+      var ptsL = corners.map(function(q){ return [a * q[0] + c * q[1] + ox, b * q[0] + d * q[1] + oy]; });
+      L.path.setAttribute('d', 'M' + ptsL.map(function(q){ return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L') + 'Z');
+      L.tg.setAttribute('transform', 'matrix(' + [a, b, c, d, ox, oy].map(function(v){ return v.toFixed(4); }).join(' ') + ')');
+      var fs = S * .062, tsp = L.t.childNodes, nl = tsp.length, y0 = hs - pad - (nl - 1) * fs * 1.08;
+      for (var j = 0; j < nl; j++) { tsp[j].setAttribute('x', -hs + pad); tsp[j].setAttribute('y', (y0 + j * fs * 1.08).toFixed(1)); }
+      L.n.setAttribute('x', -hs + pad); L.n.setAttribute('y', (-hs + pad + S * .03).toFixed(1)); L.n.setAttribute('font-size', (S * .03).toFixed(1));
+      L.t.setAttribute('font-size', fs.toFixed(1)); L.tg.style.opacity = labQ;
+      var lft = [1e9, 0], rgt = [-1e9, 0];
+      ptsL.forEach(function(q){ if (q[0] < lft[0]) lft = q; if (q[0] > rgt[0]) rgt = q; });
+      ext[i] = {l:lft, r:rgt};
+    }
+    var m = Math.max(20, Math.min(48, vw * .035));
+    for (var i2 = 0; i2 < 3; i2++) {
+      var side = i2 === 1 ? 1 : -1, ld = eio(sg(sL, 8.8 + i2 * .15, 9.3 + i2 * .15)), tq = eo(sg(sL, 9.0 + i2 * .15, 9.5 + i2 * .15));
+      var P = pts[i2], LD = ST.ld[i2];
+      if (horiz) {
+        var e = side < 0 ? ext[i2].l : ext[i2].r, x1 = e[0] + side * 64;
+        LD.l.setAttribute('d', 'M' + e[0].toFixed(1) + ' ' + e[1].toFixed(1) + 'H' + x1.toFixed(1));
+        LD.q.setAttribute('x', (side < 0 ? x1 - 7 : x1).toFixed(1)); LD.q.setAttribute('y', (e[1] - 3.5).toFixed(1));
+        var wP = Math.min(vw * .26, side < 0 ? x1 - 22 - m : vw - m - x1 - 22);
+        P.style.width = wP + 'px'; P.style.left = (side < 0 ? x1 - 22 - wP : x1 + 22) + 'px';
+        P.style.top = (e[1] - 12) + 'px';
+        LD.l.style.opacity = ld > 0 ? 1 : 0; LD.l.style.strokeDasharray = Math.max(ld, .0001) + ' 2'; LD.q.style.opacity = ld >= 1 ? 1 : 0;
+      } else {
+        LD.l.style.opacity = LD.q.style.opacity = 0;
+        P.style.left = m + 'px'; P.style.width = (vw - 2 * m) + 'px';
+        P.style.top = (i2 === 0 ? 92 : i2 === 1 ? cy + S * .55 : cy + S * .55 + 70) + 'px';
+      }
+      P.style.opacity = tq; P.style.transform = 'translateY(' + ((1 - tq) * 14).toFixed(1) + 'px)';
+    }
+    stSlog.style.opacity = eo(sg(sL, 9.4, 9.9));
+  }
+
+
 

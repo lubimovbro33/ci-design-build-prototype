@@ -1,0 +1,173 @@
+/* CI · ABOUT (14.11.2026) — "one line". Loaded after r3.css; every text style is the homepage's (t111 / t60 / t34 / t20, the small caps,
+   the button), every position stands on its spacing system: the text line 421, 50 from the top, 50 from the foot (58 px floor over the
+   rail), gaps of 25 / 50 / 100 / 150. The frame is 1920 × 1080 in --u, as on the homepage.
+   The page is one film on one pinned stage (#st): a single white line (canvas #ln, js/about3.js) runs through all ten scenes —
+   "from the first conversation to the finished home" — and becomes each idea in turn. One figure and one text at a time.
+   Everything is scrubbed by the scroll; only the cover's title plays on load. */
+
+html, body.ab3{background:#000}
+body.ab3{color:#FFFFFF;overflow-x:hidden}
+body.ab3 .hdr{opacity:1}
+.ab3 .ph{background:rgba(255,255,255,.12);font-family:inherit;font-size:inherit;padding:0 .2em}
+.ab3 .lab3{font-family:var(--fx);font-weight:400;font-size:max(10px, calc(14 * var(--u)));line-height:1.136;letter-spacing:0;text-transform:uppercase;color:#FFFFFF}
+
+/* ---------- the stage */
+.ab3m{position:relative;display:block}
+.ab3m .mk{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+.stg3{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:#000}
+#ln{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.pic{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;visibility:hidden;z-index:1;will-change:clip-path,transform}
+.pic img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.pic-i{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform}
+/* photographs are graded in the picture itself (no veils): a touch more contrast, a little less light where type stands on them */
+#phCover img{filter:contrast(1.05) brightness(.84);object-position:50% 50%}   /* 15.11, her frame «01 Cover · 1»: the foyer with the ring light, the whole width, cut evenly above and under */
+#phYou img{filter:brightness(.9)}
+
+.sc{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none;visibility:hidden}
+.sc.on{visibility:visible}
+.sc .m{position:absolute;margin:0;visibility:hidden;will-change:opacity,transform}
+.sc .m .w{display:inline-block;will-change:opacity,transform}
+.sc h2.m{white-space:nowrap}
+/* where things stand */
+.sc .p-tl{left:calc(421 * var(--u));top:calc(50 * var(--u))}
+.sc .p-bl{left:calc(421 * var(--u));bottom:max(calc(50 * var(--u)), 58px)}
+/* 15.11, her frame «01 Cover · 2»: the opening paragraph stands where a title stands (421 / 50), its note at the foot of the same line */
+.sc .p-tla{left:calc(421 * var(--u));top:calc(50 * var(--u))}
+/* 15.11 15:28, her note and frame 05 · 1: the title in the top left corner, the text in the bottom left corner, one field (50) from the edges.
+   On the site the logo stands in that corner, so the title stands one field under it (155 from the top, as the titles of the home page) */
+.sc .p-ctl{left:calc(50 * var(--u));top:calc(155 * var(--u))}
+.sc .p-cbl{left:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px)}
+/* 15.11 16:07, her frames «08 · 1 / · 2»: a description right under a two-line title on the text line — one field (50) under it */
+.sc .p-tls{left:calc(421 * var(--u));top:calc(205 * var(--u))}
+/* 16.11 18:07, her frames «02 Built by Listening · 5 / · 6» («заголовок, розмір заголовка, розмір опису… все по центру, по центральній
+   виключці, одне біля одного… а візуал трошки пустимо вниз, щоб не налазило одне на одне»): THE HEAD OF A SCENE. The title stands in the middle
+   of the top, 50 from the edge (between the logo and the button, so not under the logo); its description is the running text (20), centred,
+   60 under a two-line title; lines broken by sense. The figure stands lower: the script lowers the page's line while a head stands (--lo, px;
+   HEAD in js/about3.js), and everything hung from the line follows. Scenes 02, 03, 06, 07, 08, 09. One heading at a time: a statement in the
+   title's style takes the title's place (03, 08). Not for the scenes with a photograph (05), the title card and the circle (04), the door (10) */
+.sc .p-tc{left:0;right:0;top:calc(50 * var(--u));text-align:center}
+.sc .p-tcs{left:0;right:0;top:calc(215 * var(--u));text-align:center}
+.sc .p-tcs.l3{top:calc(267 * var(--u))}   /* under a three-line title (07: its third line would run under the header's button if it were set in two) */
+.sc .p-al{left:calc(421 * var(--u));bottom:calc(50% - var(--lo, 0px) + 50 * var(--u))}
+.sc .p-ul{left:calc(421 * var(--u));top:calc(50% + var(--lo, 0px) + 50 * var(--u))}
+.sc .p-ac{left:0;right:0;bottom:calc(50% - var(--lo, 0px) + 50 * var(--u));text-align:center}
+.sc .p-uc{left:0;right:0;top:calc(50% + var(--lo, 0px) + 50 * var(--u));text-align:center}
+/* 15.11, her frame «02 · 4»: two statements of three lines stand further from the line (she drew 84 above and 73 under; evened to 75),
+   and the small note stands centred at the foot */
+.sc .p-ac.far{bottom:calc(50% - var(--lo, 0px) + 75 * var(--u))}
+.sc .p-uc.far{top:calc(50% + var(--lo, 0px) + 75 * var(--u))}
+.sc .p-bc{left:0;right:0;margin-left:auto;margin-right:auto;bottom:max(calc(50 * var(--u)), 58px);text-align:center}
+/* on the ground line (150 from the foot): 50 above it */
+.sc .p-blg{left:calc(421 * var(--u));bottom:calc(200 * var(--u))}
+.sc .p-blgb{left:calc(50 * var(--u));bottom:calc(200 * var(--u));pointer-events:auto}
+/* 15.11 16:00, her frame «10 CTA · 1»: the closing sentence and its button stand on the left field (50), the title above them in the hero's bold */
+.sc .p-blg2{left:calc(50 * var(--u));bottom:calc(250 * var(--u) + max(46px, 78 * var(--u)))}
+.sc .t111.p-ctl{color:#EBEBEB}
+.sc .nb{white-space:nowrap}
+.sc .p-ur{left:calc(1440 * var(--u));top:calc(50% + var(--lo, 0px) + 50 * var(--u))}
+.sc .p-um{left:calc(960 * var(--u));top:calc(50% + var(--lo, 0px) + 50 * var(--u))}
+.sc .p-br{left:calc(960 * var(--u));bottom:max(calc(50 * var(--u)), 58px)}
+.sc .t60.cb, .sc .t60.cb .w{color:var(--blue)!important}
+.sc .t34.cb, .sc .t34.cb .w{color:var(--blue)}
+/* 15.11 15:44, her frames «03 · 1 / · 2» (and her note on 06): a figure in the middle of the screen, its title in the top left corner (.p-ctl),
+   its text in the bottom right corner — the block is as wide as its longest line and stands one field (50) from the right edge and from the foot */
+.sc .p-cbr{right:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);text-align:left}
+.sc .p-al.t60, .sc .p-um.t60{white-space:nowrap}
+
+/* figure labels: a zero-size anchor the script moves; the text hangs from it */
+.figs{position:absolute;left:0;top:0;width:0;height:0}
+.fl{position:absolute;left:0;top:0;width:0;height:0;visibility:hidden;will-change:transform,opacity}
+.fl > span{position:absolute;white-space:nowrap;display:block}
+.fl.la > span{left:0;bottom:0;text-align:left}
+.fl.lb_ > span{left:0;top:0;text-align:left}
+.fl.lt_ > span{left:0;top:0;text-align:left}
+.fl.ca > span{left:0;bottom:0;transform:translateX(-50%);text-align:center}
+.fl.cb_ > span{left:0;top:0;transform:translateX(-50%);text-align:center}
+.fl.mc > span{left:0;top:0;transform:translate(-50%,-50%);text-align:center}
+.fl.lm > span{left:0;top:0;transform:translateY(-50%);text-align:left}
+.fl.rm > span{right:0;top:0;transform:translateY(-50%);text-align:right}
+/* the active pair on the ring is marked by inversion (no half-visible states) */
+.fl.rg > span{padding:calc(4 * var(--u)) calc(7 * var(--u)) calc(3 * var(--u));transition:background-color .35s, color .35s}
+.fl.rg.on > span{background:#FFFFFF;color:#000}
+
+/* ---------- 01 cover */
+/* 15.11, her frame: the title in four lines at the foot of the text line (its last baseline about 50 from the bottom) */
+.cv-h{position:absolute;left:calc(421 * var(--u));bottom:max(calc(42 * var(--u)), 28px);color:#FFFFFF;white-space:nowrap;will-change:opacity,transform,filter}
+.cv-hi{display:block;animation:cvIn 1.7s cubic-bezier(.16,1,.3,1) .25s both}
+@keyframes cvIn{ from{opacity:0;filter:blur(14px);transform:translateY(.12em)} to{opacity:1;filter:blur(0);transform:none} }
+#phCover img{animation:cvPh 2.6s cubic-bezier(.16,1,.3,1) both}
+@keyframes cvPh{ from{transform:scale(1.07)} to{transform:scale(1)} }
+
+/* ---------- 04 the thought inside the circle */
+.sc .p-rgc{left:0;right:0;top:calc(50% - 144 * var(--u));text-align:center}   /* 15.11, her frame 04 · 9: five lines in the middle of the circle (it stands in the middle of the screen now) */
+/* 15.11 · 04, her title card: a block of its own — the indigo gradient of the home page's Solutions, the name in the hero's bold two tones, its second line under it */
+.tcard{position:absolute;left:0;top:0;width:100%;height:100%;visibility:hidden;background:linear-gradient(180deg, #0F1214 0%, #17212B 52%, #293D4A 100%)}
+.sc .p-tc1{left:0;right:0;top:calc(50% - 115.3 * var(--u));text-align:center;color:#EBEBEB}
+.sc .p-tc2{left:0;right:0;top:calc(50% + 41 * var(--u));text-align:center}
+
+/* ---------- 06 "Yours" on the photograph, where the homepage's hero title stands */
+.sc .p-yours{left:calc(421 * var(--u));bottom:max(calc(50 * var(--u)), 58px);color:#FFFFFF}
+
+/* ---------- 07 the people under the roof: portrait cards that turn to their story */
+.tm{position:absolute;left:0;top:0;display:flex;gap:calc(25 * var(--u));visibility:hidden;pointer-events:auto;will-change:transform,opacity}
+.tc{position:relative;flex:none;width:calc(285 * var(--u));height:calc(380 * var(--u));perspective:1400px;outline:none;cursor:none}
+.tc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.tc-f, .tc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-sizing:border-box;padding:calc(25 * var(--u))}
+.tc-f{background:#1D1D1D;color:#FFFFFF;display:flex;flex-direction:column;justify-content:flex-end}
+.tc-f .tc-ph{position:absolute;left:0;right:0;top:42%;text-align:center}
+.tc-nm b, .tc-b b{display:block;font-family:var(--fx);font-weight:400;font-size:max(15px, calc(26 * var(--u)));line-height:1;letter-spacing:-.077em;text-transform:uppercase}
+.tc-nm .lab3{display:block;margin-top:calc(12 * var(--u))}
+.tc-b{background:#FFFFFF;color:#000;transform:rotateY(180deg)}
+.tc-b p{margin:calc(25 * var(--u)) 0 0;font-family:var(--fz);font-weight:400;font-size:var(--t-run);line-height:1.15;letter-spacing:-.05em;color:#000}
+.tc-b .ph{background:rgba(0,0,0,.08)}
+.tc-b .sqd{position:absolute;right:calc(8 * var(--u));top:calc(8 * var(--u));width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));background:#000}
+@media (hover:hover){ .tc:hover .tc-in, .tc:focus-visible .tc-in{transform:rotateY(180deg)} }
+.tc.flip .tc-in{transform:rotateY(180deg)}
+/* the row steps: every second card stands half a step lower (never a row of identical blocks) */
+.tc:nth-child(even){margin-top:calc(50 * var(--u))}
+
+/* ---------- 08 the figure, as the homepage's "40%" */
+.sc .p-x20{left:80%;bottom:calc(50% - var(--lo, 0px) + 50 * var(--u))}
+.x20 .v{position:relative;display:flex;align-items:flex-start;font-family:var(--fx);font-weight:500;font-size:max(64px, calc(168 * var(--u)));line-height:.74;letter-spacing:-.1em;color:#FFFFFF;margin-left:-.04em}
+.x20 .v sup{position:static;display:block;margin:.02em 0 0 .03em;font-weight:400;font-size:.2em;line-height:1;letter-spacing:0;vertical-align:baseline;top:auto}
+
+/* ---------- 09 seven floors: the one being read is a white bar (the homepage's verbs) */
+.prs{position:absolute;left:0;top:0;width:0;height:0}
+.pr{position:absolute;left:0;top:0;box-sizing:border-box;display:flex;align-items:center;padding:0 calc(25 * var(--u));visibility:hidden;color:#FFFFFF;will-change:opacity,transform}
+.pr .t34{color:inherit!important;white-space:nowrap}
+.pr.on{background:#FFFFFF;color:#000}
+
+/* ---------- 10 the door */
+.dr{position:absolute;left:0;top:0;width:0;height:0;visibility:hidden;perspective:1800px;will-change:transform}
+.dr-leaf{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;background:#000;border:1.5px solid #FFFFFF;transform-origin:0 50%;backface-visibility:visible;will-change:transform}
+.dr-leaf .sqd{position:absolute;right:calc(25 * var(--u));top:50%;width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));background:#FFFFFF}
+.sc .p-bl2{left:calc(421 * var(--u));bottom:calc(max(calc(50 * var(--u)), 58px) + max(46px, calc(78 * var(--u))) + 50 * var(--u))}
+.sc .p-blb{left:calc(421 * var(--u));bottom:max(calc(50 * var(--u)), 58px);pointer-events:auto}
+
+/* the footer flows in after the film */
+body.ab3 .ch-ftr{position:relative;z-index:5;background:#000}
+
+/* phones: no frame for this page yet — the film runs, the type keeps its floors */
+@media (max-aspect-ratio: 1/1){
+  .sc .p-tl, .sc .p-bl, .sc .p-blg, .sc .p-blgb, .sc .p-blg2, .sc .p-br, .sc .p-ur, .sc .p-um, .sc .p-al, .sc .p-ul, .cv-h, .sc .p-yours, .sc .p-bl2, .sc .p-blb{left:var(--m, 20px)}
+  .sc .m[style*="--w:"]{width:auto!important;right:var(--m, 20px)}
+  .sc .p-bc{left:var(--m, 20px);right:var(--m, 20px);text-align:center}
+  .sc .p-tc1{top:calc(50% - 44px)} .sc .p-tc2{top:calc(50% + 12px)}
+  .sc .p-rgc{top:calc(50% - 72 * var(--u) - 2.45em)}
+  .sc .p-tla{left:var(--m, 20px);top:auto;bottom:calc(50% + 14px)}
+  .sc .p-ctl{left:var(--m, 20px);top:calc(var(--hdr, 64px) + 20px)} .sc .p-cbl{left:var(--m, 20px);right:var(--m, 20px)}
+  .sc[data-id="a-standard"] .p-ctl{top:calc(50% + 22px)}   /* phones, Quality: the photograph is the upper half, the type lives in the lower */
+  .sc .p-tls{left:var(--m, 20px);right:calc(20% + 12px);top:auto;bottom:calc(50% + 14px)}   /* phones: the description stands above the line, short of the figure that stands at 80 % */
+  .sc .p-tl{top:calc(var(--hdr, 64px) + 20px)}   /* phones: a title on the text line stands under the header too (it stood behind the button) */
+  .sc .p-cbr{left:var(--m, 20px);right:var(--m, 20px)}       /* phones: the corner text is a column of the whole width at the foot */
+  .sc .p-blgb{bottom:calc(16.67vw + 12px)} .sc .p-blg2{bottom:calc(16.67vw + 72px);right:calc(46.7vw + 14px)}                     /* phones: the closing sentence is a column beside the door (the script draws it 420 / 900 of the width from the right), never across it */
+  .sc h2.m{white-space:normal}
+  /* the centred head is for wide screens; a phone keeps what it had: the title under the header, the description a column at the foot */
+  .sc .p-tc{left:var(--m, 20px);right:var(--m, 20px);top:calc(var(--hdr, 64px) + 20px);text-align:left}
+  .sc .p-tcs, .sc .p-tcs.l3{left:var(--m, 20px);right:var(--m, 20px);top:auto;bottom:max(calc(50 * var(--u)), 58px);text-align:left}
+  .sc[data-id="a-exp"] .p-tcs{right:calc(20% + 12px);bottom:calc(50% + 14px)}       /* above the line, short of the figure that stands at 80 % */
+  .sc[data-id="a-principles"] .p-tcs{top:calc(var(--hdr, 64px) + 20px + 17.4vw);bottom:auto}   /* 09: under the two lines of the title — the foot belongs to the tower */
+}
+
+/* the team (15.11): the portraits of the current site, in one tone; the name stands under the picture */
+.tc-img{position:absolute;left:0;top:0;width:100%;height:calc(100% - 130 * var(--u));object-fit:cover;object-position:50% 16%;display:block;filter:grayscale(1) contrast(1.05) brightness(.92)}

@@ -6,6 +6,18 @@
   var qs = function(s, r){ return (r || document).querySelector(s); };
   var qsa = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function clamp01(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+
+  /* typograph (lesson: no hanging short words, no one-word last lines) — running text only, text nodes only, so markup
+     and the per-letter title splits are never touched. Short words are tied to the next word, the dash to the word before,
+     and the last two words of a paragraph to each other. */
+  (function(){
+    var SHORT; try { SHORT = new RegExp('(?<=^|[\\s(\u201c"])(a|an|the|of|to|in|on|at|by|for|and|or|but|is|it|we|our|your|you|with|from|as|so|no|not|one|CI|\u2014|\u2013)\\s+(?=\\S)', 'gi'); } catch (e) { return; }
+    qsa('.ch .ch-lead, .ch .ch-p, .ph-lead, .ph-p, .su-p, .ch-faq .ain .p, .pr4-lead, .pr4-bd, .cl2-card p, .ap-qs .tx').forEach(function(el){
+      var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+      while ((n = tw.nextNode())){ n.nodeValue = n.nodeValue.replace(SHORT, function(m, w){ return w + '\u00a0'; }).replace(/\s+(\u2014|\u2013)/g, '\u00a0$1'); if (/\S/.test(n.nodeValue)) last = n; }
+      if (last) last.nodeValue = last.nodeValue.replace(/\s+(\S+\s*)$/, ' $1');
+    });
+  })();
   function lerp(a, b, p){ return a + (b - a) * p; }
   var E = {
     out: function(t){ return 1 - Math.pow(1 - t, 4); },
@@ -18,6 +30,7 @@
   var M = function(){ return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m')) || 48; };
   try { history.scrollRestoration = 'manual'; } catch(e){}
   window.scrollTo(0, 0);
+  if (/[?&]perf/.test(location.search)) { window.__perfLog = []; (function f(n){ var l = window.__perfLog; l.push(Math.round(n)); if (l.length < 2400) requestAnimationFrame(f); })(performance.now()); }   /* debug: frame times from the very start */
 
   /* ================================================================== plate geometry (CTA bookend only — 2D) */
   var P = {w:2851, h:1520, glass:{x:1400, y:524, w:330, h:452}};
@@ -43,7 +56,7 @@
        14  the window lights up: the original lit window with the couple (Figma frame 14)                                 → pre_litwin.jpg
      then we push into the window (zoom about the window centre) and land in room 1450_34 = slide 0 of the hero slider. ≤ 5 s. */
   var hero=$('hero'), heroIn=qs('.hero-ui'), heroTitle=$('title'), pre=$('pre'), cnt=$('cnt'), hdr=$('hdr'), skip=$('skip'), veil=$('veil'), dark=$('dark'),
-      cur=$('cur'), slidesEl=$('slides'), preview=$('preview');
+      cur=$('cur'), slidesEl=$('slides');
   var st15=$('v15'), cam=$('v15cam'), facImg=$('v15fac'), win=$('v15win'), glass=$('v15glass'), litImg=$('v15lit'), roomImg=$('v15room'), spill=$('v15spill'), mark=$('v15mark'), ol=$('v15ol'), olPath=$('v15olp');
   var FAC  = {w:3840, h:2160, win:{x:1748, y:884, w:334, h:358}};          /* Figma frame ×2: the window patch (dark ↔ lit)          */
   var OL   = {x:1754, y:896, w:326, h:328, sw:6};                           /* Figma "Rectangle 11" ×2, stroke inside                  */
@@ -94,6 +107,7 @@
     return 1.03 * Math.pow(G.zEnd / 1.03, expo15((t - T.push) / (T.pushEnd - T.push)));
   }
   function render(t){
+    if (window.__pre3d && window.__pre3d.cta) return;                         /* the canvas is lent to the CTA (js/chapters.js) */
     if (st15.classList.contains('gl')) {                                      /* the 3D scene draws everything (fade, logo, outline, light, fly-in) */
       window.__pre3d.render(t, T, pmx, pmy, scrollZoom); st15.style.opacity = 1;
       if (!state.done && t >= T.ui) uiOn();
@@ -129,6 +143,10 @@
     if (preDone) return;
     var el = (now - pre0) / 1000;
     if (GL && !gl3() && (el > 6 || (window.__pre3d && window.__pre3d.state === 'error'))) { GL = false; pickDom(); pre0 = now; el = 0; }
+    if (GL && gl3()) {                                                              /* the 3D is up: warm it under the still, go next frame */
+      preDone = true; var go = function(){ requestAnimationFrame(startIntro); };
+      try { if (window.__pre3d.warm) window.__pre3d.warm(T).then(go, go); else go(); } catch (e) { go(); } return;
+    }
     var target;
     if (GL) { target = gl3() ? 1 : Math.min(.92, el / 2.2); }
     else {
@@ -136,7 +154,7 @@
       if (loaded >= need.length || el > 3 || short && el > .4) target = 1;
     }
     shown += (target * 100 - shown) * .2; if (target >= 1 && shown > 98.5) shown = 100;
-    cnt.textContent = (shown < 10 ? '0' : '') + Math.round(shown);
+    if (cnt) cnt.textContent = (shown < 10 ? '0' : '') + Math.round(shown);   /* the % counter is gone (user 03.11 10:12); the wait stays */
     if (shown >= 100) { preDone = true; startIntro(); return; }
     requestAnimationFrame(preTick);
   }
@@ -144,6 +162,9 @@
 
   var raf = null, t0 = null;
   function startIntro(){
+    if (state.done || state.phase === 'intro') return;                               /* skipped meanwhile / already running */
+    var still = $('prePoster'), stillOn = !!still && isOk(still);
+    if (gl3() && stillOn) { window.__pre3d.noFade = true; veil.style.transition = 'none'; }   /* the still IS this frame: cross-fade, no dip */
     pre.classList.add('out'); veil.classList.add('off'); st15.classList.add('on');
     if (gl3()) st15.classList.add('gl');
     if (reduced) { finish(); return; }
@@ -155,6 +176,7 @@
     if (lastNow === null) lastNow = now;
     var dt = Math.min((now - lastNow) / 1000, 1 / 30); lastNow = now;
     var t = state.t + dt;
+    if (window.__pre3d && window.__pre3d.roomReady === false && st15.classList.contains('gl')) t = Math.min(t, Math.max(state.t, T.push - .1));   /* the room is still on its way: the drone waits at the window */
     pmx += (mx - pmx) * .06; pmy += (my - pmy) * .06;
     state.t = t; render(t);
     if (t < T.end) raf = requestAnimationFrame(tick); else finish();
@@ -162,6 +184,7 @@
   function uiOn(){
     if (hero.classList.contains('ui')) return;
     hero.classList.add('ui'); document.body.classList.add('ready'); document.body.classList.remove('is-intro'); heroTitle.classList.add('in');
+    setTimeout(function(){ heroTitle.classList.add('done'); }, TITLE_END || 2600);   /* filters off once sharp */
     skip.classList.remove('on'); skip.style.pointerEvents = 'none';
   }
   function finish(){
@@ -178,16 +201,25 @@
     var start = performance.now(), from = Math.max(state.t, T.litA);
     (function f(now){ var p = clamp01((now - start) / 900); var t = lerp(from, T.end, E.expo(p)); state.t = t; render(t); if (p < 1) requestAnimationFrame(f); else finish(); })(start);
   }
-  function idleLoop(){ (function f(){ if (slide.cur === 0 && !tr && !loopOn && !document.hidden) { var dx = mx - pmx, dy = my - pmy; if (Math.abs(dx) + Math.abs(dy) > .0005) { pmx += dx * .06; pmy += dy * .06; render(T.end + 1); } } requestAnimationFrame(f); })(); }
+  if (skip) skip.addEventListener('click', skipIntro);                                /* (lost in v15: SKIP showed but did nothing) */
+  window.addEventListener('keydown', function(e){ if (!state.done && (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); skipIntro(); } });
+  var lastSY = 0;
+  function idleLoop(){ (function f(){ var still = false, sy = window.scrollY; if (slide.cur === 0 && !tr && !loopOn && !ST.on && !document.hidden) { var dx = mx - pmx, dy = my - pmy; if (Math.abs(dx) + Math.abs(dy) > .0005) { pmx += dx * .06; pmy += dy * .06; render(T.end + 1); } else still = true; }
+    if (window.__pre3d) window.__pre3d.busy = !(still || document.hidden) || sy !== lastSY; lastSY = sy;   /* GPU uploads wait for a still frame */
+    requestAnimationFrame(f); })(); }
 
   /* ================================================================== the hero slider (interiors): slide 0 = the room we entered */
   /* the five interiors the user picked on the Figma board "Hero — интерьеры (отбор)" (02.11, 18:07): professional photos */
-  var HSZ = Math.max(window.innerWidth, window.innerHeight * 16 / 9) * Math.min(window.devicePixelRatio || 1, 2) > 1700 ? '_2560.jpg' : '_1600.jpg';
-  var SL = [{k:'v15', dur:7, th:'assets/v15/room_1k.jpg'}].concat(['h1_city', 'h2_kitchen', 'h3_fireplace', 'h4_skyline', 'h5_double'].map(function(n){
-    return {k:'img', src:'assets/hero/' + n + HSZ, bg:'assets/hero/' + n + '_bg' + HSZ, dep:'assets/hero/' + n + '_dep.png', th:'assets/hero/' + n + '_th.jpg', dur:6.5};
+  var LITE = document.documentElement.classList.contains('lite');
+  var HSZ = LITE ? '_1600.jpg' : Math.max(window.innerWidth, window.innerHeight * 16 / 9) * Math.min(window.devicePixelRatio || 1, 2) > 1700 ? '_2560.jpg' : '_1600.jpg';
+  var SL = [{k:'v15', dur:3.5}].concat(['h1_city', 'h2_kitchen', 'h3_fireplace', 'h4_skyline', 'h5_double'].map(function(n){
+    return {k:'img', src:'assets/hero/' + n + HSZ, bg:'assets/hero/' + n + '_bg' + HSZ, dep:'assets/hero/' + n + '_dep.png', dur:3.25,
+            sko:'assets/hero/' + n + '_sk.jpg', skb:'assets/hero/' + n + '_bg_sk.jpg'};
   }));
+  /* the pause on each picture (user 09.11: twice as often as before, 7 / 6.5 s → 3.5 / 3.25 s); the glass change itself and
+     the slow push-in keep their speed (KB_T = the old 6.5 + 2.6 s) */
   var slide = {cur:0, timer:null, on:false, els:[], ready:false, start:[]};
-  var pvImgs = preview ? qsa('.pv-img img', preview) : [];
+  function armTimer(ms){ clearTimeout(slide.timer); slide.timer = setTimeout(nextSlide, ms); }
   function buildSlides(){
     SL.forEach(function(s, i){
       if (s.k === 'img') { var im = document.createElement('img'); im.className = 'sl'; im.src = s.src; im.alt = ''; im.decoding = 'async'; slidesEl.appendChild(im); slide.els[i] = im; }
@@ -196,10 +228,11 @@
   /* WebGL: the slides change through a wave of fluted glass (js/pre3d.js slideFrame); DOM crossfade is the fallback */
   var GLS = false, tr = null, loopOn = false, TR_DUR = 2.6, heroOff = false;
   function ease3(u){ u = clamp01(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
-  function kbOf(i, now){ return i === 0 ? 0 : clamp01((now - (slide.start[i] || now)) / ((SL[i].dur + TR_DUR) * 1000)); }
-  function glFrame(a, b, p, now){ window.__pre3d.slideFrame({a:a - 1, b:b - 1, p:p, ka:kbOf(a, now), kb:kbOf(b, now), mx:pmx, my:pmy, scroll:scrollZoom, T:T}); }
+  var KB_T = 9.1;
+  function kbOf(i, now){ return i === 0 ? 0 : clamp01((now - (slide.start[i] || now)) / (KB_T * 1000)); }
+  function glFrame(a, b, p, now){ if (window.__pre3d.cta) return; window.__pre3d.slideFrame({a:a - 1, b:b - 1, p:p, ka:kbOf(a, now), kb:kbOf(b, now), mx:pmx, my:pmy, scroll:scrollZoom, T:T}); }
   function glLoop(now){
-    if (document.hidden) { loopOn = false; return; }
+    if (document.hidden || ST.on) { loopOn = false; return; }
     pmx += (mx - pmx) * .06; pmy += (my - pmy) * .06;
     if (tr) {
       var p = clamp01((now - tr.t0) / (TR_DUR * 1000));
@@ -211,10 +244,7 @@
     requestAnimationFrame(glLoop);
   }
   function ensureLoop(){ if (loopOn) return; loopOn = true; requestAnimationFrame(glLoop); }
-  function drawIdle(){ if (GLS && (slide.cur !== 0 || tr)) { ensureLoop(); return; } render(T.end + 1); }
-  function setPreview(){
-    for (var j = 0; j < pvImgs.length; j++) { var s = SL[(slide.cur + 1 + j) % SL.length]; pvImgs[j].src = s.th; pvImgs[j].parentNode.setAttribute('data-i', (slide.cur + 1 + j) % SL.length); }
-  }
+  function drawIdle(){ if (ST.on) return; if (GLS && (slide.cur !== 0 || tr)) { ensureLoop(); return; } render(T.end + 1); }
   function showSlide(i){
     var prev = SL[slide.cur], next = SL[i];
     clearTimeout(slide.timer);
@@ -226,48 +256,229 @@
         tr = {a: tr ? tr.a : slide.cur, b: i, t0: now};
         slide.start[i] = now; slide.cur = i;
       }
-      slide.timer = setTimeout(nextSlide, (next.dur + (i !== 0 ? TR_DUR : 0)) * 1000);
-      setPreview(); ensureLoop();
+      armTimer((next.dur + (i !== 0 ? TR_DUR : 0)) * 1000); ensureLoop();
       return;
     }
     if (prev.k === 'img') slide.els[slide.cur].classList.remove('on');
     slide.cur = i;
     if (next.k === 'img') slide.els[i].classList.add('on');
-    slide.timer = setTimeout(nextSlide, next.dur * 1000);
-    setPreview();
+    armTimer(next.dur * 1000);
   }
-  function nextSlide(){ if (!slide.on) return; showSlide((slide.cur + 1) % SL.length); }
+  function nextSlide(){ if (!slide.on || ST.on) return; showSlide((slide.cur + 1) % SL.length); }
   function startSlider(){
     if (slide.on) return; slide.on = true;
     if (gl3() && window.__pre3d.slidesInit) {
       GLS = true;
       setTimeout(function(){                                     /* after the title has landed */
-        window.__pre3d.slidesInit(SL.slice(1).map(function(s){ return {src:s.src, bg:s.bg, dep:s.dep}; })).then(function(){ slide.ready = true; slide.readyAt = performance.now(); }, function(){ GLS = false; buildSlides(); });
+        window.__pre3d.slidesInit(SL.slice(1).map(function(s){ return {src:s.src, bg:s.bg, dep:s.dep, sko:s.sko, skb:s.skb}; })).then(function(){ slide.ready = true; slide.readyAt = performance.now(); }, function(){ GLS = false; buildSlides(); });
       }, 1200);
     } else buildSlides();
-    setPreview();
-    slide.timer = setTimeout(nextSlide, SL[0].dur * 1000);
-    if (preview) qsa('.pv-img', preview).forEach(function(el){ el.style.pointerEvents = 'auto'; el.style.cursor = 'none'; el.addEventListener('click', function(){ var i = parseInt(el.getAttribute('data-i'), 10); if (!isNaN(i)) showSlide(i); }); });
-    document.addEventListener('visibilitychange', function(){ if (document.hidden) { clearTimeout(slide.timer); } else if (slide.on) { showSlide(slide.cur); } });
+    armTimer(SL[0].dur * 1000);
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) { clearTimeout(slide.timer); } else if (slide.on && !ST.on) { showSlide(slide.cur); } });
   }
 
   /* ---------- cursor + mouse */
   var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-  var cx = 0, cy = 0, tx = 0, ty = 0, curLab = qs('.cl', cur);
-  window.addEventListener('pointermove', function(e){ tx = e.clientX; ty = e.clientY; mx = (e.clientX / window.innerWidth - .5); my = (e.clientY / window.innerHeight - .5); });
-  (function curLoop(){ cx += (tx - cx) * .6; cy += (ty - cy) * .6; cur.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)'; requestAnimationFrame(curLoop); })();
-  document.addEventListener('pointerover', function(e){ var t = e.target.closest('a,button,.qh,.tab,.sw,.pv-img'); if (t) cur.classList.add('link'); });
-  document.addEventListener('pointerout', function(e){ var t = e.target.closest('a,button,.qh,.tab,.sw,.pv-img'); if (t) cur.classList.remove('link'); });
+  /* the cursor = the buttons' square (09.11 15:18): springs after the pointer and leans into its motion; docks into a button's own
+     corner square; grows over other pressable things; opens into a labelled square where something is dragged or opened */
+  var tx = 0, ty = 0, curLab = qs('.cl', cur), cSq = qs('.cd', cur);
+  var S = {x: 0, y: 0, s: 8, r: 0}, cTgt = null, cDown = false, cFirst = true, pvx = 0;
+  var PRESS = 'a,button,.qh,.tab,.sw,[data-cursor]';
+  window.addEventListener('pointermove', function(e){ tx = e.clientX; ty = e.clientY; mx = (e.clientX / window.innerWidth - .5); my = (e.clientY / window.innerHeight - .5);
+    if (cFirst){ cFirst = false; S.x = tx; S.y = ty; } cur.classList.add('on'); });
+  document.documentElement.addEventListener('mouseleave', function(){ cur.classList.remove('on'); });
+  window.addEventListener('pointerdown', function(){ cDown = true; }); window.addEventListener('pointerup', function(){ cDown = false; });
+  document.addEventListener('pointerover', function(e){ var t = e.target.closest && e.target.closest(PRESS); if (!t) return; cTgt = t; cur.classList.add('link');
+    var l = t.getAttribute('data-cursor'); if (l){ curLab.textContent = l; cur.classList.add('lab'); } });
+  document.addEventListener('pointerout', function(e){ var t = e.target.closest && e.target.closest(PRESS); if (!t) return; var to = e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(PRESS);
+    if (to === t) return; if (cTgt === t) cTgt = null; cur.classList.remove('link', 'lab'); });
+  if (!coarse) (function curLoop(){
+    var x = tx, y = ty, sz = 8, dock = null, lab = cur.classList.contains('lab') || cur.classList.contains('drag');
+    if (lab) sz = 72;
+    else if (cTgt && cTgt.isConnected){ dock = cTgt.querySelector(':scope > .sqd'); if (dock){ var r = dock.getBoundingClientRect(); if (r.width){ x = r.left + r.width / 2; y = r.top + r.height / 2; sz = r.width; } else dock = null; } if (!dock) sz = 16; }
+    if (cDown) sz *= .7;
+    var k = dock ? .2 : .24, nx = S.x + (x - S.x) * k, v = nx - S.x; S.x = nx; S.y += (y - S.y) * k; S.s += (sz - S.s) * .2;
+    pvx += (Math.max(-18, Math.min(18, v * 1.4)) - pvx) * .15; S.r = dock || lab ? S.r * .8 : pvx;
+    cSq.style.width = cSq.style.height = S.s.toFixed(2) + 'px';
+    cSq.style.transform = 'translate3d(' + (S.x - S.s / 2).toFixed(1) + 'px,' + (S.y - S.s / 2).toFixed(1) + 'px,0) rotate(' + S.r.toFixed(2) + 'deg)';
+    requestAnimationFrame(curLoop); })();   /* touch: no cursor, no loop */
   layout();
   window.addEventListener('resize', function(){ layout(); if (gl3()) window.__pre3d.resize(); if (state.done) drawIdle(); else render(state.t); onResize(); });
   render(0);
-  function heroScroll(hy, vh){
-    var p = clamp01(hy / vh);
-    scrollZoom = p * .08; heroOff = p >= 1;
-    dark.style.opacity = p * .8;
-    if (state.done) drawIdle();
-    heroIn.style.opacity = 1 - clamp01(p * 1.4); heroIn.style.transform = 'translateY(' + (hy * .12) + 'px)';
+  /* ================================================================== the story: hero → blocks 2–3 (user's whiteboard, 02.11 18:34)
+     The hero is pinned (.hpin, sticky) and the scroll plays one scene, s = viewport-heights scrolled into the pin:
+       hero UI out → (if a photo is up: the glass wave back to the room) → the camera flies back out of the room, through the
+       window, and pulls back from the tower → the golden outline draws round the window → the picture becomes an ink sketch →
+       only the CI window stays → it becomes the central square: phrase 01 → a square draws on the left (counter-clockwise),
+       phrase 02 → on the right, phrase 03 → the three merge into one, the CI paragraph types itself in, "This is turnkey." →
+       the square tilts into an isometric stack of three layers (the three phrases) → block 3's text left and right on lines
+       with square ends. Everything is a pure function of s (scrolling back plays it backwards). */
+  var hpin = $('hpin'), story = $('story'), stBg = $('stBg'), stLay = $('stLay'), sqC = $('sqC'), sqL = $('sqL'), sqR = $('sqR'),
+      hdL = $('hdL'), hdR = $('hdR'), ldL = $('ldL'), ldR = $('ldR'), ldqL = $('ldqL'), ldqR = $('ldqR'),
+      phs = [$('ph0'), $('ph1'), $('ph2')], stTk = $('stTk'), pts = [$('pt0'), $('pt1'), $('pt2')], stSlog = $('stSlog');
+  var ST = {on:false, s:-1, push:0, R:null, words:[], lay:[], ld:[]}, S_END = 10.6;
+  var NS = 'http://www.w3.org/2000/svg';
+  function sg(s, a, b){ return clamp01((s - a) / (b - a)); }
+  function eo(u){ return 1 - Math.pow(1 - clamp01(u), 3); }                       /* ease out */
+  function eio(u){ u = clamp01(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
+  /* phrases: one masked span per word */
+  phs.forEach(function(el, k){
+    var p = qs('p', el), ws = p.textContent.split(' ');
+    p.innerHTML = ws.map(function(w){ return '<span class="w"><span>' + w + '</span></span>'; }).join(' ');
+    ST.words[k] = qsa('.w > span', p);
+  });
+  function revealWords(k, q){ var ws = ST.words[k], n = ws.length; for (var i = 0; i < n; i++) { var u = eo(clamp01(q * (n + 1.2) - i)); ws[i].style.transform = 'translateY(' + ((1 - u) * 105).toFixed(1) + '%)'; } }
+  /* iso layers (bottom → top in the DOM so the top one covers) */
+  [2, 1, 0].forEach(function(i){
+    var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'lay' + (i === 0 ? ' top' : ''));
+    var path = document.createElementNS(NS, 'path'), tg = document.createElementNS(NS, 'g');
+    var n = document.createElementNS(NS, 'text'); n.setAttribute('class', 'n'); n.textContent = '0' + (i + 1);
+    var t = document.createElementNS(NS, 'text'), line = '', lines = [];          /* the phrase, wrapped to fit the layer */
+    qs('p', phs[i]).textContent.replace(/\s+/g, ' ').trim().toUpperCase().split(' ').forEach(function(w){ if ((line + ' ' + w).trim().length > 15 && line) { lines.push(line); line = w; } else line = (line + ' ' + w).trim(); });
+    lines.push(line);
+    lines.forEach(function(l){ var ts = document.createElementNS(NS, 'tspan'); ts.textContent = l; t.appendChild(ts); });
+    tg.appendChild(n); tg.appendChild(t); g.appendChild(path); g.appendChild(tg); stLay.appendChild(g);
+    ST.lay[i] = {g:g, path:path, tg:tg, n:n, t:t};
+  });
+  [0, 1, 2].forEach(function(i){
+    var l = document.createElementNS(NS, 'path'); l.setAttribute('class', 'ld'); l.setAttribute('pathLength', '1');
+    var q = document.createElementNS(NS, 'rect'); q.setAttribute('class', 'ldq'); q.setAttribute('width', 7); q.setAttribute('height', 7);
+    stLay.parentNode.appendChild(l); stLay.parentNode.appendChild(q); ST.ld[i] = {l:l, q:q};
+  });
+  function sqPath(x0, y0, x1, y1){ var cy = (y0 + y1) / 2; return 'M' + x1 + ' ' + cy + 'V' + y0 + 'H' + x0 + 'V' + y1 + 'H' + x1 + 'V' + cy; }   /* from the right middle, counter-clockwise */
+  function headAt(x0, y0, x1, y1, p){                                              /* the point at fraction p along sqPath */
+    var w = x1 - x0, h = y1 - y0, L = 2 * (w + h), d = p * L, cy = (y0 + y1) / 2;
+    if (d <= h / 2) return [x1, cy - d]; d -= h / 2;
+    if (d <= w) return [x1 - d, y0]; d -= w;
+    if (d <= h) return [x0, y0 + d]; d -= h;
+    if (d <= w) return [x0 + d, y1]; d -= w;
+    return [x1, y1 - d];
   }
+  function drawSq(el, r, p, op){ el.setAttribute('d', sqPath(r[0], r[1], r[2], r[3])); el.style.strokeDasharray = Math.max(p, 0.0001) + ' 2'; el.style.opacity = op; }
+  function placeBox(el, r, pad){ el.style.left = r[0] + 'px'; el.style.top = r[1] + 'px'; el.style.width = (r[2] - r[0]) + 'px'; el.style.height = (r[3] - r[1]) + 'px'; el.style.padding = pad + 'px'; }
+  function sqAt(cx, cy, S){ return [cx - S / 2, cy - S / 2, cx + S / 2, cy + S / 2]; }
+  function lerpR(a, b, k){ return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)]; }
+  var lastMx = 9, lastMy = 9;
+  function storyUpdate(vh){
+    if (!hpin || !story) return;
+    var vw = window.innerWidth, s = clamp01(-hpin.getBoundingClientRect().top / vh / S_END) * S_END;
+    var on = state.done && s > .002;
+    if (!on) {
+      if (ST.on) {                                                                   /* back on the hero */
+        ST.on = false; story.classList.remove('on'); heroIn.style.opacity = ''; heroIn.style.transform = ''; heroIn.style.visibility = ''; heroIn.style.filter = '';
+        st15.style.opacity = 1; if (window.__pre3d.setRoom) window.__pre3d.setRoom(-1);
+        if (slide.on) { if (slide.cur === 0) render(T.end + 1); showSlide(slide.cur); }
+      }
+      ST.s = s; return;
+    }
+    if (!ST.on) {                                                                    /* entering the story: the slider pauses */
+      ST.on = true; story.classList.add('on'); clearTimeout(slide.timer);
+      var cur = tr ? tr.b : slide.cur; tr = null; slide.cur = cur; ST.s = -1; ST.push = 0;
+      if (GLS && slide.ready && cur > 0 && window.__pre3d.setRoom) { window.__pre3d.setRoom(cur - 1); ST.push = .05 * kbOf(cur, performance.now()); }
+    }
+    pmx += (mx - pmx) * .06; pmy += (my - pmy) * .06;
+    var moved = Math.abs(pmx - lastMx) + Math.abs(pmy - lastMy) > .0004;
+    if (s === ST.s && !moved) return;
+    var sameS = s === ST.s;
+    ST.s = s; lastMx = pmx; lastMy = pmy;
+    /* --- the hero text blurs away while we already fly */
+    var ui = sg(s, 0, 1.0);
+    heroIn.style.opacity = 1 - eio(ui); heroIn.style.filter = ui > 0 && !LITE ? 'blur(' + (18 * eo(ui)).toFixed(1) + 'px)' : '';
+    heroIn.style.transform = 'scale(' + (1 + .06 * eo(ui)).toFixed(4) + ')'; heroIn.style.visibility = ui >= 1 ? 'hidden' : '';
+    /* --- the squares' size: the window stops exactly at this size (no grow) */
+    var horiz = vw / vh > .95, S = horiz ? Math.min(vw * .27, vh * .46, 470) : Math.min(vh * .25, vw * .7);
+    story.style.setProperty('--S', S + 'px');
+    var gap = S * .12, cx = vw / 2, cy = vh / 2, step = S + gap;
+    /* --- WebGL: fly out of the window to that distance, outline, the sketch comes and goes, only the window stays */
+    var useGL = gl3() && window.__pre3d.storyFrame, glOn = s < 3.2;
+    stBg.style.opacity = useGL ? sg(s, 2.85, 3.15) : Math.min(1, sg(s, .2, 1.4));
+    /* v7 (user 03.11 10:16): a hairline (no gold, no glow) draws round the window; the facade turns into a vector drawing
+       behind one soft front from the window, the window stays a live photo; the drawing retracts into the window, whose line
+       becomes the panel's line at the very same pixels while the drone eases in to the panel's size */
+    var grow = eio(sg(s, 2.5, 3.05));
+    /* the panels ride with the window in 3D (user 03.11 19:48): while the canvas shows, the panel's line IS the window's rect;
+       after it, the whole story layer moves with the cursor exactly as the window would at that depth (one compositor shift) */
+    var par = [0, 0];
+    if (useGL && !glOn && window.__pre3d.storyRect) {
+      var R2 = window.__pre3d.storyRect({mx:pmx, my:pmy, push:ST.push, winPx:S, fly:1});
+      par = [(R2.x0 + R2.x1) / 2 - cx, (R2.y0 + R2.y1) / 2 - cy];
+    }
+    story.style.setProperty('--px', par[0].toFixed(1) + 'px'); story.style.setProperty('--py', par[1].toFixed(1) + 'px');
+    if (sameS && useGL && !glOn) return;                                               /* only the cursor moved: the shift is all */
+    if (useGL && glOn) {
+      var g0 = window.__perfLog ? performance.now() : 0;
+      ST.R = window.__pre3d.storyFrame({T:T, mx:pmx, my:pmy, push:ST.push, winPx:S * lerp(.78, 1, grow), fly:sg(s, 0, 1.6), ol:eio(sg(s, 1.05, 1.6)),
+                                       olOp:1 - sg(s, 2.45, 2.55), draw:eio(sg(s, 1.45, 2.3)), out:eio(sg(s, 2.45, 2.95))});
+      if (g0) ST.dbg = performance.now() - g0;
+    } else ST.dbg = 0;
+    var target = [cx - S / 2, cy - S / 2, cx + S / 2, cy + S / 2];
+    var win = ST.R && useGL && glOn ? [ST.R.x0, ST.R.y0, ST.R.x1, ST.R.y1] : target;
+    var rc = win;                                                                    /* exactly the window (after the canvas: the layer's shift) */
+    var cOp = useGL ? sg(s, 2.45, 2.55) : sg(s, 1.2, 1.6);
+    var sL = s - .3;                                                                 /* everything after the window: 0.3 later than v6 */
+    var iso = sg(sL, 7.8, 8.8), isoE = eio(iso);
+    var pL = horiz ? [cx - step, cy] : [cx, cy - step], pR = horiz ? [cx + step, cy] : [cx, cy + step];
+    /* --- three squares: centre (the window), left and right drawn counter-clockwise, then they merge */
+    var mg = eio(sg(sL, 5.8, 6.5)), dl = eio(sg(sL, 3.5, 4.1)), dr = eio(sg(sL, 4.5, 5.1));
+    var rl = sqAt(lerp(pL[0], cx, mg), lerp(pL[1], cy, mg), S), rr = sqAt(lerp(pR[0], cx, mg), lerp(pR[1], cy, mg), S);
+    var sideOp = 1 - sg(sL, 6.3, 6.5), tkq = sg(sL, 6.5, 7.0), tkOut = 1 - sg(sL, 7.6, 7.9);
+    drawSq(sqC, rc, 1, isoE > 0 ? 0 : cOp);
+    var fin = eo(tkq) * tkOut;                                                       /* the same 1 px Bright Gray as the drawing; only the finale glows */
+    sqC.style.stroke = '#FFFFFF'; sqC.style.strokeWidth = 1 + fin * .5;
+    sqC.style.filter = fin > .001 && !LITE ? 'drop-shadow(0 0 ' + (14 * fin).toFixed(1) + 'px rgba(150,169,191,' + (.85 * fin).toFixed(2) + '))' : 'none';
+    drawSq(sqL, rl, dl, dl > 0 ? sideOp : 0); drawSq(sqR, rr, dr, dr > 0 ? sideOp : 0);
+    var hl = headAt(rl[0], rl[1], rl[2], rl[3], dl), hr = headAt(rr[0], rr[1], rr[2], rr[3], dr);
+    hdL.setAttribute('x', hl[0] - 3.5); hdL.setAttribute('y', hl[1] - 3.5); hdL.style.opacity = dl > 0 && dl < 1 ? 1 : 0;
+    hdR.setAttribute('x', hr[0] - 3.5); hdR.setAttribute('y', hr[1] - 3.5); hdR.style.opacity = dr > 0 && dr < 1 ? 1 : 0;
+    var pad = S * .085, phOut = 1 - sg(sL, 5.6, 5.9);
+    var rects = [target, rl, rr], qs3 = [sg(sL, 2.95, 3.45), sg(sL, 3.95, 4.45), sg(sL, 4.95, 5.45)];
+    for (var k = 0; k < 3; k++) { placeBox(phs[k], rects[k], pad); revealWords(k, qs3[k]); phs[k].style.opacity = qs3[k] > 0 ? phOut : 0; }
+    /* --- the finale: one panel, "This is turnkey." */
+    placeBox(stTk, target, pad);
+    stTk.style.opacity = eo(tkq) * tkOut; qs('p', stTk).style.transform = 'translateY(' + ((1 - eo(tkq)) * 18).toFixed(1) + 'px)';
+    /* --- it splits into three layers (isometric); each part of the CI paragraph on a line with a square end */
+    var thz = isoE * Math.PI / 4, thx = isoE * 54.7 * Math.PI / 180, sc = lerp(1, horiz ? .72 : .6, isoE), D = S * .34 * isoE;
+    var czz = Math.cos(thz), szz = Math.sin(thz), cxx = Math.cos(thx), sxx = Math.sin(thx);
+    var a = czz * sc, b = szz * cxx * sc, c = -szz * sc, d = czz * cxx * sc;
+    var hs = S / 2, corners = [[-hs, -hs], [hs, -hs], [hs, hs], [-hs, hs]], ext = [];
+    var labQ = sg(sL, 8.4, 8.9);
+    stLay.style.opacity = isoE > 0 ? 1 : 0;
+    for (var i = 0; i < 3; i++) {
+      var L = ST.lay[i], h = (1 - i) * D, ox = cx, oy = cy - h * sxx * sc;
+      var ptsL = corners.map(function(q){ return [a * q[0] + c * q[1] + ox, b * q[0] + d * q[1] + oy]; });
+      L.path.setAttribute('d', 'M' + ptsL.map(function(q){ return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L') + 'Z');
+      L.tg.setAttribute('transform', 'matrix(' + [a, b, c, d, ox, oy].map(function(v){ return v.toFixed(4); }).join(' ') + ')');
+      var fs = S * .062, tsp = L.t.childNodes, nl = tsp.length, y0 = hs - pad - (nl - 1) * fs * 1.08;
+      for (var j = 0; j < nl; j++) { tsp[j].setAttribute('x', -hs + pad); tsp[j].setAttribute('y', (y0 + j * fs * 1.08).toFixed(1)); }
+      L.n.setAttribute('x', -hs + pad); L.n.setAttribute('y', (-hs + pad + S * .03).toFixed(1)); L.n.setAttribute('font-size', (S * .03).toFixed(1));
+      L.t.setAttribute('font-size', fs.toFixed(1)); L.tg.style.opacity = labQ;
+      var lft = [1e9, 0], rgt = [-1e9, 0];
+      ptsL.forEach(function(q){ if (q[0] < lft[0]) lft = q; if (q[0] > rgt[0]) rgt = q; });
+      ext[i] = {l:lft, r:rgt};
+    }
+    var m = Math.max(20, Math.min(48, vw * .035));
+    for (var i2 = 0; i2 < 3; i2++) {
+      var side = i2 === 1 ? 1 : -1, ld = eio(sg(sL, 8.8 + i2 * .15, 9.3 + i2 * .15)), tq = eo(sg(sL, 9.0 + i2 * .15, 9.5 + i2 * .15));
+      var P = pts[i2], LD = ST.ld[i2];
+      if (horiz) {
+        var e = side < 0 ? ext[i2].l : ext[i2].r, x1 = e[0] + side * 64;
+        LD.l.setAttribute('d', 'M' + e[0].toFixed(1) + ' ' + e[1].toFixed(1) + 'H' + x1.toFixed(1));
+        LD.q.setAttribute('x', (side < 0 ? x1 - 7 : x1).toFixed(1)); LD.q.setAttribute('y', (e[1] - 3.5).toFixed(1));
+        var uu = Math.min(vw / 1920, vh / 1080), wP = Math.min(375 * uu, side < 0 ? x1 - 7 - 30 * uu - m : vw - m - x1 - 7 - 30 * uu), gp = Math.min(81 * uu, Math.max(24, (side < 0 ? x1 - 7 - m - wP : vw - m - x1 - 7 - wP)));
+        P.style.width = wP + 'px'; P.style.left = (side < 0 ? x1 - 7 - gp - wP : x1 + 7 + gp) + 'px';
+        P.style.top = e[1] + 'px';
+        LD.l.style.opacity = ld > 0 ? 1 : 0; LD.l.style.strokeDasharray = Math.max(ld, .0001) + ' 2'; LD.q.style.opacity = ld >= 1 ? 1 : 0;
+      } else {
+        LD.l.style.opacity = LD.q.style.opacity = 0;
+        P.style.left = m + 'px'; P.style.width = (vw - 2 * m) + 'px';
+        P.style.top = (i2 === 0 ? 92 : i2 === 1 ? cy + S * .55 : cy + S * .55 + 70) + 'px';
+      }
+      P.style.opacity = tq; P.style.transform = horiz ? 'translateY(calc(-50% + ' + ((1 - tq) * 14).toFixed(1) + 'px))' : 'translateY(' + ((1 - tq) * 14).toFixed(1) + 'px)';
+    }
+    stSlog.style.opacity = eo(sg(sL, 9.4, 9.9));
+  }
+
+
 
   /* ================================================================== YODEZEEN text reveal
      measured on yodezeen.com: every character is its own inline span (opacity 0 → 1, expo-out);
@@ -366,6 +577,25 @@
     })(el);
   }
   var rrSeed = 3; qsa('.rr').forEach(function(el){ rrSplit(el, rrSeed); rrSeed += 37; });
+  /* the hero title comes into focus (v13, user 09.11): one span per letter (inline, so the kerning stays), one block per line;
+     the delays run left → right, line 2 a beat after line 1 (css: .hero-title .fc / .tl) */
+  var TITLE_END = 0;
+  (function(el){
+    if (!el) return;
+    var lines = el.innerHTML.split(/<br\s*\/?>/i), out = [], last = 0;
+    lines.forEach(function(line, li){
+      var txt = line.replace(/<[^>]*>/g, ''), n = 0, ld = li * .18, html = '';
+      for (var i = 0; i < txt.length; i++) {
+        var ch = txt[i];
+        if (ch === ' ') { html += ' '; continue; }
+        var d = ld + (n++) * .034; last = Math.max(last, d);
+        html += '<span class="fc" style="--d:' + d.toFixed(3) + 's">' + ch + '</span>';
+      }
+      out.push('<span class="tl" aria-hidden="true" style="--ld:' + ld.toFixed(2) + 's">' + html + '</span>');
+    });
+    el.innerHTML = out.join('');
+    TITLE_END = (last + 1.8) * 1000;
+  })($('title'));
   qsa('.chars').forEach(function(el){ splitNode(el, 'chars', {i:0}); });
   qsa('.read').forEach(function(el){ splitNode(el, 'words', {i:0}); });
   var reads = qsa('.read').map(function(el){ return {el: el, w: qsa('.w', el), n: -1}; });
@@ -393,13 +623,18 @@
   var chap = $('chap'), chapLinks = qsa('a', chap), chapSecs = chapLinks.map(function(a){ return $(a.getAttribute('data-ch')); }), chapOn = -1;
   function updateChap(y, vh){
     if (!chap) return;
-    chap.classList.toggle('show', state.done && y > vh * .7);
+    var ftr = $('footer'), ftop = ftr ? ftr.getBoundingClientRect().top : 1e9;   /* the footer has its own street line: the rail steps aside */
+    chap.classList.toggle('show', state.done && y > vh * .7 && ftop > vh * .92);
+    var gr = chap.__gr || (chap.__gr = document.querySelector('.grain')); if (gr) gr.classList.toggle('on', state.done && y > vh * .7);   /* v10: grain from the first drawn chapter on; the hero stays as approved */
     var idx = 0, tops = chapSecs.map(function(s){ return s.getBoundingClientRect().top + y; });
     for (var i = 0; i < tops.length; i++) if (y + vh * .5 >= tops[i]) idx = i;
     var next = idx + 1 < tops.length ? tops[idx + 1] : document.documentElement.scrollHeight - vh;
     var p = clamp01((y - tops[idx]) / Math.max(1, next - tops[idx]));
     if (idx !== chapOn) { chapOn = idx; chapLinks.forEach(function(a, k){ a.classList.toggle('on', k === idx); }); }
-    chapLinks[idx].querySelector('i').style.transform = 'scaleX(' + p + ')';
+    /* one line per item, drawn by one element (::after, a two-stop gradient), so the lit part and the track can never sit a pixel
+       apart; passed chapters stay lit, the ones ahead stay empty */
+    chapLinks.forEach(function(a, k){ var v = k < idx ? 1 : k > idx ? 0 : p, s = v.toFixed(4);
+      if (a.__p !== s){ a.__p = s; a.style.setProperty('--p', s); a.classList.toggle('st', v > 0); } });
     chap.classList.toggle('light', !!hdrTheme);
   }
 
@@ -410,6 +645,7 @@
     window.addEventListener('wheel', function(e){
       if (!state.done || e.ctrlKey) return;
       e.preventDefault();
+      if (document.documentElement.classList.contains('mn-open')) return;   /* v10: the page holds still under the open menu */
       var d = e.deltaY; if (e.deltaMode === 1) d *= 16; else if (e.deltaMode === 2) d *= window.innerHeight;
       d = Math.max(-140, Math.min(140, d));
       if (!sm.on) { sm.on = true; sm.c = sm.t = window.scrollY; }
@@ -718,14 +954,51 @@
   var running = false, lastY = -1, lastVH = 0, lastHy = -1;
   function onResize(){ layoutCta(); fitWmk(); lastY = -1; }
   function startScroll(){ if (running) return; running = true; layoutCta(); requestAnimationFrame(loop); }
+  /* document ranges of the scroll-driven sections, cached (re-measured on resize / load / when the page's height changes) */
+  var SEC = {}, secDirty = true;
+  function secRange(els){ var y = window.scrollY || window.pageYOffset, t = 1e9, b = -1e9, n = 0;
+    els.forEach(function(el){ if (!el) return; var r = el.getBoundingClientRect(); t = Math.min(t, r.top + y); b = Math.max(b, r.bottom + y); n++; });
+    return n ? {t: t, b: b} : null; }
+  function secCache(){
+    secDirty = false;
+    SEC = { dial: secRange([philCols]), about: secRange([aboutPin]), appr: secRange([apprPin]), proc: secRange([procPin]), cta: secRange([ctaPin]),
+            reads: secRange(reads.map(function(r){ return r.el; })), px: secRange(pxs.map(function(p){ return p.el; })), yode: secRange(yodeScroll),
+            glass: secRange(flutes.map(function(f){ return f.parentNode; }).concat(gbarHost ? [gbarHost] : [])) };
+  }
+  function near(k, y, vh){ var r = SEC[k]; return !r || (r.b > y - vh * .6 && r.t < y + vh * 1.6); }
+  window.addEventListener('load', function(){ secDirty = true; });
+  if (window.ResizeObserver) new ResizeObserver(function(){ secDirty = true; }).observe(document.body);
+  /* the logo shrinks with the first half-screen of scroll to ×0.609 (Figma 289:8827) and grows back at the top; eased on the
+     scroll and followed with a light lag, so even a jump (a nav click) shrinks it smoothly */
+  /* button labels roll through a blur on hover, variant A (css .bl/.bo/.bn): one block per line, two copies */
+  qsa('.blk .t, .hdr .cta-blk .t, .pj4-cta .t').forEach(function(t){
+    var lines = t.innerHTML.split(/<br\s*\/?>/i).map(function(l){ return l.replace(/<[^>]*>/g, ''); });
+    t.parentNode.setAttribute('aria-label', lines.join(' '));
+    t.innerHTML = lines.map(function(l, i){ return '<span class="bl" style="--i:' + i + '"><span class="bo" aria-hidden="true">' + l + '</span><span class="bn" aria-hidden="true">' + l + '</span></span>'; }).join('');
+  });
+  var wmCell = $('wmCell'), LOGO_S = 81 / 133, logoK = -1;
+  function updateLogo(y, vh){
+    if (!wmCell) return;
+    var p = clamp01(y / (vh * .5)), t = 1 - (1 - LOGO_S) * (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+    if (logoK < 0) logoK = t; else logoK += (t - logoK) * .2;
+    if (Math.abs(t - logoK) < .0005) logoK = t;
+    var v = logoK.toFixed(4); if (v !== wmCell.__k) { wmCell.__k = v; wmCell.style.transform = 'scale(' + v + ')'; }
+  }
   function loop(now){
     var y = window.scrollY || window.pageYOffset, vh = window.innerHeight;
     // hero parallax after the intro
-    var hy = Math.min(y, vh);
-    if (hy !== lastHy) { heroScroll(hy, vh); lastHy = hy; }
+    var pf = window.__perfLog ? performance.now() : 0;
+    storyUpdate(vh);
+    if (pf) { var pf2 = performance.now(); if (pf2 - pf > 8) (window.__perfStory = window.__perfStory || []).push([Math.round(pf), +ST.s.toFixed(2), +(pf2 - pf).toFixed(1), +(ST.dbg || 0).toFixed(1)]); }
     smoothStep(); y = window.scrollY || window.pageYOffset;
-    updateDial(vh); updateAbout(vh, now); updateAppr(vh); updateProc(vh); updateCta(vh); updateReads(vh); updatePx(vh); updateYode(vh); updateGlass(vh);
+    /* v7.2: a section's update runs only while the section is near the screen. Each one reads layout after the previous one
+       wrote styles, so running all nine every frame forced nine layouts a frame (holding still in the story: 45 fps) */
+    if (secDirty || vh !== lastVH) secCache();
+    if (near('dial', y, vh)) updateDial(vh); if (near('about', y, vh)) updateAbout(vh, now); if (near('appr', y, vh)) updateAppr(vh);
+    if (near('proc', y, vh)) updateProc(vh); if (near('cta', y, vh)) updateCta(vh); if (near('reads', y, vh)) updateReads(vh);
+    if (near('px', y, vh)) updatePx(vh); if (near('yode', y, vh)) updateYode(vh); if (near('glass', y, vh)) updateGlass(vh);
     if (y !== lastY || vh !== lastVH) { updateHdr(); updateChap(y, vh); }
+    updateLogo(y, vh);
     lastY = y; lastVH = vh;
     requestAnimationFrame(loop);
   }

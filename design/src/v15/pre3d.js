@@ -16,8 +16,11 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 
-const PRE3D = window.__pre3d = { state: 'loading', ok: false, render(){}, resize(){} };
+const PRE3D = window.__pre3d = { state: 'loading', ok: false, busy: true, render(){}, resize(){} };
 
 const F = { RX:-57, RY:-251, RW:2033, RH:1477, EDGE:1110.5, EXT:912,
             PATCH:{x:874, y:442, w:167, h:179}, OL:{x:877, y:448, w:163, h:164}, MARK:{x:865, y:432, w:190, h:217} };
@@ -44,6 +47,13 @@ const lerp = (a, b, t) => a + (b - a) * t;
 
 function hiDPI(){ return Math.max(window.innerWidth, window.innerHeight * 16 / 9) * Math.min(window.devicePixelRatio || 1, 2) > 2200; }
 
+function loadTexRaw(url){                                         /* sRGB pictures uploaded raw (RGBA8), decoded in the shader */
+  return new Promise((res, rej) => new THREE.TextureLoader().load(url, t => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); decoded(t, res); }, undefined, rej));
+}
+function decoded(t, res){ const im = t.image; if (im && im.decode) im.decode().then(() => res(t), () => res(t)); else res(t); }   /* decode off the main thread */
+function loadTexLin(url, nearest){
+  return new Promise((res, rej) => new THREE.TextureLoader().load(url, t => { t.colorSpace = THREE.NoColorSpace; if (nearest){ t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; } res(t); }, undefined, rej));
+}
 function loadTex(url){
   return new Promise((res, rej) => new THREE.TextureLoader().load(url, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); res(t); }, undefined, rej));
 }
@@ -66,15 +76,30 @@ function placeRect(m){
 
 /* ---------------------------------------------------------------- shaders */
 const vtx = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
+/* the story's sketch: every surface swaps to its ink drawing (assets *_sk) in organic patches, as if redrawn by hand */
+/* v7 (user 03.11 10:16): no raster sketch any more. Around the CI window the photo melts to black behind one soft, wavy front
+   that spreads from the window (screen space, device px); the vector drawing (LN, below) is drawn by the same front */
+const FRU = { uFC:{value:new THREE.Vector2()}, uFR:{value:-1e5}, uFW:{value:160}, uFN:{value:1 / 230}, uFS:{value:140} };
+const SKGL = `
+  vec3 s2l(vec3 c){ return mix(c / 12.92, pow((c + .055) / 1.055, vec3(2.4)), step(.04045, c)); }   /* raw sRGB texel → linear */
+  uniform vec2 uFC; uniform float uFR; uniform float uFW; uniform float uFN; uniform float uFS;
+  float skH(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float skN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+    return mix(mix(skH(i), skH(i + vec2(1., 0.)), f.x), mix(skH(i + vec2(0., 1.)), skH(i + 1.), f.x), f.y); }
+  float skR(){ vec2 p = gl_FragCoord.xy;
+    float d = length(p - uFC) + uFW * (skN(p * uFN + 1.7) * .75 + skN(p * uFN * 2.7 + 4.1) * .25 - .5);
+    return 1. - smoothstep(uFR - uFS, uFR, d); }
+  vec3 skMix(vec3 col, vec3 sk, vec2 uv, float k){ if (k <= 0.) return col; return col * (1. - skR()); }`;
 
 function skyMat(tex){
   return new THREE.ShaderMaterial({
-    uniforms: { map:{value:tex}, uTime:U.time, uLift:{value:1} },
+    uniforms: Object.assign({ map:{value:tex}, uTime:U.time, uLift:{value:1}, skMap:{value:null}, uSk:{value:0}, uCityK:{value:.4}, uCityOut:{value:0}, uCityMode:{value:0}, uLMax: LNU.uLMax }, FRU),
     vertexShader: vtx,
-    fragmentShader: `uniform sampler2D map; uniform float uTime; uniform float uLift; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D map; uniform float uTime; uniform float uLift; uniform sampler2D skMap; uniform float uSk; uniform float uCityK; uniform float uCityOut; uniform float uCityMode; uniform float uLMax; varying vec2 vUv;
       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+      ${SKGL}
       void main(){
-        vec4 c = texture2D(map, vUv);
+        vec4 c = texture2D(map, vUv); c.rgb = s2l(c.rgb);
         float l = dot(c.rgb, vec3(.299,.587,.114));
         float m = smoothstep(.36, .8, l);                          /* city lights only */
         vec2 cell = floor(vUv * vec2(900., 650.));
@@ -83,6 +108,14 @@ function skyMat(tex){
         float sp = pow(max(0., sin(uTime * (.7 + 1.5 * h(cell + 7.)) + h(cell) * 40.)), 26.) * step(.62, h(cell + 1.7));   /* glints */
         c.rgb *= mix(1., tw, m) * uLift;
         c.rgb += c.rgb * m * (.62 + 2.2 * sp);                     /* lights feed the bloom, some sparkle */
+        if (uSk > 0.){                  /* in the drawing the city keeps only its lit windows: fine points on the same black (user 03.11 16:50) */
+          float r = skR(), g;
+          if (uCityMode > 1.5){ g = dot(c.rgb, vec3(.2126, .7152, .0722)); g = .3 * g / (1. + .9 * g); }                 /* ?city=photo: the quiet B&W photo */
+          else if (uCityMode > .5){ vec3 sk = texture2D(skMap, vUv).rgb; g = .55 * pow(clamp((pow(max(sk.g, 0.), 1. / 2.2) - .13) / .76, 0., 1.), 2.2); }   /* ?city=pencil */
+          else { float lm = smoothstep(.24, .62, l); g = uCityK * lm * lm * (.55 + .45 * tw)
+                 * (1. - .6 * smoothstep(.3, 1., length(gl_FragCoord.xy - uFC) / uLMax)); }                          /* the lights, quieter towards the edges like the lines */
+          c.rgb = mix(c.rgb, vec3(.93, .96, 1.) * g * (1. - uCityOut), r);
+        }
         gl_FragColor = c;
         #include <colorspace_fragment>
       }`,
@@ -91,10 +124,12 @@ function skyMat(tex){
 }
 function facadeMat(tex, win){
   return new THREE.ShaderMaterial({
-    uniforms: { map:{value:tex}, winMap:{value:win}, winMask:{value:null}, uTime:U.time, uLife:{value:1} },
+    uniforms: Object.assign({ map:{value:tex}, winMap:{value:win}, winMask:{value:null}, uTime:U.time, uLife:{value:1}, skMap:{value:null}, uSk:{value:0} }, FRU),
     vertexShader: vtx,
-    fragmentShader: `uniform sampler2D map; uniform sampler2D winMap; uniform sampler2D winMask; uniform float uTime; uniform float uLife; varying vec2 vUv;
-      void main(){ vec4 c = texture2D(map, vUv); if (c.a < .5) discard;
+    fragmentShader: `uniform sampler2D map; uniform sampler2D winMap; uniform sampler2D winMask; uniform float uTime; uniform float uLife;
+      uniform sampler2D skMap; uniform float uSk; varying vec2 vUv;
+      ${SKGL}
+      void main(){ vec4 c = texture2D(map, vUv); if (c.a < .5) discard; c.rgb = s2l(c.rgb);
         vec3 w = texture2D(winMap, vUv).rgb; float id = w.r, m = texture2D(winMask, vUv).r;
         vec3 col = c.rgb;
         if (id > .002){
@@ -110,6 +145,7 @@ function facadeMat(tex, win){
           float lit = smoothstep(.12, .35, c.r - c.b) * smoothstep(.15, .4, c.r);
           col *= 1. + lit * .1 * sin(uTime * .7 + id * 40.) * uLife;
         }
+        if (uSk > 0.) col = skMix(col, texture2D(skMap, vUv).rgb, vUv, uSk);
         gl_FragColor = vec4(col, 1.);
         #include <colorspace_fragment>
       }`
@@ -119,12 +155,15 @@ function basicTex(tex, opts){ return new THREE.MeshBasicMaterial(Object.assign({
 
 function unitLitMat(tex){
   return new THREE.ShaderMaterial({
-    uniforms: { map:{value:tex}, uOp:{value:0}, uGain:{value:1} },
+    uniforms: Object.assign({ map:{value:tex}, uOp:{value:0}, uGain:{value:1}, skMap:{value:null}, uSk:{value:0}, uCU:{value:new THREE.Vector4(0, 0, 1, 1)}, uPier:{value:new THREE.Vector4(-1, -1, -1, -1)} }, FRU),
     vertexShader: vtx,
-    fragmentShader: `uniform sampler2D map; uniform float uOp; uniform float uGain; varying vec2 vUv;
-      void main(){ vec4 c = texture2D(map, vUv); vec3 col = c.rgb;
+    fragmentShader: `uniform sampler2D map; uniform float uOp; uniform float uGain; uniform sampler2D skMap; uniform float uSk; uniform vec4 uCU; uniform vec4 uPier; varying vec2 vUv;
+      ${SKGL}
+      void main(){ vec4 c = texture2D(map, vUv); vec3 col = s2l(c.rgb);
         float warm = smoothstep(.25,.8,dot(col, vec3(.5,.35,.15)));
         col *= mix(1., uGain, warm);
+        bool pier = (vUv.x > uPier.x && vUv.x < uPier.y) || (vUv.x > uPier.z && vUv.x < uPier.w);   /* the stone between the panes */
+        if (uSk > 0. && (pier || vUv.x < uCU.x || vUv.x > uCU.z || vUv.y < uCU.y || vUv.y > uCU.w)) col = skMix(col, vec3(0.), vUv, uSk);   /* past the outline + the piers */
         gl_FragColor = vec4(col, c.a * uOp);
         #include <colorspace_fragment>
       }`,
@@ -137,7 +176,8 @@ function unitLitMat(tex){
 function roomMat(tex, dep, near){
   return new THREE.ShaderMaterial({
     defines: near ? { NEAR: 1 } : {},
-    uniforms: { map:{value:tex}, dmap:{value:dep}, uEye:{value:new THREE.Vector3()}, uDK:{value:1}, uLight:{value:0}, uGain:{value:1} },
+    uniforms: { map:{value:tex}, dmap:{value:dep}, uEye:{value:new THREE.Vector3()}, uDK:{value:1}, uLight:{value:0}, uGain:{value:1}, uRaw:{value:0},
+                skMap:{value:null}, uSk:{value:0}, uSkOk:{value:0} },
     transparent: !!near, depthWrite: !near,
     vertexShader: `uniform sampler2D dmap; uniform vec3 uEye; uniform float uDK; varying vec2 vUv;
       void main(){ vUv = position.xy + .5;                       /* = uv on the room plane; the near layer runs a bit past it */
@@ -151,8 +191,11 @@ function roomMat(tex, dep, near){
         float s = pow(D / 3.5, .8);
         wp.xyz = uEye + (wp.xyz - uEye) * mix(1., s, uDK);
         gl_Position = projectionMatrix * viewMatrix * wp; }`,
-    fragmentShader: `uniform sampler2D map; uniform sampler2D dmap; uniform float uLight; uniform float uGain; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D map; uniform sampler2D dmap; uniform float uLight; uniform float uGain; uniform float uRaw;
+      uniform sampler2D skMap; uniform float uSk; uniform float uSkOk; varying vec2 vUv;
+      ${SKGL}
       void main(){ vec3 c = texture2D(map, vUv).rgb;
+        c = uRaw > .5 ? pow(pow(c, vec3(1.08)) * .9, vec3(2.2)) : s2l(c);   /* a hero photo: its grade; the room 1450_34: plain sRGB → linear */
         #ifdef NEAR
         float al = texture2D(dmap, vUv).b; if (al < .004) discard;   /* the cut-out of the near furniture */
         #else
@@ -160,6 +203,8 @@ function roomMat(tex, dep, near){
         #endif
         vec3 night = c * vec3(1.08, .88, .66) * .8;               /* seen from outside at night: warm, dimmer */
         vec3 col = mix(c, night, 1. - uLight) * uGain;
+        if (uSk > 0.){ vec3 sk = uSkOk > .5 ? texture2D(skMap, vUv).rgb : vec3(0.);
+          col = skMix(col, sk, vUv, uSk); }
         gl_FragColor = vec4(col, al);
         #include <colorspace_fragment>
       }`
@@ -243,15 +288,23 @@ function spillMat(){
   });
 }
 const FinalShader = {
-  uniforms: { tDiffuse:{value:null}, uTime:{value:0}, uFade:{value:0}, uAb:{value:0}, uVig:{value:.32}, uRes:{value:new THREE.Vector2(1,1)} },
+  uniforms: { tDiffuse:{value:null}, uTime:{value:0}, uFade:{value:0}, uAb:{value:0}, uVig:{value:.32}, uRes:{value:new THREE.Vector2(1,1)},
+              uSk:{value:0}, uKeep:{value:0}, uWin:{value:new THREE.Vector4(0,0,0,0)} },
   vertexShader: vtx,
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform float uFade; uniform float uAb; uniform float uVig; uniform vec2 uRes; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform float uFade; uniform float uAb; uniform float uVig; uniform vec2 uRes;
+    uniform float uSk; uniform float uKeep; uniform vec4 uWin; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
     void main(){
       vec2 d = vUv - .5; float r2 = dot(d, d);
       vec2 o = d * uAb * r2;
       vec3 c = vec3(texture2D(tDiffuse, vUv + o).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - o).b);
       c *= 1. - uVig * smoothstep(.12, .62, r2 * 1.6);
+      if (uKeep > 0.){                                                                /* keep only the CI window */
+        vec2 pw = vec2(14.) / uRes;
+        float inW = smoothstep(uWin.x - pw.x, uWin.x, vUv.x) * smoothstep(uWin.z + pw.x, uWin.z, vUv.x)
+                  * smoothstep(uWin.y - pw.y, uWin.y, vUv.y) * smoothstep(uWin.w + pw.y, uWin.w, vUv.y);
+        c = mix(c, vec3(0.), uKeep * (1. - inW));                                 /* black */
+      }
       float g = h(vUv * uRes + fract(uTime * 37.)) - .5;
       c += g * .045;
       gl_FragColor = vec4(c * uFade, 1.);
@@ -264,20 +317,26 @@ async function build(){
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  scene = new THREE.Scene(); scene.background = new THREE.Color(0x05070b);
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000);
   camera = new THREE.PerspectiveCamera(FOV, 1, 1, 30000);
   U.time = { value: 0 };
 
   const hi = hiDPI(), base = 'assets/v15/gl/';
-  const tWin = await new Promise((res, rej) => new THREE.TextureLoader().load(base + 'facade_win.png', t => { t.colorSpace = THREE.NoColorSpace; t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; res(t); }, undefined, rej));
-  const tWinM = await new Promise((res, rej) => new THREE.TextureLoader().load(base + 'facade_winmask.png', t => { t.colorSpace = THREE.NoColorSpace; res(t); }, undefined, rej));
-  const tDep = await new Promise((res, rej) => new THREE.TextureLoader().load(base + 'room_depth.png', t => { t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; res(t); }, undefined, rej));
-  const [tSky, tFac, tUD, tUL, tJamb, tRoom, tLogo, tRoomBg] = await Promise.all([
-    loadTex(base + (hi ? 'sky_2x.jpg' : 'sky_1x.jpg')), loadTex(base + (hi ? 'facade_2x.webp' : 'facade_1x.webp')),
-    loadTex(base + 'unit_dark.jpg'), loadTex(base + 'unit_lit.webp'), loadTex(base + 'jamb.jpg'),
-    loadTex('assets/v15/' + (hi ? 'room_2k.jpg' : 'room_1k.jpg')), loadTex('assets/v15/logo_db.png'),
-    loadTex(base + (hi ? 'room_bg_2k.jpg' : 'room_bg_1k.jpg'))
+  /* v7.2 (user 03.11 16:23, "the start lags a little"): everything the intro shows is uploaded here, under the still,
+     never during the flight; sRGB pictures go up raw (3x cheaper on ANGLE/Metal) and are decoded in the shaders. On large
+     screens the 2x sky/facade join if they arrive within 1 s of the rest, else the 1x fly and the 2x swap in after the intro. */
+  const big = hi ? '2k' : '1k';
+  const x2 = hi ? Promise.all([loadTexRaw(base + 'sky_2x.jpg'), loadTexRaw(base + 'facade_2x.webp')]).catch(() => null) : null;
+  const [tSky1, tFac1, tUD, tUL, tJamb, tLogo, tWin, tWinM, tDep, tRoom, tRoomBg] = await Promise.all([
+    loadTexRaw(base + 'sky_1x.jpg'), loadTexRaw(base + 'facade_1x.webp'), loadTex(base + 'unit_dark.jpg'), loadTexRaw(base + 'unit_lit.webp'),
+    loadTex(base + 'jamb.jpg'), loadTex('assets/v15/logo_db.png'), loadTexLin(base + 'facade_win.png', true), loadTexLin(base + 'facade_winmask.webp'),
+    new Promise((res, rej) => new THREE.TextureLoader().load(base + 'room_depth.png', t => { t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; res(t); }, undefined, rej)),
+    loadTexRaw('assets/v15/room_' + big + '.jpg'), loadTexRaw(base + 'room_bg_' + big + '.jpg')
   ]);
+  const two = x2 ? await Promise.race([x2, new Promise(r => setTimeout(() => r(null), 1000))]) : null;
+  const tSky = two ? two[0] : tSky1, tFac = two ? two[1] : tFac1;
+  if (x2 && !two) x2.then(v => { if (!v) return;
+    Promise.all([v[0], v[1]].map(t => new Promise(r => upload(t, r)))).then(() => { LATE.x2 = v; }); });
   layoutCamera();
   const clipEdge = [ new THREE.Plane(new THREE.Vector3(-1, 0, 0), F.EDGE - .5) ];       /* keep things left of the corner */
 
@@ -286,13 +345,15 @@ async function build(){
   M.fac = rectPlane((() => { const m = facadeMat(tFac, tWin); m.uniforms.winMask.value = tWinM; return m; })(), { x:F.RX - F.EXT, y:F.RY, w:facW, h:F.RH }, 0, false); M.fac.renderOrder = 5; scene.add(M.fac);
   /* the building's side wall round the corner: the facade texture repeated, in shadow, receding into the city */
   const SIDE = 2200;
-  const tSide = tFac.clone(); tSide.wrapS = THREE.RepeatWrapping; tSide.repeat.set(SIDE / facW * .9, 1); tSide.offset.set(.05, 0); tSide.needsUpdate = true;
-  M.side = new THREE.Mesh(new THREE.PlaneGeometry(SIDE, F.RH), new THREE.MeshBasicMaterial({ map: tSide, color: new THREE.Color(.16, .165, .2), alphaTest: .5, toneMapped: false }));
+  const tSide = M.tSide = tFac1.clone();                              /* the dark side wall: 1x is plenty */ tSide.wrapS = THREE.RepeatWrapping; tSide.repeat.set(SIDE / facW * .9, 1); tSide.offset.set(.05, 0); tSide.needsUpdate = true;
+  M.side = new THREE.Mesh(new THREE.PlaneGeometry(SIDE, F.RH), new THREE.MeshBasicMaterial({ map: tSide, color: new THREE.Color(SIDEC[0], SIDEC[1], SIDEC[2]), alphaTest: .5, toneMapped: false }));
   M.side.rotation.y = Math.PI / 2; M.side.position.set(F.EDGE, -(F.RY + F.RH / 2), -SIDE / 2); M.side.renderOrder = 5; scene.add(M.side);
   /* recess: unit planes at −DEPTH, jambs between */
   const P = F.PATCH;
   M.ud = rectPlane(new THREE.MeshBasicMaterial({ map: tUD, transparent: true, depthWrite: false, toneMapped: false }), P, -DEPTH, false); M.ud.renderOrder = 3; scene.add(M.ud);
   M.ul = rectPlane(unitLitMat(tUL), P, -DEPTH + .5, false); M.ul.renderOrder = 4; scene.add(M.ul);
+  M.ul.material.uniforms.uPier.value.set((900 - P.x) / P.w, (921 - P.x) / P.w, (997 - P.x) / P.w, (1017 - P.x) / P.w);   /* the triple window's piers (frame x) */
+  M.ul.material.uniforms.uCU.value.set((F.OL.x - P.x) / P.w, 1 - (F.OL.y + F.OL.h - P.y) / P.h, (F.OL.x + F.OL.w - P.x) / P.w, 1 - (F.OL.y - P.y) / P.h);
   tJamb.wrapS = tJamb.wrapT = THREE.RepeatWrapping;
   const jm = new THREE.MeshBasicMaterial({ map: tJamb, color: 0x6a5f58, side: THREE.DoubleSide, toneMapped: false });
   M.jamb = new THREE.Group();
@@ -316,6 +377,7 @@ async function build(){
   M.roomN = new THREE.Mesh(roomGeo, roomMat(tRoom, tDep, 1)); M.roomN.material.clippingPlanes = clipEdge;
   M.roomN.position.set(H.x, H.y, ROOMZ); M.roomN.renderOrder = 1.5; scene.add(M.roomN);
   [M.room, M.roomN].forEach(m => m.material.uniforms.uEye.value.set(H.x, H.y, ZEND));
+  Object.assign(ROOMS, { bg: tRoomBg, o: tRoom, d: tDep, ar: ROOM_AR, k: 1.13, cur: -1 });
   /* a dark interior behind the photo: while the camera is in the window, rays that miss the photo hit this, not the city */
   M.roomBack = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshBasicMaterial({ color: 0x0c0a08, clippingPlanes: clipEdge, toneMapped: false }));
   M.roomBack.position.set(H.x, H.y, ROOMZ - 600); M.roomBack.renderOrder = .9; scene.add(M.roomBack);
@@ -329,6 +391,10 @@ async function build(){
   M.shadow = rectPlane(shadowMat(), { x:F.MARK.x - F.MARK.w * (SH - 1) / 2, y:F.MARK.y - F.MARK.h * (SH - 1) / 2, w:F.MARK.w * SH, h:F.MARK.h * SH }, 1.5, false);
   M.shadow.material.clippingPlanes = clipEdge; M.shadow.renderOrder = 7; scene.add(M.shadow);
   M.logo = rectPlane(logoMat(tLogo), F.MARK, 2, false); M.logo.renderOrder = 8; scene.add(M.logo);
+  buildLines();
+  if (/[?&]city=photo/.test(location.search)) M.sky.material.uniforms.uCityMode.value = 2;   /* option: the quiet B&W photo of 16:24 */
+  if (/[?&]city=pencil/.test(location.search))                    /* option: the 02.11 pencil city */
+    new THREE.TextureLoader().load(base + 'sky_city_pencil.webp', t => { t.colorSpace = THREE.SRGBColorSpace; const u = M.sky.material.uniforms; u.skMap.value = t; u.uCityMode.value = 1; });
 
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
@@ -337,9 +403,15 @@ async function build(){
   finalPass = new ShaderPass(FinalShader); composer.addPass(finalPass);
   resize();
   window.addEventListener('resize', resize);
-  [tSky, tFac, tUD, tUL, tJamb, tRoom, tRoomBg, tLogo, tWin, tWinM, tDep].forEach(t => renderer.initTexture(t));
-  renderer.compile(scene, camera);
-  finalPass.uniforms.uFade.value = 0; composer.render(); composer.render();
+  const nf = () => new Promise(r => requestAnimationFrame(r));
+  for (const t of [tSky, tFac, tSide, tUD, tUL, tJamb, tRoom, tRoomBg, tLogo, tWin, tWinM, tDep]){ renderer.initTexture(t); await nf(); }   /* one upload per frame */
+  /* programs compile in the background (KHR_parallel_shader_compile) for where they really draw: the scene into the
+     composer's buffer, the lines onto the screen — the still stays smooth while they build */
+  try {
+    renderer.setRenderTarget(composer.renderTarget1); const cj = [renderer.compileAsync(scene, camera)];
+    renderer.setRenderTarget(null); cj.push(renderer.compileAsync(LN.scene, camera)); await Promise.all(cj);
+  } catch (e) { renderer.setRenderTarget(null); renderer.compile(scene, camera); renderer.compile(LN.scene, camera); }
+  finalPass.uniforms.uFade.value = 0; composer.render(); await nf(); composer.render();
 }
 
 function layoutCamera(){
@@ -356,13 +428,31 @@ function resize(){
   bloom.resolution.set(vw / 2, vh / 2);
   finalPass.uniforms.uRes.value.set(vw, vh);
   scene.traverse(o => { if (o.userData && o.userData.r) placeRect(o); });
-  /* room plane: covers the view from the final pose (camera at z = ZEND) */
-  const dist = ZEND - ROOMZ, visH = 2 * dist * TAN, visW = visH * camera.aspect;
-  const h = Math.max(visH, visW / ROOM_AR) * 1.13, w = h * ROOM_AR;           /* a little overscan for the mouse parallax */
-  M.room.scale.set(w, h, 1); M.roomN.scale.set(w, h, 1);
+  scaleRoom(); lineSize();
   if (SLD.ps) SLD.ps.forEach(ps => ps && layoutPhoto(ps));
 }
 const ZEND = -40;
+/* room plane: covers the view from the final pose (camera at z = ZEND); a little overscan for the mouse parallax */
+const ROOMS = { cur: -1, ar: 2400 / 1729, k: 1.13 };
+function scaleRoom(){
+  const dist = ZEND - ROOMZ, visH = 2 * dist * TAN, visW = visH * camera.aspect;
+  const h = Math.max(visH, visW / ROOMS.ar) * ROOMS.k, w = h * ROOMS.ar;
+  M.room.scale.set(w, h, 1); M.roomN.scale.set(w, h, 1);
+}
+function setRoomSk(sk, ok){ const ub = M.room.material.uniforms, un = M.roomN.material.uniforms; ub.skMap.value = sk.b; un.skMap.value = sk.o; ub.uSkOk.value = un.uSkOk.value = ok; }
+/* the room behind the CI window shows room 1450_34 (i = −1) or hero photo i (its relief), so the story can fly out of any slide */
+function setRoom(i){
+  if (!M.room || ROOMS.cur === i) return;
+  const t = i >= 0 && SLD.trip ? SLD.trip[i] : null, ub = M.room.material.uniforms, un = M.roomN.material.uniforms;
+  ROOMS.cur = t ? i : -1;
+  if (t){
+    ub.map.value = t.b; un.map.value = t.o; ub.dmap.value = un.dmap.value = t.d; ub.uRaw.value = un.uRaw.value = 1; ROOMS.ar = t.o.image.width / t.o.image.height; ROOMS.k = 1.10;
+    ub.uSkOk.value = un.uSkOk.value = 0;
+  }
+  else { ub.map.value = ROOMS.bg; un.map.value = ROOMS.o; ub.dmap.value = un.dmap.value = ROOMS.d; ub.uRaw.value = un.uRaw.value = 0; ROOMS.ar = ROOM_AR; ROOMS.k = 1.13;
+    if (ROOMS.skb) setRoomSk({ b: ROOMS.skb, o: ROOMS.sko }, 1); else ub.uSkOk.value = un.uSkOk.value = 0; }
+  scaleRoom();
+}
 const MP_OUT = 205, MP_IN = 32, MP_PH = 28;   /* … and on the hero photos */   /* mouse parallax: camera slide at the screen edge (×0.5), outside / in the room */
 
 /* ---------------------------------------------------------------- camera path + state */
@@ -402,8 +492,10 @@ function pose(t, T, mx, my, scroll){
 }
 
 let lastT = null;
+function skyK(e){ const k = (Zc - SKYZ) / Zc * (M.sky.userData.over || 1) * e; M.sky.scale.set(k, k, 1); }
 function render3d(t, T, mx, my, scroll, toTex){
   lastT = T;
+  if (SK.on){ SK.on = false; skyK(1); setSk(0); FRU.uFR.value = -1e5; finalPass.uniforms.uKeep.value = 0; }
   U.time.value = performance.now() / 1000;
   const dive = pose(t, T, mx || 0, my || 0, scroll || 0);
   /* frame 15: the logo draws clockwise, then shines (glint, brighter bloom), then erases counter-clockwise */
@@ -436,10 +528,240 @@ function render3d(t, T, mx, my, scroll, toTex){
   /* post */
   bloom.strength = .5 + .22 * bloomK;
   finalPass.uniforms.uTime.value = U.time.value;
-  finalPass.uniforms.uFade.value = sm(t / T.fadeIn);
+  finalPass.uniforms.uFade.value = PRE3D.noFade || PRE3D.still ? 1 : sm(t / T.fadeIn);   /* opened on the still: no fade from black */
+  life(); if (LATE.x2 && t > T.end) lateSwap();
   finalPass.uniforms.uAb.value = .022 * Math.sin(Math.PI * clamp01(dive * 1.1));
   if (toTex){ composer.renderToScreen = false; composer.render(); composer.renderToScreen = true; return composer.readBuffer.texture; }
   composer.render();
+}
+
+/* ---------------------------------------------------------------- the story (blocks 2–3), scroll-driven
+   From the hero the camera flies back out: out of the room, through the window (the intro's dive reversed), then pulls
+   back from the facade on the window's axis; the golden outline draws round the window again (counter-clockwise); the
+   picture redraws itself as an ink sketch, everything but the CI window fades, and site.js takes over with the squares.
+   o: { fly 0..1, ol 0..1 (outline drawn), olOp, sketch 0..1, keep 0..1, mx, my, T } */
+const SK = { on: false }, SPLIT = .58, SKZ = 1.28;
+const SIDEC = [.065, .067, .085];   /* the side wall's shade (its texture is raw sRGB, read as linear) */
+/* the story's camera for these params (no render); returns how far it has come out ('out' 0..1) */
+function storyPose(o){
+  const f = clamp01(o.fly || 0), mx = o.mx || 0, my = o.my || 0;
+  /* the camera stays on the window's axis and backs away: distance to the room plane grows geometrically (an even zoom rate),
+     shaped so the first part — out of the room, through the glass — takes its time and the end settles */
+  /* stop where the CI window is exactly the size of the text square (o.winPx), not back at the drone view (user 03.11 08:50) */
+  const winPx = o.winPx || 380, zEnd = F.OL.w * vh / (2 * TAN * winPx);
+  const g = Math.pow(sm(f), 1.6), dIn = (ZEND - ROOMZ) * (1 - (o.push || 0)), dOut = zEnd - ROOMZ;
+  const dist = dIn * Math.pow(dOut / dIn, g), z = ROOMZ + dist;
+  const out = sm((dist - 290) / Math.max(120, (dOut - 290) * .8)), mp = lerp(MP_IN, Math.max(MP_IN, z * .1), out);   /* parallax scales with the distance */
+  camera.position.set(H.x - mx * mp, H.y + my * mp * .7, z); look.set(H.x, H.y, lerp(ROOMZ, -520, out)); camera.lookAt(look);
+  camera.updateMatrixWorld();
+  return out;
+}
+/* where the CI window is on screen for these params — the DOM panels stay attached to it in 3D after the canvas is covered */
+function storyRect(o){ storyPose(o); return winRect(); }
+function storyFrame(o){
+  const T = o.T; lastT = T; SK.on = true;
+  U.time.value = performance.now() / 1000;
+  const out = storyPose(o);
+  const dive = 1 - out, u = 0;
+  skyK(1 + .32 * u);
+  const lu = M.logo.material.uniforms; lu.uOp.value = 0; lu.uSpark.value = 0; M.shadow.material.uniforms.uOp.value = 0;
+  const ol = clamp01(o.ol || 0); M.ol.material.uniforms.uOp.value = 0;            /* v7: the gold outline is retired; a hairline draws it (LN.ol) */
+  M.ud.material.opacity = 0;
+  M.ul.material.uniforms.uOp.value = 1; M.ul.material.uniforms.uGain.value = 1;
+  for (const m of [M.room, M.roomN]){ m.material.uniforms.uLight.value = 1 - out; m.material.uniforms.uGain.value = 1; }
+  const cz = camera.position.z, through = 1 - clamp01((cz - 6) / 70);
+  if (through > 0) M.ul.material.uniforms.uOp.value = 1 - through;
+  M.spill.material.uniforms.uOp.value = .32 * (1 - sm(dive * 2.2));
+  bloom.strength = .5;
+  const fu = finalPass.uniforms;
+  fu.uTime.value = U.time.value; fu.uFade.value = 1; fu.uAb.value = 0;            /* no colour fringes */
+  life();
+  const draw = clamp01(o.draw || 0), back = clamp01(o.out || 0); setSk(draw); bloom.strength = .5 * (1 - .6 * draw);
+  M.sky.material.uniforms.uCityOut.value = back;                                  /* the city goes with the drawing */
+  fu.uKeep.value = 0;
+  const r = winRect(); fu.uWin.value.set(r.x0 / vw, 1 - r.y1 / vh, r.x1 / vw, 1 - r.y0 / vh);
+  /* the front: from the CI window's centre out past the farthest corner of the screen (device px) */
+  const pr = renderer.getPixelRatio(), fcx = (r.x0 + r.x1) / 2 * pr, fcy = (vh - (r.y0 + r.y1) / 2) * pr;
+  const rmax = Math.hypot(Math.max(fcx, vw * pr - fcx), Math.max(fcy, vh * pr - fcy));
+  FRU.uFC.value.set(fcx, fcy); FRU.uFW.value = 260 * pr; FRU.uFN.value = 1 / (300 * pr); FRU.uFS.value = 340 * pr;   /* a wide, soft, wavy band */
+  LNU.uLCap.value = 260 * pr; LNU.uLMax.value = rmax;
+  const span = rmax + FRU.uFW.value + FRU.uFS.value, lspan = rmax + FRU.uFW.value + LNU.uLCap.value * LNU.uLSp.value + .35 * FRU.uFS.value;
+  FRU.uFR.value = draw > 0 ? lerp(-FRU.uFW.value, span, draw) : -1e5;
+  LNU.uLR.value = draw > 0 ? lerp(-FRU.uFW.value, lspan, draw) - .35 * FRU.uFS.value : -1e5;          /* lines surface inside the band */
+  LNU.uLR2.value = back > 0 ? lerp(lspan, -FRU.uFW.value - 2, back) : 1e9;
+  LNU.uOL.value = ol; LN.ol.material.uniforms.uOp.value = o.olOp == null ? 1 : o.olOp;
+  LN.fac.visible = draw > 0 && back < 1; LN.ol.visible = ol > 0 && LN.ol.material.uniforms.uOp.value > 0;
+  renderer.setRenderTarget(null);
+  if (o.toTex){ composer.renderToScreen = false; composer.render(); composer.renderToScreen = true; return r; }
+  composer.render();
+  if (LN.fac.visible || LN.ol.visible){ renderer.autoClear = false; renderer.render(LN.scene, camera); renderer.autoClear = true; }
+  return r;
+}
+/* the photo around the CI window melts with the front; the window itself stays a live photo (user 03.11 10:21);
+   the stone in the recess, the side wall and the light spill go dark as soon as the front leaves the window */
+function setSk(k){
+  for (const m of [M.sky, M.fac, M.ul]) m.material.uniforms.uSk.value = k > 0 ? 1 : 0;   /* M.ul: only outside the outline */
+  for (const m of [M.room, M.roomN]) m.material.uniforms.uSk.value = 0;
+  const j = clamp01(k * 4);
+  M.side.material.color.setRGB(SIDEC[0] * (1 - j), SIDEC[1] * (1 - j), SIDEC[2] * (1 - j));
+  M.jamb.children.forEach(q => q.material.color.setHex(0x6a5f58).multiplyScalar(1 - j));
+  if (k > 0) M.spill.material.uniforms.uOp.value *= 1 - j;
+}
+/* the drawings load quietly after the slider has warmed up (≈ 2.3 MB); a hero photo's drawing loads when the story starts from it */
+/* ---------------------------------------------------------------- v7: the drawing, in true vector hairlines
+   An architect's elevation of the facade, built from the facade's own grid (facade_win.png: 7 floors, 5 triple + 4 single bays),
+   in 3D: openings on the face, the glass 14 units back with its mullions and transoms, the recess corners joining them, the
+   two-storey surrounds with their caps, sills and spandrels, the flat arches over the single windows, the building's corner;
+   dashed: the floor lines and the CI window's own guides. 1 CSS px, CI Bright Gray, no glow, rendered after the post (MSAA).
+   Every segment grows from its end nearer the CI window as the front passes it, and later retracts into the window. */
+const LN = { on: false, mats: [] };
+const LNU = { uLC: FRU.uFC, uLR:{value:-1e5}, uLR2:{value:1e9}, uLW: FRU.uFW, uLN: FRU.uFN, uLSp:{value:1.5}, uLCap:{value:260}, uLMax:{value:1000},
+              uOL:{value:0}, uInk:{value:new THREE.Color(0xEBEBEB)} };
+const LNV = `
+  uniform vec2 uLC; uniform float uLR; uniform float uLR2; uniform float uLW; uniform float uLN; uniform float uLSp; uniform float uLCap; uniform float uLMax;
+  uniform float uSeq; uniform float uOL;
+  varying float vVis; varying float vB;
+  float lnH(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float lnN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+    return mix(mix(lnH(i), lnH(i + vec2(1., 0.)), f.x), mix(lnH(i + vec2(0., 1.)), lnH(i + 1.), f.x), f.y); }
+`;
+const LNCUT = `
+  { vec4 cs = projectionMatrix * start, ce = projectionMatrix * end;
+    vec2 ps = (cs.xy / cs.w * .5 + .5) * resolution, pe = (ce.xy / ce.w * .5 + .5) * resolution;
+    float kk; vB = instanceColorStart.r;
+    if (uSeq > .5) kk = clamp(uOL * 4. - instanceColorStart.g * 4., 0., 1.);           /* the window's outline: edge after edge */
+    else {
+      float d0 = length(ps - uLC), ds = d0 + uLW * (lnN(ps * uLN + 1.7) * .75 + lnN(ps * uLN * 2.7 + 4.1) * .25 - .5);
+      float lc = min(max(length(pe - ps), 1.), uLCap) * uLSp;
+      kk = min(clamp((uLR - ds) / lc, 0., 1.), clamp((uLR2 - ds) / lc, 0., 1.));
+      vB *= 1. - .55 * smoothstep(.3, 1., d0 / uLMax);                                  /* quieter towards the edges */
+    }
+    vVis = kk > .002 ? 1. : 0.;
+    end = mix(start, end, kk);
+    #ifdef USE_DASH
+    vLineDistance = dashScale * mix(instanceDistanceStart, instanceDistanceEnd, position.y < .5 ? 0. : kk);
+    #endif
+  }
+`;
+function lineMat(o){
+  const m = new LineMaterial({ color: 0xffffff, linewidth: 1, vertexColors: true, transparent: true, depthTest: false, depthWrite: false,
+                               dashed: !!o.dash, dashSize: o.dash || 1, gapSize: o.gap || 1 });
+  Object.assign(m.uniforms, LNU, { uSeq: { value: o.seq ? 1 : 0 }, uOp: { value: 1 } });
+  m.vertexShader = m.vertexShader.replace('void main() {', LNV + '\nvoid main() {')
+    .replace('vec4 end = modelViewMatrix * vec4( instanceEnd, 1.0 );', 'vec4 end = modelViewMatrix * vec4( instanceEnd, 1.0 );' + LNCUT);
+  m.fragmentShader = m.fragmentShader.replace('void main() {', 'uniform vec3 uInk; uniform float uOp; varying float vVis; varying float vB;\nvoid main() {')
+    .replace('gl_FragColor = vec4( diffuseColor.rgb, alpha );', 'gl_FragColor = vec4( uInk, alpha * vB * vVis * uOp );');
+  if (m.vertexShader.indexOf('uLR2') < 0 || m.fragmentShader.indexOf('uInk') < 0) console.warn('[pre3d] line shader patch failed');
+  m.userData.lw = o.lw || 1; LN.mats.push(m);
+  return m;
+}
+function lineObj(segs, mat){
+  const g = new LineSegmentsGeometry(), pos = new Float32Array(segs.length * 6), col = new Float32Array(segs.length * 6);
+  segs.forEach((q, i) => { pos.set(q.slice(0, 6), i * 6); col.set([q[6], q[7] || 0, 0, q[6], q[7] || 0, 0], i * 6); });
+  g.setPositions(pos); g.setColors(col);
+  const o = new LineSegments2(g, mat); if (mat.dashed) o.computeLineDistances(); o.frustumCulled = false; o.renderOrder = 20;
+  return o;
+}
+function facadeLines(){
+  /* facade texture px (x → right, y → down) to world: x − 969, 251 − y; the CI window = F.OL */
+  const ROWS = [[8,168],[234,400],[475,629],[707,870],[940,1090],[1156,1302],[1363,1474]];
+  const TRI = [[[67,100],[120,190],[209,232]], [[523,556],[576,646],[665,688]], [[979,1012],[1032,1102],[1121,1144]],
+               [[1383,1413],[1433,1508],[1528,1566]], [[1843,1869],[1890,1966],[1986,2009]]];
+  const ONE = [[315,406],[771,862],[1227,1318],[1661,1757]];
+  const CIX0 = F.OL.x + 969, CIX1 = CIX0 + F.OL.w, CIY0 = F.OL.y + 251, CIY1 = CIY0 + F.OL.h, CORNER = F.EDGE + 969;
+  const cx = F.OL.x + F.OL.w / 2, cy = -(F.OL.y + F.OL.h / 2), S = [], D = [], O = [];
+  const put = (arr, ax, ay, az, bx, by, bz, B) => {
+    let p = [ax - 969, 251 - ay, az], q = [bx - 969, 251 - by, bz];
+    const dx = q[0] - p[0], dy = q[1] - p[1], L2 = dx * dx + dy * dy, t = L2 > 0 ? ((cx - p[0]) * dx + (cy - p[1]) * dy) / L2 : 0;
+    if (t > .02 && t < .98){                                                          /* passes the window: grow both ways from it */
+      const m = [p[0] + dx * t, p[1] + dy * t, p[2] + (q[2] - p[2]) * t];
+      arr.push([m[0], m[1], m[2], p[0], p[1], p[2], B], [m[0], m[1], m[2], q[0], q[1], q[2], B]); return;
+    }
+    if (Math.hypot(q[0] - cx, q[1] - cy) < Math.hypot(p[0] - cx, p[1] - cy)) { const u = p; p = q; q = u; }
+    arr.push([p[0], p[1], p[2], q[0], q[1], q[2], B]);
+  };
+  const ln = (ax, ay, bx, by, B, z = 0, arr = S) => put(arr, ax, ay, z, bx, by, z, B);
+  const rect = (x0, y0, x1, y1, B, z = 0, arr = S) => { ln(x0, y0, x1, y0, B, z, arr); ln(x1, y0, x1, y1, B, z, arr); ln(x1, y1, x0, y1, B, z, arr); ln(x0, y1, x0, y0, B, z, arr); };
+  const GZ = -14, IN = 3;
+  const pane = (x0, x1, y0, y1) => {
+    rect(x0, y0, x1, y1, .42);                                                       /* the opening */
+    rect(x0 + IN, y0 + IN, x1 - IN, y1 - IN, .17, GZ);                               /* the glass, set back */
+    for (const [a, b, sx, sy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x1, y1, -1, -1], [x0, y1, 1, -1]]) put(S, a, b, 0, a + sx * IN, b + sy * IN, GZ, .15);
+    const ty = y0 + .23 * (y1 - y0); ln(x0 + IN, ty, x1 - IN, ty, .14, GZ);          /* transom */
+    if (x1 - x0 >= 60) ln((x0 + x1) / 2, y0 + IN, (x0 + x1) / 2, y1 - IN, .14, GZ);   /* mullion */
+  };
+  ROWS.forEach((r, ri) => {
+    TRI.forEach((g, gi) => { if (ri === 3 && gi === 4) return; g.forEach(q => pane(q[0], q[1], r[0], r[1])); });
+    ONE.forEach(q => {
+      pane(q[0], q[1], r[0], r[1]);
+      rect(q[0] - 8, r[1] + 4, q[1] + 8, r[1] + 11, .22);                              /* sill */
+      const yb = r[0] - 2, yt = r[0] - 24, a0 = q[0] - 2, a1 = q[1] + 2, b0 = q[0] - 5, b1 = q[1] + 5;     /* flat arch */
+      ln(b0, yt, b1, yt, .18); ln(a0, yb, b0, yt, .14); ln(a1, yb, b1, yt, .14);
+      for (let k = 1; k < 9; k++){ const t = k / 9; if (k === 4 || k === 5) continue; ln(a0 + (a1 - a0) * t, yb, b0 + (b1 - b0) * t, yt, .08); }
+      ln(a0 + (a1 - a0) * 4 / 9, yb, b0 + (b1 - b0) * 4 / 9, yt, .14); ln(a0 + (a1 - a0) * 5 / 9, yb, b0 + (b1 - b0) * 5 / 9, yt, .14);   /* keystone */
+    });
+  });
+  [[0, 1], [2, 3], [4, 5], [6, -1]].forEach(([a, b]) => {                             /* two-storey surrounds of the triple bays */
+    const top = ROWS[a], bot = b >= 0 ? ROWS[b] : null;
+    TRI.forEach(g => {
+      const x0 = g[0][0] - 10, x1 = g[2][1] + 10, y0 = top[0] - 20, y1 = bot ? bot[1] + 10 : 1500;
+      ln(x0, y0, x1, y0, .26); ln(x0, y0, x0, y1, .26); ln(x1, y0, x1, y1, .26); if (bot) ln(x0, y1, x1, y1, .26);
+      rect(x0 - 6, y0 - 9, x1 + 6, y0, .22);                                          /* cap */
+      if (bot){
+        ln(x0, bot[1] + 4, x1, bot[1] + 4, .18);                                      /* lower sill */
+        const sy0 = top[1] + 9; ln(x0, sy0, x1, sy0, .2);                             /* upper sill / spandrel */
+        for (const x of [g[0][1], g[1][0], g[1][1], g[2][0]]) ln(x, sy0, x, bot[0], .15);
+      }
+    });
+  });
+  ln(CORNER, -60, CORNER, 1540, .4);                                                   /* the building's corner */
+  /* the CI window's recess in 3D (no dashed lines: user 03.11 16:24) */
+  rect(CIX0 + 2, CIY0 + 2, CIX1 - 2, CIY1 - 2, .2, -DEPTH);
+  for (const [a, b, sx, sy] of [[CIX0, CIY0, 1, 1], [CIX1, CIY0, -1, 1], [CIX1, CIY1, -1, -1], [CIX0, CIY1, 1, -1]]) put(S, a, b, 0, a + sx * 2, b + sy * 2, -DEPTH, .24);
+  for (const x of [900, 921, 997, 1017]) put(S, x + 969, CIY0 + 2, -DEPTH + .5, x + 969, CIY1 - 2, -DEPTH + .5, .3);   /* the piers' edges in the window */
+  /* the outline itself, counter-clockwise from the top-right corner (r = brightness, g = order) */
+  const W = (ax, ay, bx, by, i) => O.push([ax - 969, 251 - ay, 0, bx - 969, 251 - by, 0, 1, i / 4]);
+  W(CIX1, CIY0, CIX0, CIY0, 0); W(CIX0, CIY0, CIX0, CIY1, 1); W(CIX0, CIY1, CIX1, CIY1, 2); W(CIX1, CIY1, CIX1, CIY0, 3);
+  return { S, D, O };
+}
+function buildLines(){
+  const L = facadeLines();
+  LN.scene = new THREE.Scene();
+  LN.fac = lineObj(L.S, lineMat({ lw: 1 })); LN.ol = lineObj(L.O, lineMat({ lw: 1, seq: true }));
+  LN.scene.add(LN.fac, LN.ol);
+  LN.n = L.S.length + L.O.length;
+}
+function lineSize(){
+  if (!LN.scene) return;
+  const pr = renderer.getPixelRatio();
+  for (const m of LN.mats){ m.resolution.set(vw * pr, vh * pr); m.linewidth = m.userData.lw * pr; }
+}
+/* the lamps in the windows come on gently once the flight starts; the 2x sky/facade, if they came late, swap in after the
+   intro (the camera is in the room then, the facade out of sight) */
+const LIFE = { t0: 0 }, LATE = { x2: null };
+function life(){
+  if (PRE3D.still){ M.fac.material.uniforms.uLife.value = 0; return; }
+  if (!LIFE.t0) LIFE.t0 = performance.now();
+  M.fac.material.uniforms.uLife.value = sm((performance.now() - LIFE.t0) / 2500);
+}
+function lateSwap(){
+  const v = LATE.x2; if (!v) return; LATE.x2 = null;
+  M.sky.material.uniforms.map.value = v[0]; M.fac.material.uniforms.map.value = v[1];
+}
+/* every program and GPU resource the intro will touch, used once while the still covers the canvas */
+async function warm(T){
+  for (const t of [.9, 3.7, 4.7, 5.6, 0]){ render3d(t, T, 0, 0, 0); await new Promise(r => requestAnimationFrame(r)); }
+  LIFE.t0 = 0;
+}
+function loadSketch(){ return Promise.resolve(); }                /* v7: the raster drawings are retired */
+
+/* the CI window (the outline's rect) on screen, CSS px */
+function winRect(){
+  const r = F.OL, xs = [], ys = [];
+  for (const [x, y] of [[r.x, r.y], [r.x + r.w, r.y], [r.x, r.y + r.h], [r.x + r.w, r.y + r.h]]){
+    v3.set(x, -y, 0).project(camera); xs.push((v3.x * .5 + .5) * vw); ys.push((.5 - v3.y * .5) * vh);
+  }
+  return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
 }
 
 /* ---------------------------------------------------------------- the hero slider: interiors through fluted glass
@@ -498,8 +820,9 @@ const SlideShader = {
 };
 /* a hero photo as a relief (the same two-layer build as the room): background with the near things painted out + the near
    things cut out on top, each pushed along its ray by assets/hero/NAME_dep.png (Depth Anything V2 + hand-picked objects) */
+let PSGEO = null;
 function photoScene(tO, tB, tD){
-  const sc = new THREE.Scene(), geo = new THREE.PlaneGeometry(1.12, 1.12, 224, 162);
+  const sc = new THREE.Scene(), geo = PSGEO || (PSGEO = new THREE.PlaneGeometry(1.12, 1.12, 224, 162));   /* one relief mesh for all photos */
   const bg = new THREE.Mesh(geo, roomMat(tB, tD, 0)), nr = new THREE.Mesh(geo, roomMat(tO, tD, 1));
   for (const m of [bg, nr]){ const u = m.material.uniforms; u.uLight.value = 1; u.uGain.value = 1; u.uEye.value.set(0, 0, 0); m.position.set(0, 0, -PD); sc.add(m); }
   bg.renderOrder = 1; nr.renderOrder = 2;
@@ -521,7 +844,11 @@ function slotRT(i){
 }
 /* GPU uploads one per frame, so a dozen big photos arriving together never stall a frame */
 const upQ = []; let upOn = false;
-function upload(t, res){ upQ.push([t, res]); if (!upOn){ upOn = true; requestAnimationFrame(function f(){ const j = upQ.shift(); if (j){ renderer.initTexture(j[0]); j[1](j[0]); } if (upQ.length) requestAnimationFrame(f); else upOn = false; }); } }
+function calmFrame(){ return new Promise(r => { let n = 0; requestAnimationFrame(function f(){ if (!PRE3D.busy || ++n > 150) r(); else requestAnimationFrame(f); }); }); }
+function upload(t, res){ upQ.push([t, res]); if (!upOn){ upOn = true; let rest = false, wait = 0; requestAnimationFrame(function f(){
+  const calm = !PRE3D.busy || wait > 150;                         /* nothing moves on screen (or it has waited ~2.5 s) */
+  if (!rest && calm){ const j = upQ.shift(); if (j){ renderer.initTexture(j[0]); j[1](j[0]); } wait = 0; rest = true; } else { if (!calm) wait++; rest = false; }
+  if (upQ.length) requestAnimationFrame(f); else upOn = false; }); } }   /* a GPU upload (20–60 ms) only lands on a still frame */
 /* decode off the main thread (ImageBitmap), so the upload itself is cheap; plain <img> loading where that is missing */
 const IBL = typeof createImageBitmap === 'function' ? new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }) : null;
 function loadAny(u, prep){
@@ -547,19 +874,35 @@ function slidesInit(list){
     const parts = [loadRaw(it.src)];
     if (it.bg && it.dep) parts.push(loadRaw(it.bg), loadDep(it.dep));
     return Promise.all(parts);
-  })).then(sets => {
+  })).then(async sets => {
     SLD.tex = sets.map(s => s[0]);
-    SLD.ps = sets.map(s => s.length === 3 ? photoScene(s[0], s[1], s[2]) : null);
-    renderer.compile(SLD.scene, SLD.cam);
-    /* warm-up off screen: every photo (and its relief) drawn once, the room-to-texture path run once → no hitch on the first change */
+    SLD.trip = sets.map((s, i) => s.length === 3 ? { o: s[0], b: s[1], d: s[2], skUrl: list[i].sko ? { o: list[i].sko, b: list[i].skb } : null } : null);
+    SLD.ps = [];
+    for (const s of sets){ SLD.ps.push(s.length === 3 ? photoScene(s[0], s[1], s[2]) : null); }
+    /* v7.2: the programs compile without blocking (KHR_parallel_shader_compile), both the off-screen and the on-screen
+       variants; the warm-up then runs one step per frame, so the hero never freezes while the slider gets ready */
+    const nf = calmFrame;                                              /* each step on a still frame */
+    await nf();
     const rt = new THREE.WebGLRenderTarget(64, 64), u = SLD.mat.uniforms;
-    SLD.ps.forEach(ps => { if (ps){ renderer.setRenderTarget(rt); ps.cam.position.set(0, 0, 0); ps.cam.lookAt(0, 0, -PD); renderer.render(ps.sc, ps.cam); } });
+    try {
+      renderer.setRenderTarget(rt);
+      const jobs = [renderer.compileAsync(SLD.scene, SLD.cam)].concat(SLD.ps.filter(Boolean).map(ps => renderer.compileAsync(ps.sc, ps.cam)));
+      renderer.setRenderTarget(null); jobs.push(renderer.compileAsync(SLD.scene, SLD.cam));
+      await Promise.all(jobs);
+    } catch (e) { renderer.setRenderTarget(null); renderer.compile(SLD.scene, SLD.cam); }
+    for (const ps of SLD.ps) if (ps){ await nf(); renderer.setRenderTarget(rt); ps.cam.position.set(0, 0, 0); ps.cam.lookAt(0, 0, -PD); renderer.render(ps.sc, ps.cam); renderer.setRenderTarget(null); }
+    await nf();
     const room = lastT ? render3d(lastT.end + 1, lastT, 0, 0, 0, true) : SLD.tex[0];
     [room].concat(SLD.tex).forEach((t, i, all) => { u.tA.value = t; u.tB.value = all[(i + 1) % all.length]; u.uP.value = .5; renderer.setRenderTarget(rt); renderer.render(SLD.scene, SLD.cam); });
     renderer.setRenderTarget(null); rt.dispose(); u.uP.value = 0;
+    await nf();
+    if (lastT){ storyFrame({ T: lastT, fly: .9, ol: 1, draw: .6, toTex: true });   /* the story's pass, warmed off screen */
+      LN.mats.forEach(m => m.uniforms.uOp.value = 0); renderer.autoClear = false; renderer.render(LN.scene, camera); renderer.autoClear = true;   /* + the lines' screen program, invisibly */
+      LN.mats.forEach(m => m.uniforms.uOp.value = 1); }
     const i0 = SLD.ps.findIndex(Boolean);                               /* full-size slots allocated now, not on the first change */
-    if (i0 >= 0){ const o0 = { mx: 0, my: 0, scroll: 0 }; drawPhoto(i0, 0, 0, 0, o0); drawPhoto(i0, 1, 0, 0, o0); renderer.setRenderTarget(null); }
+    if (i0 >= 0){ const o0 = { mx: 0, my: 0, scroll: 0 }; await nf(); drawPhoto(i0, 0, 0, 0, o0); renderer.setRenderTarget(null); await nf(); drawPhoto(i0, 1, 0, 0, o0); renderer.setRenderTarget(null); }
     SLD.ready = true;
+    setTimeout(loadSketch, 1500);
   });
   return SLD.promise;
 }
@@ -604,7 +947,8 @@ function slideFrame(o){
   try {
     if (!canvas) throw new Error('no canvas');
     await build();
-    PRE3D.render = render3d; PRE3D.resize = resize; PRE3D.slidesInit = slidesInit; PRE3D.slideFrame = slideFrame; PRE3D.ok = true; PRE3D.state = 'ready';
+    PRE3D.roomReady = true; PRE3D.warm = warm;
+    PRE3D.render = render3d; PRE3D.resize = resize; PRE3D.slidesInit = slidesInit; PRE3D.slideFrame = slideFrame; PRE3D.storyFrame = storyFrame; PRE3D.storyRect = storyRect; PRE3D.winRect = winRect; PRE3D.setRoom = setRoom; PRE3D.ok = true; PRE3D.state = 'ready';
   } catch (e) {
     console.warn('[pre3d] fallback to DOM:', e && e.message);
     PRE3D.state = 'error';

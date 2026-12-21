@@ -1,0 +1,1754 @@
+/* CI · INNER PAGES (15.11.2026) — one kit for every page after the homepage and About.
+   Loaded after r3.css. Type is the homepage's (t111 / t60 / t34 / t20, the small caps, .r3btn); positions stand on its spacing system:
+   the text line 421, fields 50, 150 above / under / between a title and its content, gaps 25 / 50 / 100 / 150, the frame 1920 × 1080 in --u.
+   The site's thread is About's: one white line. Every page opens on a photograph that closes into the line (a pinned "film"), the line
+   carries the page's journeys (steps on the line), and photographs open out of a line as they pass. Between the films the content flows
+   in Swiss columns hung on 421 / 960 / 1440. One thought per block; hairlines, never boxes. */
+
+html, body.inr{background:#000}
+body.inr{color:#FFFFFF;overflow-x:hidden}
+body.inr .hdr{opacity:1}
+.inr .ph{background:rgba(255,255,255,.12);font-family:inherit;font-size:inherit;padding:0 .2em}
+.dn{font-weight:400;display:inline-block;margin-bottom:.5em;font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)));line-height:1.136;letter-spacing:0;text-transform:uppercase}   /* a design decision's name over its text (Collectors Home) */
+.inr .lab3{font-family:var(--fx);font-weight:400;font-size:max(10px, calc(14 * var(--u)));line-height:1.136;letter-spacing:0;text-transform:uppercase;color:#FFFFFF}
+.inr .h5r{font-family:var(--fx);font-weight:400;font-size:max(15px, calc(26 * var(--u)));line-height:1;letter-spacing:-.077em;text-transform:uppercase;color:#FFFFFF}
+.inr main{display:block;position:relative}
+.inr :where(h1, h2, h3, p, ul, ol, dl, dd, dt, figure){margin:0;padding:0}
+.inr ul{list-style:none}
+.inr .cb, .inr .cb .w{color:var(--blue)!important}
+.inr .t34, .inr .t60, .inr .lns li, .inr .rw .t, .inr .qh .t{text-wrap:balance}
+.inr .t20s p, .inr .dsc p, .inr .ain p{text-wrap:pretty}
+.inr .fr > label, .inr .fr > .fl-n, .inr .lst .c, .inr .dlt dd{text-wrap:balance}
+
+/* ================================================================== films: a pinned stage scrubbed by the scroll */
+.film{position:relative;display:block}
+.film .stg{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:#000}
+.film .ln{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.film .pic{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;z-index:1;will-change:clip-path}
+.film .pic img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none;filter:contrast(1.04) brightness(.78);animation:cvPh 2.6s cubic-bezier(.16,1,.3,1) both}
+@keyframes cvPh{ from{transform:scale(1.07)} to{transform:scale(1)} }
+.film .sc{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.film .m{position:absolute;margin:0;visibility:hidden;will-change:opacity,transform}
+.film .m .w{display:inline-block;will-change:opacity,transform}
+.film h2.m, .film .nb{white-space:nowrap}
+.film .m a, .film .m button{pointer-events:auto}
+/* where things stand on the stage */
+.film .p-tl{left:calc(421 * var(--u));top:calc(50 * var(--u))}
+.film .p-bl{left:calc(421 * var(--u));bottom:max(calc(50 * var(--u)), 58px)}
+.film .p-al{left:calc(421 * var(--u));bottom:calc(50% + 50 * var(--u))}
+.film .p-al2{left:calc(421 * var(--u));bottom:calc(50% + 150 * var(--u))}
+.film .p-ul{left:calc(421 * var(--u));top:calc(50% + 50 * var(--u))}
+.film .p-um{left:calc(960 * var(--u));top:calc(50% + 50 * var(--u))}
+.film .p-ur{left:calc(1440 * var(--u));top:calc(50% + 50 * var(--u))}
+/* Solutions' four ways (16.11 23:09): everything on two columns — the name over the line, the lead under it at the text line, the description
+   beside it, the button at the foot of the same column. 23:14: nothing clings to the line — 140 of air over it and 130 under it */
+/* the four ways — her frame 605:99 (18.11.2026 20:50): the small name centred at 50 and the big one 29 under it; on the left
+   field the statement in the 24 / 33 at 310, 385 wide, what the way consists of at 488 (CI Turnkey's ten in two columns of five,
+   the second 222 from the first, 8 between rows), the closing paragraph on the foot, 331 wide; the button centred on the foot.
+   The plan stands in the middle of the screen (plan() in js/inner.js). */
+.film .sw-hd{left:0;right:0;top:calc(50 * var(--u));bottom:auto;text-align:center}
+html body.inr .film .sw-hd .sw-k{position:static;margin:0 0 calc(21 * var(--u))}   /* 19.11: the eyebrow is the site's one (20 / 24) now — 21 under it keeps the title on her 95 */
+html body.inr .film .sw-hd .sw-h{position:static;margin:0}
+/* 21:06: «чому в тебе всюди між цим заголовком і описом різна відстань? Чому ти не дотримуєшся відстані, яка закладена в макеті?» —
+   the statement and what follows it were each pinned to the frame's own coordinates (310 and 488), so a statement of two lines or of
+   one left 112 or 145 between them where her frame has 78. They are one column now: the statement from 310, and what the way consists
+   of 78 UNDER ITS FOOT, however many lines it has. */
+.film .sw-bd{left:0;top:0;width:100%;height:100%;box-sizing:border-box;padding:calc(310 * var(--u)) 0 0 calc(50 * var(--u))}
+/* 21:06, her window (about 1440 x 750): «такий заголовок — це є недобре. Дотримуйся того, як зроблено на макеті» — the statement stood
+   in FOUR lines where her frame has three: its type was on its 16 px floor while its column was still 385 of the frame's units. The
+   same mistake as the counts table of this afternoon. So every measure of this column is taken from the type that stands in it:
+   the statement is 16.05 of its own size wide (385 / 24), the texts 16.55 of theirs (331 / 20), the list's second column 11.1 from
+   the first (222 / 20), its rows .4 apart (8 / 20) — the lines break in every window exactly where they break in her frame. */
+html body.inr .film .sw-bd .sw-l{position:static;margin:0;width:16.05em;max-width:none;font-size:max(16px, calc(24 * var(--u)))!important;line-height:1.375!important}
+html body.inr .film .sw-bd .sw-t{position:static;margin:calc(40 * var(--u)) 0 0;width:16.55em}
+html body.inr .film .sw-bd .sw-t.two{display:grid;grid-auto-flow:column;grid-template-rows:repeat(5, auto);grid-template-columns:11.1em max-content;row-gap:.4em;width:auto}
+html body.inr .film .sw-bd .sw-t.two p{margin:0;white-space:nowrap}
+html body.inr .film .sw-bd .sw-f{position:absolute;left:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);margin:0;width:16.55em}
+.film .sw-bd .sw-btn{position:absolute;left:0;bottom:max(calc(50 * var(--u)), 58px);width:100%;margin:0;display:flex;justify-content:center}
+@media (max-aspect-ratio: 1/1){
+  .film .sw-hd{text-align:left}
+  .film .sw-bd{padding:0}
+  html body.inr .film .sw-bd .sw-l, html body.inr .film .sw-bd .sw-t, html body.inr .film .sw-bd .sw-f, .film .sw-bd .sw-btn{position:static;width:auto}
+  html body.inr .film .sw-bd .sw-t, html body.inr .film .sw-bd .sw-f{margin-top:20px}
+  html body.inr .film .sw-bd .sw-t.two{grid-template-columns:1fr 1fr} html body.inr .film .sw-bd .sw-t.two p{white-space:normal}
+  .film .sw-bd .sw-btn{display:block;margin-top:26px}
+}
+.film .p-bm{left:calc(960 * var(--u));bottom:max(calc(50 * var(--u)), 58px)}
+.film .p-ar{left:calc(1440 * var(--u));bottom:calc(50% + 50 * var(--u))}
+/* a scene with a figure in the middle (her corner principle, 15.11): the title top left, under the logo; the text bottom right */
+.film .p-ctl{left:calc(50 * var(--u));top:calc(155 * var(--u))}
+.film .p-cbr{right:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);text-align:left}
+/* a scene set on the centre (the key, 15.11 20:11): the title centred at the top, the text centred at the foot */
+.film .p-ct{left:0;right:0;top:calc(155 * var(--u));text-align:center}
+.film .p-cb{left:0;right:0;bottom:max(calc(50 * var(--u)), 58px);text-align:center}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.film .t20.m p + p, .film .t20s.m p + p{margin-top:.9em}
+.film .t20s{font-family:var(--fz);font-weight:400;font-size:var(--t-run);line-height:1.15;letter-spacing:-.05em;color:#FFFFFF}
+/* the cover: the homepage's hero title, on the photograph */
+.cv-h{position:absolute;left:calc(421 * var(--u));top:calc(100% * 420 / 1080);color:#FFFFFF;white-space:nowrap;will-change:opacity,transform,filter}
+.cv-h.l3{top:calc(100% * 372 / 1080)}
+.cv-hi{display:block;animation:cvIn 1.7s cubic-bezier(.16,1,.3,1) .25s both}
+@keyframes cvIn{ from{opacity:0;filter:blur(14px);transform:translateY(.12em)} to{opacity:1;filter:blur(0);transform:none} }
+.cv-k{position:absolute;left:calc(421 * var(--u));top:calc(100% * 420 / 1080 - 50 * var(--u));will-change:opacity}
+.cv-h.l3 + .cv-k, .cv-k.l3{top:calc(100% * 372 / 1080 - 50 * var(--u))}
+.cv-h.l4{top:calc(100% * 325 / 1080)}
+.cv-k.l4{top:calc(100% * 325 / 1080 - 50 * var(--u))}
+
+/* ================================================================== flowing blocks */
+.bk{position:relative;display:block;padding:calc(150 * var(--u)) 0;background:#000}
+.bk + .bk{padding-top:0}
+html body.inr .bk-h{margin-left:calc(421 * var(--u));margin-right:calc(50 * var(--u));color:#FFFFFF}
+html body.inr .bk-b{margin-top:calc(150 * var(--u))}
+html body.inr .bk-b > * + *{margin-top:calc(100 * var(--u))}
+html body.inr .bk-b > .g50{margin-top:calc(50 * var(--u))}
+html body.inr .bk .c1{margin-left:calc(421 * var(--u))}
+html body.inr .bk .c2{margin-left:calc(960 * var(--u))}
+html body.inr .bk .c3{margin-left:calc(1440 * var(--u))}
+.bk [style*="--w:"]{max-width:calc(100% - 50 * var(--u))}
+.bk .t20s{font-family:var(--fz);font-weight:400;font-size:var(--t-run);line-height:1.15;letter-spacing:-.05em;color:#FFFFFF}
+.bk .t20s p + p{margin-top:.9em}
+.bk .t20s b{font-weight:400;font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)));line-height:1.136;letter-spacing:0;text-transform:uppercase;display:block;margin-bottom:.5em}
+/* two columns hung on 421 and 960 (or 960 and 1440) */
+.g2{display:grid;grid-template-columns:calc(539 * var(--u)) minmax(0,1fr);margin-left:calc(421 * var(--u));margin-right:calc(50 * var(--u));align-items:start}
+.g2.r{grid-template-columns:calc(480 * var(--u)) minmax(0,1fr);margin-left:calc(960 * var(--u))}
+.g3{display:grid;grid-template-columns:calc(539 * var(--u)) calc(480 * var(--u)) minmax(0,1fr);margin-left:calc(421 * var(--u));margin-right:calc(50 * var(--u));align-items:start}
+.g2 > *, .g3 > *{min-width:0}
+/* short parallel sentences: one to a line, each on a hairline */
+.lns li{font-family:var(--fx);font-weight:400;font-size:max(17px, calc(34 * var(--u)));line-height:.971;letter-spacing:-.0294em;color:#FFFFFF;padding:calc(25 * var(--u)) 0;border-top:1px solid rgba(255,255,255,.3)}
+.lns li:last-child{border-bottom:1px solid rgba(255,255,255,.3)}
+.lns.sm li{font-family:var(--fz);font-size:var(--t-run);line-height:1.15;letter-spacing:-.05em;padding:calc(16 * var(--u)) 0}
+/* numbered rows — the homepage's FAQ rows: the number in the left field, the text on the 421 line */
+.rws{margin-left:calc(50 * var(--u));margin-right:calc(50 * var(--u))}
+.rw{display:grid;grid-template-columns:calc(371 * var(--u)) minmax(0,1fr);align-items:start;padding:calc(34 * var(--u)) 0;border-top:1px solid rgba(255,255,255,.3)}
+.rws > .rw:last-child, .rws > .qa:last-child{border-bottom:1px solid rgba(255,255,255,.3)}
+.rw .n{font-family:var(--fx);font-size:max(11px, calc(14 * var(--u)));line-height:1.139;letter-spacing:0;color:#FFFFFF;padding-top:calc((26 * var(--u) - 1.139em) / 2)}
+.rw .t{font-family:var(--fx);font-weight:400;font-size:max(15px, calc(26 * var(--u)));line-height:1;letter-spacing:-.077em;text-transform:uppercase;color:#FFFFFF;max-width:calc(1300 * var(--u))}
+.rw.d{grid-template-columns:calc(371 * var(--u)) calc(779 * var(--u)) minmax(0,1fr)}
+.rw.d .t{padding-right:calc(50 * var(--u))}
+.rw .dsc{font-family:var(--fz);font-weight:400;font-size:var(--t-run);line-height:1.15;letter-spacing:-.05em;color:#FFFFFF;max-width:calc(620 * var(--u))}
+.rw .dsc p + p{margin-top:.9em}
+.rw .dsc .cl{display:block;margin-top:.9em;color:var(--blue)}
+/* rows that open (the homepage's FAQ) */
+.qa{border-top:1px solid rgba(255,255,255,.3)}
+.qa .qh{display:grid;grid-template-columns:calc(371 * var(--u)) minmax(0,1fr) auto;align-items:start;width:100%;padding:calc(34 * var(--u)) 0;background:none;border:0;color:#FFFFFF;text-align:left;cursor:none}
+.qa .qh .n{font-family:var(--fx);font-size:max(11px, calc(14 * var(--u)));line-height:1.139;padding-top:calc((26 * var(--u) - 1.139em) / 2)}
+.qa .qh .t{font-family:var(--fx);font-weight:400;font-size:max(15px, calc(26 * var(--u)));line-height:1;letter-spacing:-.077em;text-transform:uppercase}
+.qa .qh .pl{position:relative;width:max(15px, calc(26 * var(--u)));height:max(15px, calc(26 * var(--u)))}
+.qa .qh .pl::before, .qa .qh .pl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:#FFFFFF;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.qa .qh .pl::after{transform:rotate(90deg)}
+.qa.open .qh .pl::after{transform:rotate(0deg)}
+.qa .ab{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.16,1,.3,1)}
+.qa.open .ab{grid-template-rows:1fr}
+.qa .ab > div{overflow:hidden;min-height:0}
+.qa .ain{display:grid;grid-template-columns:calc(539 * var(--u)) minmax(0,1fr);margin-left:calc(371 * var(--u));padding:calc(12 * var(--u)) 0 calc(50 * var(--u));font-family:var(--fz);font-weight:400;font-size:var(--t-run);line-height:1.15;letter-spacing:-.05em;color:#FFFFFF}
+.qa .ain > div{max-width:calc(475 * var(--u))}
+.qa .ain p + p{margin-top:.9em}
+.qa .ain b{font-weight:400;font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)));line-height:1.136;letter-spacing:0;text-transform:uppercase;display:block;margin:0 0 .5em}
+.qa .ain .ft + .ft{margin-top:1.6em}
+/* a key thought */
+.say{font-family:var(--fx);font-weight:400;font-size:max(24px, calc(60 * var(--u)));line-height:.867;letter-spacing:-.0167em;text-transform:uppercase;color:#FFFFFF}
+/* words on one line, a square between them (the homepage's "OF THE DAY ■ AT HOME") */
+.dots{display:block;margin-right:calc(50 * var(--u))} .dots .sqr{row-gap:calc(16 * var(--u));max-width:calc(1100 * var(--u) + var(--ss))}   /* 16.11: rows of about equal length — at the full width the last row was a tail of two words */   /* 16.11: the one separator of the site (.sqr in r3.css) — 10 either side of the square, it was 25 */
+.dots span{font-family:var(--fx);font-weight:400;font-size:max(15px, calc(26 * var(--u)));line-height:1;letter-spacing:-.077em;text-transform:uppercase}
+/* a definition table */
+.dlt{margin-left:calc(50 * var(--u));margin-right:calc(50 * var(--u))}
+.dlt > div{display:grid;grid-template-columns:calc(371 * var(--u)) minmax(0,1fr);padding:calc(25 * var(--u)) 0;border-top:1px solid rgba(255,255,255,.3)}
+.dlt > div:last-child{border-bottom:1px solid rgba(255,255,255,.3)}
+.dlt dt{font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)));line-height:1.136;text-transform:uppercase;padding-top:calc(6 * var(--u))}
+.dlt dd{font-family:var(--fx);font-weight:400;font-size:max(15px, calc(26 * var(--u)));line-height:1.08;letter-spacing:-.077em;text-transform:uppercase}
+.dlt dd a{color:inherit;text-decoration:none}
+
+/* ---------- photographs */
+/* a photograph between blocks: whole, drifting slowly */
+.bnd{position:relative;display:block;height:100vh;overflow:hidden;background:#000}
+.bnd img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;display:block;max-width:none;will-change:transform,clip-path}
+/* project cards: three on the 421 / 904 / 1387 lines, every second a step lower */
+.cards{display:grid;grid-template-columns:repeat(3, calc(458 * var(--u)));column-gap:calc(25 * var(--u));margin-left:calc(421 * var(--u));align-items:start}
+.cd{display:block;color:#FFFFFF;text-decoration:none;cursor:none}
+.cd:nth-child(3n+2){margin-top:calc(50 * var(--u))}
+.cd .im{position:relative;display:block;overflow:hidden;aspect-ratio:4 / 5;background:#1D1D1D}
+.cd .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.cd:hover .im img{transform:scale(1.04)}
+.cd .nm{display:block;margin-top:calc(25 * var(--u))}
+.cd .lc{display:block;margin-top:calc(10 * var(--u))}
+/* the page's first thought as a screen of its own (Portfolio, her frame of 15.11 21:09): the content in the middle of the screen's height; an eyebrow on
+   the left field (Zalando Sans 20 / 120 %, +5 %), the thought from 600 — 60 / 52 in sentence case (.t60s), 918 wide in her own lines — and 90 under
+   it the second sentence in the running 20. The block after it begins 50 lower, as her next frame does */
+.iv{position:relative;display:flex;align-items:center;min-height:100vh;background:#000;padding:calc(100 * var(--u)) 0;box-sizing:border-box}
+.iv-c{position:relative;margin-left:calc(600 * var(--u))}
+html body .t60s{font-family:var(--fx);font-weight:400;font-size:max(24px, calc(60 * var(--u)));line-height:.867;letter-spacing:-.0167em;text-transform:none;margin:0;color:#EBEBEB;white-space:nowrap}
+.iv-k{position:absolute;left:calc(-550 * var(--u));top:calc(7 * var(--u));margin:0;font-family:var(--fz);font-weight:400;font-size:var(--t-run);line-height:1.2;letter-spacing:-.05em;color:#EBEBEB;white-space:nowrap}
+html body.inr .iv-p{margin-top:calc(90 * var(--u));white-space:nowrap}
+html body.inr .iv-p + .iv-p{margin-top:calc(38 * var(--u))}
+.iv + .bk{padding-top:calc(50 * var(--u))}
+
+/* «Collectors Home» — the cover (film "wall"): the photograph lights up pane by pane behind thin bars (the film's canvas, above it — the arrival
+   she kept), the name bottom left with the place above it, the positioning line bottom right. Nothing is transformed: the page scrolls on
+   (her reference of 16.11 13:04; every passage that made the cover a small picture had been refused on 15.11). */
+.film.wl .ln{z-index:3}
+.wl-p{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;z-index:2;background:#1D1D1D}
+.wl-p img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.wl-sh{position:absolute;left:0;top:0;width:100%;height:100%;background:#000;opacity:.28;pointer-events:none}
+@keyframes wlWin{ from{clip-path:inset(34% 38% 34% 38%)} to{clip-path:inset(0 0 0 0)} }
+.wl-h{position:absolute;left:calc(50 * var(--u));bottom:max(50 * var(--u), 58px);margin:0;color:#FFFFFF;white-space:nowrap;z-index:4;animation:cvIn 1.4s cubic-bezier(.16,1,.3,1) 1.6s backwards}
+.wl-k{position:absolute;left:calc(50 * var(--u));bottom:calc(max(50 * var(--u), 58px) + 2 * .856 * max(38px, 111 * var(--u)) + 30 * var(--u));margin:0;z-index:4;animation:cvIn 1.4s cubic-bezier(.16,1,.3,1) 1.6s backwards}
+html body.inr .wl-s{position:absolute;right:calc(50 * var(--u));bottom:max(50 * var(--u), 58px);margin:0;width:calc(431 * var(--u));z-index:4}
+.wl-s > span{display:inline-block;animation:cvIn 1.4s cubic-bezier(.16,1,.3,1) 1.8s both}
+@media (prefers-reduced-motion: reduce){ .wl-h, .wl-k, .wl-s > span{animation:none} }
+/* «Collectors Home» — the page's composition after her reference of 16.11 13:04 (a developer's project page: «як приклад по композиції, по сітці,
+   по розстановці контенту… як бреф заповнено… не копіювати»), on our black ground, in our type, on the page's four columns:
+   · the spine (.pj::before) — a thin vertical line in the gap before the second column, down the overview, the vision and the gallery; the first
+     column holds only the blocks' small names (.g4-k), everything else hangs to the right of the spine;
+   · the overview: one large paragraph (.pj-st, 60 in sentence case) with its small name set into the indent of the first line (.pj-in), then the
+     facts as a table with rules (.pj-tb): the name at the spine, the value from the third column;
+   · a block's heading at the spine over two columns (.pj-h), its text small in the fourth (.pj-tx);
+   · the photographs (.gi) stand staggered on the column lines, never in a grid (.pg rows, 150 apart): a landscape over columns 3–4 and a portrait
+     in column 2 starting where it ends (.pg-m1); a small portrait in column 2 beside a tall one that runs off the right edge (.pg-rb); a wide one
+     over columns 2–4 (.sw); a wide one off the left edge with a small one in column 4 lower down (.pg-lb); a tall one off the left edge with a small
+     one in column 4 (.pg-lp); one across the fields (.fu). Under each its number in the collection. A tile stands at its size; the photograph
+     inside settles as it comes into view (cdZoom), like the cards;
+   · the testimonial (.pq): the quotation large on the left, a tall photograph from the third column to the right edge.
+   --c2 / --c3 are the left edges of columns 2 and 3, --cw a column's width (all against the full width of the section). */
+.pj, .pq{--cw:calc((100% - 244 * var(--u)) / 4);--c2:calc((100% - 244 * var(--u)) / 4 + 98 * var(--u));--c3:calc((100% - 244 * var(--u)) / 2 + 146 * var(--u));--g:calc(48 * var(--u))}
+.pj::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--c2) - 24 * var(--u));width:1px;background:rgba(255,255,255,.3);pointer-events:none}
+.pj-st{position:relative}
+html body .pj-st .t60s{white-space:normal;text-indent:calc(210 * var(--u))}
+.inr .pj-in{position:absolute;left:0;top:calc(9 * var(--u));margin:0}
+.g4.pj-2{margin-top:calc(120 * var(--u))}
+.pj-tb{margin:0}
+.pj-tb > div{display:grid;grid-template-columns:calc((100% - 96 * var(--u)) / 3 + 48 * var(--u)) minmax(0, 1fr);margin-left:calc(-24 * var(--u));padding:calc(18 * var(--u)) 0 calc(18 * var(--u)) calc(24 * var(--u));border-top:1px solid rgba(255,255,255,.3)}
+.pj-tb > div:last-child{border-bottom:1px solid rgba(255,255,255,.3)}
+.inr .pj-tb dt{margin:0;padding-top:.25em}
+.pj-tb dd{margin:0;font-family:var(--fz);font-weight:400;font-size:var(--t-run);line-height:1.25;letter-spacing:-.05em;color:#FFFFFF}
+.pj-h{grid-column:2 / span 2;margin:0}
+.pj-tx{grid-column:4;padding-top:.35em} .pj-tx p{margin:0} .pj-tx p + p{margin-top:calc(20 * var(--u))}
+.pg{margin-top:calc(150 * var(--u))} .g4 + .pg{margin-top:calc(100 * var(--u))}
+.gi{display:block;margin:0;position:relative;z-index:1}
+.gi .im{display:block;position:relative;overflow:hidden;background:#1D1D1D}
+.gi .im img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.gi.rv{opacity:1;transform:none;transition:none} .gi.rv:not(.in) .im img{transform:scale(1.1)}
+.gi.rv.in .im img{animation:cdZoom 1.8s cubic-bezier(.16,1,.3,1) backwards}
+.lite .gi.rv .im img{animation:none;transform:none}
+.gi.rl{margin-left:var(--c3);width:calc(var(--cw) * 2 + var(--g))} .gi.rl .im{aspect-ratio:3 / 2}
+.gi.sp{margin-left:var(--c2);width:var(--cw);margin-top:calc(-10 * var(--u))} .gi.sp .im{aspect-ratio:4 / 5}
+.gi.sm{width:var(--cw);flex:none} .gi.sm .im{aspect-ratio:4 / 5}
+.pg-rb{display:flex;align-items:flex-end} .pg-rb .sm{margin-left:var(--c2)}
+.gi.rbp{margin-left:var(--g);flex:1 1 auto;min-width:0} .gi.rbp .im{aspect-ratio:4 / 5}
+.gi.sw{margin-left:var(--c2);width:calc(var(--cw) * 3 + var(--g) * 2)} .gi.sw .im{aspect-ratio:16 / 9}
+.pg-lb{display:flex;align-items:flex-start} .pg-lb .sm{margin-left:auto;margin-right:calc(50 * var(--u));margin-top:calc(240 * var(--u))}
+.gi.lbw{width:calc(var(--c3) - var(--g));flex:none} .gi.lbw .im{aspect-ratio:3 / 2}
+.pg-lp{display:flex;align-items:flex-end} .pg-lp .sm{margin-left:auto;margin-right:calc(50 * var(--u))}
+.gi.lbp{width:calc(var(--c3) - var(--g));flex:none} .gi.lbp .im{aspect-ratio:4 / 5}
+.inr .gi.lbw .nn, .inr .gi.lbp .nn{margin-left:calc(50 * var(--u))}
+.gi.fu{margin:0 calc(50 * var(--u))} .gi.fu .im{aspect-ratio:1820 / 900}
+.pq{display:flex;align-items:center}
+.pq-t{margin-left:calc(50 * var(--u));flex:1 1 auto;min-width:0;padding-right:calc(140 * var(--u))}
+html body .pq .t60s{white-space:normal}
+.inr .pq-w{margin:calc(50 * var(--u)) 0 0}
+.gi.pq-i{flex:none;width:calc(100% - var(--c3))} .gi.pq-i .im{aspect-ratio:4 / 5}
+@media (prefers-reduced-motion: reduce){ .gi.rv .im img{animation:none!important;transform:none!important} }
+.film[data-fig="many"] .t20.p-cbr{width:calc(566 * var(--u))}   /* the decisions: a short text block bottom right */
+/* a block on the four columns: a small name in the first, the matter in the other three (.g4) */
+.g4{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));column-gap:calc(48 * var(--u));margin:0 calc(50 * var(--u));align-items:start}
+.g4-k{grid-column:1;margin:0;padding-top:.6em} .g4-b{grid-column:2 / span 3}
+/* the collection: the gallery of a project on the Portfolio grid — blocks of one large + two small (.pf6.g) and wide pictures across (.gfull),
+   62 apart; under every picture its number in the collection; every picture stands at its size and only settles inside as it comes into view, like the cards */
+.pf6.g .cd{cursor:default}
+.pf6.g + .gfull, .gfull + .pf6.g, .pf6.g + .pf6.g, .gfull + .gfull{margin-top:calc(62 * var(--u))}
+.gfull{margin-left:calc(50 * var(--u));margin-right:calc(50 * var(--u));margin-bottom:0}
+.gfull .im{display:block;position:relative;aspect-ratio:1820 / 900;overflow:hidden;background:#1D1D1D}
+.gfull .im img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.gfull.rv{opacity:1;transform:none;transition:none} .gfull.rv:not(.in) .im img{transform:scale(1.1)}
+.gfull.rv.in .im img{animation:cdZoom 1.8s cubic-bezier(.16,1,.3,1) backwards}
+.lite .gfull.rv .im img{animation:none;transform:none}
+.inr .nn{display:block;margin-top:calc(14 * var(--u));color:rgba(255,255,255,.75)} .nn i{font-style:normal;opacity:.5}
+/* the next project: its name and its photograph side by side on the four columns */
+/* 16.11 18:33, her frame «18 Next project» (567:2689): the next project is a whole screen. The label in the top left corner (on the site one
+   field under the logo, as every corner title: 155), the name on the left field 85 above the middle of the height with its line of places
+   50 under it (white, the square separator), the button «Explore» in the bottom left corner, the photograph on the right half of the
+   screen from edge to edge */
+.nx3{position:relative;height:100vh;min-height:520px;background:#000;overflow:hidden}
+.inr .nx3-k{position:absolute;left:calc(50 * var(--u));top:calc(155 * var(--u));margin:0}
+.nx3-m{position:absolute;left:calc(50 * var(--u));top:calc(50% - 85 * var(--u));width:calc(50% - 100 * var(--u))}
+.inr .nx3-m .t60{margin:0} .nx3-m .t60 a{color:#FFFFFF;text-decoration:none}
+.inr .nx3-l{margin:calc(50 * var(--u)) 0 0}
+.nx3-b{position:absolute;left:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px)}
+.nx3-i{position:absolute;left:50%;top:0;width:50%;height:100%;display:block}
+.nx3 .nx3-i .im{position:absolute;left:0;top:0;width:100%;height:100%;aspect-ratio:auto;display:block;overflow:hidden} .nx3 .nx3-i .im img{display:block;width:100%;height:100%;object-fit:cover}
+@media (hover:hover){ .nx3:hover .nx3-i .im img{transform:scale(1.03)} }
+@media (max-aspect-ratio: 1/1){
+  .nx3{height:auto;min-height:0;padding:calc(var(--hdr, 64px) + 24px) 0 0;overflow:visible}
+  .inr .nx3-k, .nx3-m, .nx3-b{position:static;margin-left:var(--m, 20px);margin-right:var(--m, 20px);width:auto}
+  .nx3-m{margin-top:18px} .inr .nx3-l{margin-top:14px} .nx3-b{margin-top:28px}
+  .nx3-i{position:relative;left:0;width:100%;height:auto;margin-top:28px} .nx3 .nx3-i .im{position:relative;aspect-ratio:4 / 3;height:auto}
+}
+a.nx2{color:#FFFFFF;text-decoration:none;align-items:end}
+.nx2-t{grid-column:1 / span 2;display:block} .nx2-t .t60{display:block}
+.inr .nx2-k{display:block;margin-bottom:calc(30 * var(--u));color:rgba(255,255,255,.5)}
+.nx2-t .lc{margin-top:calc(30 * var(--u))}
+.nx2-i{grid-column:3 / span 2} .nx2-i .im{aspect-ratio:886 / 525}
+@media (hover:hover){ .nx2:hover .im img{transform:scale(1.04)} }
+
+/* how a card arrives (16.11 12:46, her word: «вони малі, а потім збільшуються… так ламається сітка. Нехай вони будуть свого розміру, як є.
+   Просто дай… на появу легкий зум фотографії, а не самої карточки»): the tile stands at its own size from the start; as it comes into view only
+   the photograph inside moves — it settles from 1.1 to 1; the caption rises after it. Cards of a row follow one another by --cdl. (The opening out
+   of a small window, taken from the homepage on 15.11, is gone from the cards and from the wide gallery pictures; the homepage keeps its own.)
+   The pre-state is tied to :not(.in), so the pointer's own zoom is free once a card has arrived. */
+.cd.rv{opacity:1;transform:none;transition:none}
+.cd.rv:nth-child(3n+2){--cdl:.12s} .cd.rv:nth-child(3n){--cdl:.24s}
+.cd.rv:not(.in) .im img{transform:scale(1.1)}
+.cd.rv.in .im img{animation:cdZoom 1.8s cubic-bezier(.16,1,.3,1) var(--cdl, 0s) backwards}
+.cd.rv .nm, .cd.rv .lc{opacity:0;transform:translateY(calc(14 * var(--u)));transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1)}
+.cd.rv.in .nm{opacity:1;transform:none;transition-delay:calc(var(--cdl, 0s) + .15s)}
+.cd.rv.in .lc{opacity:1;transform:none;transition-delay:calc(var(--cdl, 0s) + .27s)}
+@keyframes cdZoom{ from{transform:scale(1.1)} to{transform:none} }
+@keyframes cdImg{ from{transform:scale(1.22)} to{transform:none} }
+.lite .cd.rv .im img{animation:none;transform:none} .lite .cd.rv .nm, .lite .cd.rv .lc{opacity:1;transform:none;transition:none}
+@media (prefers-reduced-motion: reduce){ .cd.rv .im img{animation:none!important;transform:none!important} .cd.rv .nm, .cd.rv .lc{opacity:1;transform:none;transition:none} }
+/* the portfolio: two columns of their own height, the right one a step lower */
+.pf{display:flex;gap:calc(49 * var(--u));margin-left:calc(421 * var(--u));align-items:flex-start}
+.pf-c{width:calc(700 * var(--u));display:flex;flex-direction:column;gap:calc(100 * var(--u))}
+.pf-c + .pf-c{margin-top:calc(150 * var(--u))}
+.pf .cd{margin:0}
+.pf .cd .im{aspect-ratio:4 / 3}
+.pf .cd.tall .im{aspect-ratio:4 / 5}
+/* 15.11, her frame «04 Signature CI Residences · 2» (18:29; 19:28 — exactly as drawn): the projects stand on a grid of four columns that takes the
+   whole container (fields 50, gutters 48 — the columns are fluid, so nothing is left over on a wide, low window). A block is ONE LARGE card — two
+   columns, 886 : 1112 — and TWO SMALL ones (419 : 525) at the top beside it; nothing stands under the small ones. The next block is its mirror; blocks
+   are 62 apart, counted from the caption's foot. The block's title stands on the left field in two lines.
+   Under a photograph: the name 20 lower, then one line of small caps at half strength, its parts set apart by blue squares (.sqm) */
+html body.inr .bk-h.l0{margin-left:calc(50 * var(--u))}
+.pf6{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));column-gap:calc(48 * var(--u));row-gap:calc(62 * var(--u));margin:0 calc(50 * var(--u));align-items:start}
+.pf6 .cd{margin:0}
+.pf6 .cd .im{aspect-ratio:419 / 525}
+.pf6 .cd.big{grid-column:span 2}
+.pf6 .cd.big .im{aspect-ratio:886 / 1112}
+.pf6 .cd .nm{margin-top:calc(20 * var(--u))}
+.pf6 .cd .lc{margin-top:calc(20 * var(--u))}
+/* the Signature grid of Portfolio after her reference of 16.11 12:42 («взяти точно таку сітку»): the page's four columns, near-square tiles one
+   column wide (211:224 as in the reference), a large landscape tile two columns wide (436:354), cells left empty on purpose; every card is put
+   in its cell by --c (column) and --r (row); rows 100 apart, a small tile stands at the top of its row.
+   (12:46–12:52: a build that filled every cell was refused at once — «на прев'ю зробив добру сітку… поверни назад»: the empty cells are the
+   point of this grid. Her «пусті квадратики» were the grey tiles of a test still whose photographs had not loaded, not the cells.) */
+.pf7{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));column-gap:calc(48 * var(--u));row-gap:calc(100 * var(--u));margin:0 calc(50 * var(--u));align-items:start}
+.pf7 .cd{margin:0;grid-column:var(--c);grid-row:var(--r)}
+.pf7 .cd.big{grid-column:var(--c) / span 2}
+.pf7 .cd .im{aspect-ratio:211 / 224}
+.pf7 .cd.big .im{aspect-ratio:436 / 354}
+.pf7 .cd .nm{margin-top:calc(20 * var(--u))}
+.pf7 .cd .lc{margin-top:calc(20 * var(--u))}
+.inr .lab3.sqm{--sg:calc(10 * var(--u));--sw:max(5px, calc(8 * var(--u)));--ss:calc(2 * var(--sg) + var(--sw));display:flex;flex-wrap:wrap;row-gap:4px;
+  margin-left:calc(-1 * var(--ss));clip-path:inset(0 0 0 var(--ss));color:rgba(255,255,255,.5)}
+.sqm > span{position:relative;padding-left:var(--ss)}
+.sqm > span::before{content:"";position:absolute;left:var(--sg);top:50%;margin-top:calc(var(--sw) / -2);width:var(--sw);height:var(--sw);background:var(--blue)}
+
+/* «Explore the Work» — THE GALLERY (16.11, her reference htarchitecte.com/en, measured off her screenshot). One screen: the photographs stand
+   along its FOOT, all of the same height (0.54 of the screen), each its own width, 0.056 of the height between them; above them the screen is
+   empty but for our title and the filters. The row is walked sideways by the scroll and follows it with a lag. No names on the row: a name rises
+   above the photograph under the pointer, and every other photograph falls back to grey. */
+.glx{position:relative;display:block}
+.gl-stg{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:#000}
+.gl-hd{position:absolute;left:calc(50 * var(--u));right:calc(50 * var(--u));top:calc(120 * var(--u));display:flex;align-items:flex-end;justify-content:space-between;gap:calc(50 * var(--u));z-index:4}
+.gl-h{color:#FFFFFF}
+/* the filters: no boxes — a line of words at the right field, and the site's own hairline draws itself under the one in hand (and under the
+   one the pointer is on). A filter the client has no work under stands back until the work comes. */
+.gl-hd .chips{justify-content:flex-end;margin-bottom:calc(10 * var(--u));gap:calc(40 * var(--u));row-gap:calc(16 * var(--u))}
+html body.inr .gl-hd .chip{position:relative;border:0;padding:0;background:none;color:#FFFFFF}
+.gl-hd .chip::after{content:"";position:absolute;left:0;right:0;bottom:calc(-10 * var(--u));height:1px;background:#FFFFFF;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.gl-hd .chip.on::after, .gl-hd .chip:hover::after{transform:scaleX(1)}
+.gl-hd .chip.off{opacity:.28} .gl-hd .chip.off::after{display:none}
+.gl-vp{position:absolute;left:0;right:0;bottom:max(calc(50 * var(--u)), 58px);z-index:2}
+.gl-rail{position:relative;display:flex;align-items:flex-end;gap:calc(32 * var(--u));padding:0 calc(50 * var(--u));will-change:transform}
+.gl-it{flex:none;display:flex;flex-direction:column;color:#FFFFFF;text-decoration:none}
+.gl-it[hidden]{display:none}
+.gl-nm{display:block;margin-bottom:calc(18 * var(--u));opacity:0;transform:translateY(calc(6 * var(--u)));transition:opacity .4s, transform .4s}
+.gl-it:hover .gl-nm{opacity:1;transform:none}
+.gl-im{position:relative;display:block;height:calc(580 * var(--u));width:calc(580 * var(--u) * var(--ar, 1.4));overflow:hidden;background:#0A0A0A}
+.gl-im img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.04) brightness(.92);transition:filter .55s}
+.gl-it:hover .gl-im img{filter:contrast(1.04) brightness(1)}
+.gl-none{position:absolute;left:calc(50 * var(--u));bottom:calc(300 * var(--u));display:none;z-index:3;color:rgba(255,255,255,.6)}
+.glx.empty .gl-none{display:block}
+.chip.off{opacity:.3;pointer-events:none}
+
+/* 15.11 18:42, her frame «09 CTA»: the closing block on the home hero's cross of rules (394 from the top, 395 from the left). The title stands in the
+   lower right quarter as a column of its own lines, the button at the foot of the same line, the two thoughts in the running text on the right,
+   their foot level with the title's */
+.fin.gr::before{content:"";position:absolute;left:0;right:0;top:calc(394 * var(--u));height:1px;background:rgba(255,255,255,.33);z-index:1}
+.fin.gr::after{content:"";position:absolute;top:0;bottom:0;left:calc(395 * var(--u));width:1px;background:rgba(255,255,255,.33);z-index:1}
+/* the title in the lower left quarter and the description hung on the right, its foot on the title's foot however many lines the title has
+   (--tl on the section) — her frame. A CLOSING PHRASE of a few words is the one thing that may stand above the title (.fg-in, her word of
+   19:33): 20 between its letters and the title's capitals, and its first letters 26 under the horizontal rule and 26 right of the vertical one
+   (the capitals of the running text start 4.2 under its line box, the title's 4.65 under its own: hence 415.8 and 10.85) */
+html body.inr .fin.gr .fg-h{position:absolute;left:calc(421 * var(--u));top:calc(420 * var(--u));white-space:nowrap;z-index:2;margin:0}
+.fin.gr .fg-t{display:flex;flex-direction:column;gap:calc(38 * var(--u))}
+.fin.gr .fg-t p{margin:0}
+.fin.gr .fg-t.fg-r{position:absolute;left:calc(100% - 620 * var(--u));bottom:calc(100% - (420 + var(--tl, 6) * 52.02) * var(--u));z-index:2}
+.fin.gr .fg-in{position:absolute;left:calc(421 * var(--u));top:calc(415.8 * var(--u));z-index:2}
+html body.inr .fin.gr .fg-in .fg-h{position:relative;left:auto;top:auto;margin:calc(10.85 * var(--u)) 0 0}
+.fin.gr .fg-b{position:absolute;left:calc(421 * var(--u));bottom:max(calc(50 * var(--u)), 58px);z-index:2}
+/* a project's gallery: wide pictures whole on the text line, tall ones in pairs, a wide one beside a tall one */
+.gal{margin-left:calc(421 * var(--u));margin-right:calc(50 * var(--u))}
+.gr{display:grid;gap:calc(25 * var(--u))}
+.gr + .gr{margin-top:calc(25 * var(--u))}
+.gr figure{position:relative;overflow:hidden;background:#1D1D1D;margin:0}
+.gr figure img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
+.gr.full{grid-template-columns:minmax(0,1fr)}
+.gr.full figure{aspect-ratio:1.42}
+.gr.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.gr.pair figure{aspect-ratio:.75}
+.gr.duo{grid-template-columns:minmax(0,2.02fr) minmax(0,1fr)}
+.gr.duor{grid-template-columns:minmax(0,1fr) minmax(0,2.02fr)}
+.gr.duo figure:first-child, .gr.duor figure:last-child{aspect-ratio:1.42}
+/* chips: filters and the form's choices; the chosen one is inverted */
+.chips{display:flex;flex-wrap:wrap;gap:calc(10 * var(--u))}
+.chip{font-family:var(--fx);font-weight:400;font-size:max(10px, calc(14 * var(--u)));line-height:1.136;letter-spacing:0;text-transform:uppercase;color:#FFFFFF;background:none;border:1px solid rgba(255,255,255,.3);padding:calc(13 * var(--u)) calc(18 * var(--u)) calc(12 * var(--u));cursor:none;transition:background-color .3s, color .3s, border-color .3s}
+.chip:hover{border-color:#FFFFFF}
+.chip.on, .chip:has(input:checked){background:#FFFFFF;color:#000;border-color:#FFFFFF}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+/* the list of articles / projects */
+.lst{margin-left:calc(50 * var(--u));margin-right:calc(50 * var(--u))}
+.lst a{display:grid;grid-template-columns:calc(371 * var(--u)) minmax(0,1fr) calc(330 * var(--u)) calc(290 * var(--u));align-items:start;padding:calc(34 * var(--u)) 0;border-top:1px solid rgba(255,255,255,.3);color:#FFFFFF;text-decoration:none;cursor:none;transition:background-color .35s, color .35s}
+.lst a:last-of-type{border-bottom:1px solid rgba(255,255,255,.3)}
+.lst a .n, .lst a .c{font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)));line-height:1.136;text-transform:uppercase;padding-top:calc(6 * var(--u))}
+.lst a .n{padding-left:calc(0 * var(--u))}
+.lst a .t{font-family:var(--fx);font-weight:400;font-size:max(15px, calc(26 * var(--u)));line-height:1;letter-spacing:-.077em;text-transform:uppercase}
+.lst a:hover{background:#FFFFFF;color:#000}
+.lst a:hover .ph{background:rgba(0,0,0,.08)}
+.lst a[hidden]{display:none}
+.lst .none{display:none;padding:calc(34 * var(--u)) 0 calc(34 * var(--u)) calc(371 * var(--u));border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3)}
+.lst.empty .none{display:block}
+
+/* ---------- the form: each field a row on a hairline */
+.frm{margin-left:calc(50 * var(--u));margin-right:calc(50 * var(--u))}
+.fr{display:grid;grid-template-columns:calc(371 * var(--u)) minmax(0,1fr);align-items:start;padding:calc(25 * var(--u)) 0;border-top:1px solid rgba(255,255,255,.3)}
+.fr > label, .fr > .fl-n{font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)));line-height:1.136;text-transform:uppercase;color:#FFFFFF;padding-top:calc(8 * var(--u));padding-right:calc(25 * var(--u))}
+.fr input[type=text], .fr input[type=email], .fr input[type=tel], .fr textarea{width:100%;max-width:calc(1300 * var(--u));box-sizing:border-box;background:none;border:0;outline:0;color:#FFFFFF;font-family:var(--fx);font-weight:400;font-size:max(15px, calc(26 * var(--u)));line-height:1.1;letter-spacing:-.077em;padding:0;border-radius:0;caret-color:var(--blue)}
+.fr textarea{min-height:calc(160 * var(--u));resize:none;font-family:var(--fz);font-size:var(--t-run);letter-spacing:-.05em;line-height:1.15;padding-top:calc(6 * var(--u))}
+.fr input::placeholder, .fr textarea::placeholder{color:#FFFFFF;opacity:1}
+.fr:focus-within{border-top-color:#FFFFFF}
+.fr.bad{border-top-color:#FFFFFF}
+.fr.bad > label::after, .fr.bad > .fl-n::after{content:" ■";color:var(--blue)}
+.frm .sub{display:flex;justify-content:flex-start;padding:calc(50 * var(--u)) 0 0 calc(371 * var(--u));border-top:1px solid rgba(255,255,255,.3)}
+html body.inr .frm .ok{display:none;margin:calc(50 * var(--u)) 0 0 calc(371 * var(--u))}
+html body.inr .frm.sent .ok{display:block}
+.frm.sent .fr, .frm.sent .sub{display:none}
+
+/* ---------- the closing block: a photograph, the thought, the button */
+.fin{position:relative;display:block;height:100vh;min-height:calc(700 * var(--u));overflow:hidden;background:#000}
+.fin > img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.04) brightness(.62)}
+.fin .fin-in{position:absolute;left:calc(421 * var(--u));right:calc(50 * var(--u));bottom:max(calc(100 * var(--u)), 94px)}
+html body.inr .fin .fin-in > * + *{margin-top:calc(50 * var(--u))}
+html body.inr .fin .t34{width:calc(1000 * var(--u))}
+.fin.top .fin-in{bottom:auto;top:calc(150 * var(--u))}
+
+/* ---------- an article */
+.art{margin-left:calc(960 * var(--u));max-width:calc(700 * var(--u));margin-right:calc(50 * var(--u))}
+html body.inr .art > * + *{margin-top:calc(34 * var(--u))}
+.art .t20s{font-size:max(15px, calc(24 * var(--u)));line-height:1.3;letter-spacing:-.03em}
+html body.inr .art .t34{margin-top:calc(100 * var(--u));margin-bottom:calc(66 * var(--u))}
+.mt3{display:flex;flex-wrap:wrap;gap:calc(10 * var(--u)) calc(25 * var(--u));align-items:center}
+.mt3 a{color:#FFFFFF;text-decoration:none}
+
+/* ---------- a page that opens without a photograph (FAQ, article) */
+.hd0{padding:calc(300 * var(--u)) 0 calc(100 * var(--u))}
+
+/* ---------- reveal: things come up once, as their block arrives */
+.rv{opacity:0;transform:translateY(calc(30 * var(--u)));transition:opacity 1s cubic-bezier(.16,1,.3,1), transform 1.2s cubic-bezier(.16,1,.3,1), filter 1s;transition-delay:calc(var(--d, 0) * 90ms)}
+h2.rv, .say.rv{filter:blur(12px)}
+.rv.in{opacity:1;transform:none;filter:none}
+.no-js .rv, .lite .rv{opacity:1;transform:none;filter:none}
+
+body.inr .ch-ftr{position:relative;z-index:5;background:#000}
+
+/* ================================================================== scenes: every page opens in its own way (15.11, her note: one device on every page is predictable) */
+.film[data-fig="scene"] .stg{background:#000}
+.film.crt{position:sticky;top:0;z-index:0}
+.sn-full{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;will-change:clip-path}
+.sn-full img, .sn-img img, .sn-col img, .sn-strip img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none;filter:contrast(1.04) brightness(.78);will-change:transform,filter}
+.sn-img{position:absolute;overflow:hidden;background:#111;margin:0;will-change:transform}
+.sn-h{position:absolute;left:calc(421 * var(--u));top:calc(100% * 420 / 1080);z-index:4;color:#FFFFFF;white-space:nowrap}
+.sn-h.l3{top:calc(100% * 372 / 1080)} .sn-h.l4{top:calc(100% * 325 / 1080)}
+.sn-k{position:absolute;left:calc(421 * var(--u));top:calc(100% * 420 / 1080 - 50 * var(--u));z-index:4}
+.sn-k.l3{top:calc(100% * 372 / 1080 - 50 * var(--u))} .sn-k.l4{top:calc(100% * 325 / 1080 - 50 * var(--u))}
+/* 15.11 17:56, her frame «01 Cover · 1» of the Portfolio export: the title is centred — in the middle of the screen, its lines centred —
+   and the page's name stands centred one step (30) above it. --ln = the number of the title's lines. (.bl: her frame of 17:18, a column
+   in the bottom left corner — kept for the builder's place='bl') */
+.sn-h.cc{left:0;right:0;text-align:center;top:calc(50% - var(--ln, 3) * .428 * max(38px, 111 * var(--u)))}
+.sn-h.ct, .sn-k.ct{left:0;right:0;text-align:center}                        /* 19.11.2026 11:58, Partnerships: the title and the name over it centred, at the cover's own height */
+.sn-k.cc{left:0;right:0;text-align:center;top:calc(50% - var(--ln, 3) * .428 * max(38px, 111 * var(--u)) - 30 * var(--u) - 1.2em)}
+.sn-h.bl{left:calc(50 * var(--u));top:auto;bottom:max(calc(50 * var(--u)), 50px)}
+.sn-k.bl{left:calc(50 * var(--u));top:auto;bottom:calc(max(50 * var(--u), 50px) + var(--ln, 6) * .856 * max(38px, 111 * var(--u)) + 30 * var(--u))}
+.sn-hi{display:block;animation:cvIn 1.7s cubic-bezier(.16,1,.3,1) .25s both}
+.sn-lead{position:absolute;left:calc(421 * var(--u));bottom:max(calc(100 * var(--u)), 94px);z-index:4}
+/* Solutions: four strips, one for each way; they rise to the full height */
+/* Solutions' first screen (16.11 22:48, her word): the four ways are shown as the home page shows the six parts of CI — panes over one
+   photograph, the name set in each in that same hand (26 of the frame, Expanded, caps, tight), and under the pointer the pane fills WHITE from
+   its foot while the photograph behind changes to that way's own. The white pane carries the number, the name in black and the way's one line. */
+/* the grade is put on the group, not on each of the four pictures: four full-screen layers each carrying a filter made the zoom stutter
+   on the scroll (16.11 23:08 «неприємний щелочок… наїзд фотографії»); now one layer is graded and the pictures only cross-fade */
+.sf-ph{filter:contrast(1.04) brightness(.56);will-change:transform}
+.sf-ph img{opacity:0;filter:none!important;will-change:opacity;backface-visibility:hidden;transition:opacity 1.1s cubic-bezier(.16,1,.3,1)}
+.sf-ph img.on{opacity:1}
+.sf-k{position:absolute;left:0;right:0;top:calc(165 * var(--u));text-align:center;z-index:4;color:rgba(255,255,255,.55)}
+html body.inr .sf-h{position:absolute;left:0;right:0;top:calc(215 * var(--u));text-align:center;z-index:4;color:#FFFFFF}
+.sf-cells{position:absolute;left:0;right:0;top:calc(560 * var(--u));bottom:0;display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));z-index:3}
+.sf-cells::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.22);z-index:4;pointer-events:none}
+.sf-cell{position:relative;display:block;overflow:hidden;color:#FFFFFF;text-decoration:none;cursor:none}
+.sf-cell + .sf-cell::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(255,255,255,.22);z-index:4;pointer-events:none}
+.sf-nm, .sf-ct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--fx);font-weight:400;font-size:max(13px, calc(26 * var(--u)));line-height:1;letter-spacing:-.08em;text-transform:uppercase}
+.sf-nm{color:#FFFFFF;transition:opacity .4s, transform .6s cubic-bezier(.2,.8,.2,1)}
+.sf-card{position:absolute;inset:0;z-index:1;background:#FFFFFF;color:#000;clip-path:inset(100% 0 0 0);transition:clip-path .8s cubic-bezier(.77,0,.175,1)}
+.sf-cn{position:absolute;left:calc(24 * var(--u));top:calc(25 * var(--u));font-family:var(--fx);font-weight:400;font-size:max(10px, calc(18 * var(--u)));line-height:.93}
+.sf-ct{color:#000}
+.sf-cd{position:absolute;left:calc(24 * var(--u));bottom:calc(24 * var(--u));width:calc(248 * var(--u));font-family:var(--fz);font-weight:400;font-size:max(11px, calc(20 * var(--u)));line-height:1.1;letter-spacing:-.03em}
+.sf-pm{position:absolute;z-index:2;right:calc(24 * var(--u));bottom:calc(24 * var(--u));width:calc(48 * var(--u));height:calc(48 * var(--u));min-width:28px;min-height:28px;border-radius:50%;box-sizing:border-box;border:1px solid rgba(255,255,255,.12);transition:border-color .5s}
+.sf-pm i{position:absolute;left:50%;top:50%;width:calc(16 * var(--u));height:max(1px, calc(1.3 * var(--u)));min-width:9px;background:#FFFFFF;transform:translate(-50%,-50%);transition:background-color .5s}
+.sf-pm i + i{transform:translate(-50%,-50%) rotate(90deg)}
+.sf-cell.on .sf-nm{opacity:0}
+.sf-cell.on .sf-card{clip-path:inset(0 0 0 0)}
+.sf-cell.on .sf-pm{border-color:rgba(0,0,0,.12)} .sf-cell.on .sf-pm i{background:#000}
+@media (hover:hover){ .sf-cell:not(.on):hover .sf-nm{transform:translateY(calc(-4 * var(--u)))} .sf-cell:not(.on):hover .sf-pm{border-color:rgba(255,255,255,.4)} }
+/* Turnkey: one track from the first idea to the first night home; it pans sideways */
+.sn-trk{position:absolute;left:0;top:0;height:100%;display:flex;align-items:stretch;will-change:transform}
+.sn-trk > *{flex:none;position:relative;height:100%;box-sizing:border-box}
+.tk-t{display:flex;flex-direction:column;justify-content:center;padding:0 calc(150 * var(--u))}
+.tk-t.a{padding-left:calc(421 * var(--u))}
+.tk-t .lab3{margin-bottom:calc(36 * var(--u))}
+.tk-i{margin:0;overflow:hidden}
+.tk-i img{width:100%;height:100%;object-fit:cover;display:block;max-width:none;filter:contrast(1.04) brightness(.86)}
+/* Partnerships: one photograph in strips that come together */
+.sn-strip{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform}
+/* Portfolio: the photograph is seen through the letters, then whole */
+.sn-mask{position:absolute;left:0;top:0;width:100%;height:100%;background:#000;mix-blend-mode:multiply;z-index:3}
+/* the cover flown through (Portfolio, 15.11 20:25). The picture of the letters — black, the letters white, multiplied over the photograph — is drawn
+   on the film's canvas (inner.js, zfDraw): it opens out of the site's line as the page arrives, and the scroll flies into a stroke of the first
+   word until the photograph is whole. The markup's own mask and title stay for measuring, for readers, and as the fallback (.zx) */
+@media not all and (max-aspect-ratio: 1/1){
+  .film.zf .ln{z-index:3;mix-blend-mode:multiply}
+  .film.zf .sn-mask .sn-hi, .film.zf .sn-k .sn-hi{animation:none}
+  .zfjs .film.zf .sn-mask .sn-h, .zfjs .film.zf .sn-k{opacity:0}
+  .film.zf.zon .sn-mask{visibility:hidden}
+  .film.zf.zx .sn-mask .sn-h, .film.zf.zx .sn-k{opacity:1}
+}
+/* steps as cells: a blue square, the name on a hairline, its line under it */
+.stps{display:grid;grid-template-columns:repeat(var(--n, 4), minmax(0,1fr));column-gap:calc(25 * var(--u));row-gap:calc(100 * var(--u));margin-left:calc(421 * var(--u));margin-right:calc(50 * var(--u))}
+.stp{border-top:1px solid rgba(255,255,255,.3);padding-top:calc(25 * var(--u))}
+.stp::before{content:"";display:block;width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));background:var(--blue);margin-bottom:calc(75 * var(--u))}
+.stp .t{display:block;font-family:var(--fx);font-weight:400;font-size:max(15px, calc(26 * var(--u)));line-height:1;letter-spacing:-.077em;text-transform:uppercase;color:#FFFFFF;text-wrap:balance}
+.stp .dsc{margin-top:calc(25 * var(--u));font-family:var(--fz);font-weight:400;font-size:var(--t-run);line-height:1.15;letter-spacing:-.05em;color:#FFFFFF;max-width:calc(300 * var(--u));text-wrap:pretty}
+/* rows in the large size (the six verbs of the portfolio) */
+.rw.big{padding:calc(40 * var(--u)) 0}
+.rw.big .t{font-size:max(24px, calc(60 * var(--u)));line-height:.867;letter-spacing:-.0167em}
+.rw.big .n{padding-top:calc((60 * var(--u) * .867 - 1.139em) / 2)}
+.lst a .c + .c + .c{text-align:left}
+.lst.w3 a{grid-template-columns:calc(371 * var(--u)) minmax(0,1fr) calc(330 * var(--u)) calc(230 * var(--u)) calc(170 * var(--u))}
+
+/* phones (a basic layout): the films stand still — every moment in the page's flow, in its order; the columns fold onto one text line */
+@media (max-aspect-ratio: 1/1){
+  .film{height:auto!important}
+  .film .stg{position:relative;height:auto;overflow:visible}
+  .film .ln{display:none}
+  .film .pic{position:relative;height:100vh;height:100svh;clip-path:none!important}
+  .film .sc{position:relative;height:auto;padding:0 var(--m, 20px) 72px;pointer-events:auto}
+  .film[data-fig="steps"] .sc{padding-top:72px}
+  /* the figure "key" stands in the flow, upright, and draws itself: the title, the text, the figure, the closing thought */
+  .film[data-fig="key"] .stg{display:flex;flex-direction:column;padding:0 0 72px}
+  .film[data-fig="key"] .sc{display:contents}
+  .film[data-fig="key"] .ln{display:block;position:relative;width:100%;height:88vw;order:3;margin-top:28px}
+  .film[data-fig="key"] .m{margin-left:var(--m, 20px);margin-right:var(--m, 20px)}
+  .film[data-fig="key"] h2.m{order:1} .film[data-fig="key"] .m.t20{order:2;margin-top:24px} .film[data-fig="key"] .m.t34{order:4;margin-top:28px}
+  .film .m{position:static!important;visibility:visible!important;opacity:1!important;transform:none!important;filter:none!important;width:auto!important;white-space:normal!important}
+  .film .m .w{opacity:1!important;transform:none!important;filter:none!important}
+  .film .m{margin-top:20px}
+  .film .m.t60{margin-top:56px;padding-top:20px!important;border-top:1px solid rgba(255,255,255,.3)}
+  .film h2.m.t60{margin-top:0;padding-top:0!important;border-top:0}
+  .film .m.lab3{margin-top:56px} .film .m.lab3 + .m.t60{margin-top:14px;border-top:0;padding-top:0!important}
+  .film[data-fig="cover"] .sc{padding-top:8px}
+  .film[data-fig="cover"] .sc > .m:first-of-type{margin-top:40px}
+  .cv-h{position:absolute;left:var(--m, 20px);right:var(--m, 20px);top:-62vh;top:-62svh;white-space:normal;opacity:1!important;transform:none!important;filter:none!important}
+  .cv-k, .cv-k.l3, .cv-k.l4{position:absolute;left:var(--m, 20px);top:calc(-62vh - 26px);top:calc(-62svh - 26px);opacity:1!important}
+  .cv-h.l3, .cv-h.l4{top:-62vh;top:-62svh}
+  .bk{padding:72px 0}
+  html body.inr .bk-h, html body.inr .bk .c1, html body.inr .bk .c2, html body.inr .bk .c3, .g2, .g2.r, .g3, .cards, .pf, .gal, .art, .dots{margin-left:var(--m, 20px);margin-right:var(--m, 20px)}
+  html body.inr .bk [style*="--w:"], html body.inr .fin .t34{width:auto!important}
+  html body.inr .bk-b{margin-top:44px} html body.inr .bk-b > * + *{margin-top:40px} html body.inr .bk-b > .g50{margin-top:22px}
+  .g2, .g2.r, .g3, .cards{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .cd:nth-child(3n+2){margin-top:0}
+  .pf{display:block} .pf-c{width:auto;gap:40px} .pf-c + .pf-c{margin-top:40px}
+  html body.inr .bk-h.l0{margin-left:var(--m, 20px)}
+  .pf6{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:32px;margin:0 var(--m, 20px)}
+  .pf6 .cd .im, .pf6 .cd.big .im{aspect-ratio:4 / 5}
+  .pf6 .cd .nm{margin-top:12px} .pf6 .cd .lc{margin-top:8px} .inr .lab3.sqm{--sg:6px}
+  .pf7{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:32px;margin:0 var(--m, 20px)} .pf7 .cd{grid-column:auto;grid-row:auto} .pf7 .cd.big{grid-column:span 2}
+  .pf7 .cd .im{aspect-ratio:1 / 1} .pf7 .cd.big .im{aspect-ratio:436 / 354} .pf7 .cd .nm{margin-top:12px} .pf7 .cd .lc{margin-top:8px}
+  /* phones: the row lies down — the filters, then name, photograph, one project after another; the names stand on their own */
+  .glx{height:auto!important} .gl-stg{position:static;height:auto;padding:72px 0 0;display:flex;flex-direction:column}
+  .gl-hd{position:static;display:block;order:1} html body.inr .gl-h{margin:0 var(--m, 20px) 22px}
+  .gl-hd .chips{justify-content:flex-start;margin:0 var(--m, 20px) 30px;gap:18px}
+  .gl-vp{position:static;order:2} .gl-none{order:3;position:static;margin:0 var(--m, 20px)}
+  .gl-rail{display:block;transform:none!important;padding:0 var(--m, 20px)}
+  .gl-it{display:block} .gl-it + .gl-it{margin-top:36px}
+  .gl-nm{margin:0 0 12px;opacity:1;transform:none}
+  .gl-im{width:auto!important;height:auto;aspect-ratio:var(--ar, 1.4)}
+  .gl-im img{filter:contrast(1.04)!important}
+  .iv{display:block;min-height:0;padding:72px var(--m, 20px) 80px} .iv-c{margin-left:0} .iv-k{position:static;margin-bottom:18px;font-size:13px}
+  .film .p-ct, .film .p-cb, .film .p-cbr{text-align:left}   /* phones: the scenes stand on the left, like the rest of the page */
+  .wl-p{position:relative;height:100vh;height:100svh;animation:wlWin 1.3s cubic-bezier(.83,0,.17,1) .15s backwards} .wl-p img{animation:cdImg 1.3s cubic-bezier(.83,0,.17,1) .15s backwards}
+  .wl-h{left:var(--m, 20px);bottom:auto;top:calc(100svh - 96px - 2 * .856 * 38px)} .wl-k{left:var(--m, 20px);bottom:auto;top:calc(100svh - 96px - 2 * .856 * 38px - 14px - 1.2em)}
+  html body.inr .wl-s{left:var(--m, 20px);right:var(--m, 20px);bottom:auto;top:calc(100svh - 84px);width:auto}
+  .g4{display:block;margin:0 var(--m, 20px)} .g4-b{margin-top:14px}
+  .pj::before{display:none} .inr .pj-in{position:static;display:block;margin:0 0 10px} html body .pj-st .t60s{text-indent:0} .g4.pj-2{margin-top:44px}
+  .pj-tb > div{display:block;margin-left:0;padding:12px 0} .inr .pj-tb dt{margin-bottom:4px;padding-top:0} .pj-h{margin-top:14px} .pj-tx{margin-top:20px;padding-top:0} .pj-tx p + p{margin-top:12px}
+  .pg, .g4 + .pg{margin-top:32px;display:block} .gi, .pg .gi{margin:0 var(--m, 20px);width:auto} .pg .gi + .gi{margin-top:32px}
+  .pg .gi.rbp, .pg .gi.lbw, .pg .gi.lbp{margin-left:0;margin-right:0} .inr .gi.rbp .nn, .inr .gi.lbw .nn, .inr .gi.lbp .nn, .inr .gi.pq-i .nn{margin-left:var(--m, 20px)} .pg .gi.sm, .pg .gi.sp{margin-right:34%} .inr .nn{margin-top:8px}
+  .pq{display:block} .pq-t{margin:0 var(--m, 20px);padding:0} .inr .pq-w{margin-top:20px} .gi.pq-i{width:auto;margin:32px 0 0}
+  a.nx2{display:block} .nx2-i{display:block;margin-top:28px} .inr .nx2-k{margin-bottom:14px} .nx2-t .lc{margin-top:14px} .inr .nn{margin-top:8px}
+  .film[data-fig="many"] .stg{display:flex;flex-direction:column;padding:0 0 72px} .film[data-fig="many"] .sc{display:contents}
+  .film[data-fig="many"] .ln{display:block;position:relative;width:100%;height:70vw;order:2;margin-top:12px}
+  .film[data-fig="many"] .m{margin-left:var(--m, 20px);margin-right:var(--m, 20px)} .film[data-fig="many"] h2.m{order:1} .film[data-fig="many"] .m.t20{order:3;margin-top:18px} .film[data-fig="many"] .m.t34{order:4;margin-top:28px}
+  .pf6.g + .gfull, .gfull + .pf6.g, .pf6.g + .pf6.g, .gfull + .gfull{margin-top:32px} .gfull{margin-left:var(--m, 20px);margin-right:var(--m, 20px)} .gfull .im{aspect-ratio:3 / 2}
+  html body .t60s{font-size:clamp(21px, 6.4vw, 30px);white-space:normal} html body.inr .iv-p{margin-top:28px;white-space:normal} .iv + .bk{padding-top:0}
+  .ix3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:28px;margin-top:44px} .ix3 .lc{margin-top:8px} .ix3 .lc + .lc{margin-top:4px}
+  .fin.gr{height:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;padding:calc(var(--hdr, 64px) + 40px) var(--m, 20px) 72px;box-sizing:border-box}
+  .fin.gr::before, .fin.gr::after{display:none}
+  .fin.gr .fg-in, .fin.gr .fg-h, .fin.gr .fg-t, .fin.gr .fg-b{position:relative;left:auto;top:auto;bottom:auto;height:auto}
+  .fin.gr .fg-t{gap:14px} html body.inr .fin.gr .fg-h{margin-top:14px} .fin.gr .fg-b{margin-top:32px}
+  .rws, .dlt, .lst, .frm{margin-left:var(--m, 20px);margin-right:var(--m, 20px)}
+  .rw, .rw.d, .qa .qh, .dlt > div, .fr, .lst a{grid-template-columns:40px minmax(0,1fr)}
+  .qa .qh{grid-template-columns:40px minmax(0,1fr) auto}
+  .dlt > div, .fr{grid-template-columns:minmax(0,1fr);row-gap:8px}
+  .rw.d .dsc, .lst a .c{grid-column:2;margin-top:10px}
+  .qa .ain{margin-left:40px;grid-template-columns:minmax(0,1fr);row-gap:1em}
+  .lst .none{padding-left:40px}
+  .frm .sub{padding-left:0} html body.inr .frm .ok{margin-left:0}
+  .gal{margin-left:var(--m, 20px);margin-right:var(--m, 20px)} .gr.duo, .gr.duor{grid-template-columns:minmax(0,1fr)} .gr.duo figure, .gr.duor figure{aspect-ratio:1.42} .gr.duo figure:last-child, .gr.duor figure:first-child{aspect-ratio:.75}
+  .bnd{height:62vh}
+  .fin .fin-in{left:var(--m, 20px);right:var(--m, 20px)}
+  .hd0{padding-top:150px}
+  html body.inr .art{margin-left:var(--m, 20px)}
+  .film.crt{position:relative}
+  .film[data-fig="scene"] .stg{min-height:100vh;min-height:100svh}
+  .film[data-fig="scene"]:not(.trk) .stg{height:100vh;height:100svh;overflow:hidden}
+  .sn-h, .sn-k, .sn-lead{left:var(--m, 20px);right:var(--m, 20px);white-space:normal}
+  .sn-h.bl, .sn-k.bl{left:var(--m, 20px)} .sn-h.cc, .sn-k.cc{left:var(--m, 20px);right:var(--m, 20px)}
+  .sn-h.cc{white-space:nowrap}   /* phones: the centred title keeps its own lines */
+  .sn-h.ct, .sn-k.ct{left:var(--m, 20px);right:var(--m, 20px)}
+  .sn-h.cc.pu{top:calc(50% - var(--ln, 3) * .428 * 38px - 100px)} .sn-k.cc.pu{top:calc(50% - var(--ln, 3) * .428 * 38px - 100px - 14px - 1.2em)}   /* Partnerships: the pair higher on a phone — on the dark cabinets, off the lit niche */
+  .sn-k.cc{top:calc(50% - var(--ln, 3) * .428 * 38px - 14px - 1.2em)}
+  /* phones: the four panes stand two by two under the title */
+  .sf-cells{top:auto;height:calc(100svh - 56vw);grid-template-columns:repeat(2, minmax(0, 1fr));grid-template-rows:repeat(2, minmax(0, 1fr))}
+  .sf-cell + .sf-cell::after{display:none}
+  .sf-cell:nth-child(2n)::after{content:"";display:block;position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(255,255,255,.22)}
+  .sf-cell:nth-child(n+3)::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.22);z-index:4}
+  html body.inr .sf-h{top:18vh;font-size:clamp(22px, 7vw, 34px)!important} .sf-k{top:13vh}
+  .sf-cd{display:none} .sf-pm{right:10px;bottom:10px}
+  .sn-full, .sn-strip, .sn-img, .sn-full img, .sn-strip img, .sn-img img{transform:none!important}
+  .sn-full{clip-path:none!important} .sn-full[data-s*="ci:"]{display:none}
+  .sn-full img{filter:contrast(1.04) brightness(.7)!important}
+  .sn-mask{display:none} .sn-h[aria-hidden]{opacity:1!important;visibility:visible!important}
+  .sn-img.ct{left:0!important;opacity:.55}
+  .sn-trk{position:relative;display:block;transform:none!important}
+  .sn-trk > *{height:auto;width:auto!important}
+  .tk-t, .tk-t.a{padding:56px var(--m, 20px)}
+  .tk-i{height:62vh}
+  .stps{grid-template-columns:minmax(0,1fr);margin-left:var(--m, 20px);margin-right:var(--m, 20px);row-gap:40px}
+  .stp::before{margin-bottom:24px}
+  .stp .dsc{max-width:none}
+  .sn-img{left:0!important;top:0!important;width:100%!important;height:100%!important}
+  .sn-img ~ .sn-img{display:none}
+  .lst.w3 a{grid-template-columns:40px minmax(0,1fr)}
+}
+/* ================================================================== CI TURNKEY — everything divides by one (17.11.2026)
+   17.11 07:57: «Типографія: ужас, все розкидано, неможливо це читати… Всі стокові фотографії ми забираємо… мені не вистачає ідеї, мені не
+   вистачає метафор, і перший екран теж.» So the page is built on ONE idea and ONE order.
+   The idea: a residential project is hundreds of people and thousands of decisions, and all of it divides by one team. The cover states it
+   without a word of copy — the whole of a project stands on the screen as a wall of its own disciplines and services, and the scroll takes
+   the wall away from its edges inward until one line is left in the middle. The third screen spells the same thing out as four counts.
+   The order: EVERY block of the page begins on the text line (421); headings come at two sizes only (60 for a chapter, 111 once); running
+   text is 475 and never wider; hairlines carry the rows. Nothing is centred, nothing is hung from the right, nothing cascades.
+   No stock photography: the only pictures are the client's own work, and only where a photograph IS the content. */
+/* 01 the wall, and what is left of it */
+.tk-cv .stg{background:#000}
+.tk-cv-ph{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:hidden;will-change:clip-path}
+.tk-cv-ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none;display:block;
+              filter:contrast(1.04) brightness(.93)}
+/* her frame 603:742: the name and the title in the middle of the screen, centred; label 437, title 486–642 of 1080 */
+/* 19:48, her frame 610:99: the words at the head of the screen — the name at 116, the title in the site's 111 (.t111) from 190 */
+.film .tk-cv-t{position:absolute;left:0;right:0;top:calc(116 * var(--u));z-index:3;text-align:center;will-change:transform}
+.tk-cv-k{margin:0;font-family:var(--fz);font-weight:400;font-size:var(--t-run);line-height:1.2;letter-spacing:-.05em;color:#EBEBEB}
+html body.inr .tk-cv-h{margin:calc(42.4 * var(--u)) 0 0!important;color:#EBEBEB;white-space:nowrap!important}   /* her text box is trimmed to the capitals: their top at 190 */
+/* 02 the thought */
+.tk-ld{padding:calc(170 * var(--u)) 0 calc(160 * var(--u))}
+html body.inr .tk-ld-h{margin:0 0 0 calc(421 * var(--u))}
+html body.inr .tk-ld-t{margin:calc(80 * var(--u)) 0 0 calc(421 * var(--u))}
+.tk-ld-b{margin:calc(56 * var(--u)) 0 0 calc(421 * var(--u))}
+/* 03 the four counts */
+html body.inr .tk-m-l{margin:calc(70 * var(--u)) 0 0 calc(421 * var(--u))}
+/* 04 the one list, and 08 the conditions — one row shape */
+html body.inr .tk-r-l{margin:calc(70 * var(--u)) 0 0 calc(421 * var(--u))}
+.tk-r-g{margin:calc(84 * var(--u)) calc(50 * var(--u)) 0 calc(421 * var(--u))}
+.tk-r-r{display:grid;grid-template-columns:calc(120 * var(--u)) minmax(0, 1fr);column-gap:calc(40 * var(--u));
+        padding:calc(27 * var(--u)) 0;border-top:1px solid rgba(255,255,255,.18)}
+html body.inr .tk-r-r .a{color:rgba(255,255,255,.5);padding-top:.3em}
+html body.inr .tk-r-r .b{color:#EBEBEB}
+html body.inr .tk-r-c{margin:calc(90 * var(--u)) 0 0 calc(421 * var(--u))}
+/* 05 the plate */
+.tk-pl{position:relative;display:block;background:#000}
+.tk-pl-b{height:calc(860 * var(--u))}
+.tk-pl-b img{filter:contrast(1.04) brightness(.5)}
+html body.inr .tk-pl-t{position:absolute;left:calc(421 * var(--u));bottom:calc(120 * var(--u));width:calc(900 * var(--u));margin:0;z-index:2}
+/* 07 the six ways, as one paragraph */
+html body.inr .tk-cm-b{margin:calc(80 * var(--u)) 0 0 calc(421 * var(--u));width:calc(900 * var(--u))}
+html body.inr .tk-cm-p{margin:calc(56 * var(--u)) 0 0 calc(421 * var(--u))}
+html body.inr .tk-cm-c{margin:calc(90 * var(--u)) 0 0 calc(421 * var(--u));width:calc(1000 * var(--u))}
+@media (max-aspect-ratio: 1/1){
+  .tk-ld{padding:72px 0}
+  html body.inr .tk-ld-h{margin:0 var(--m, 20px);white-space:normal}
+  html body.inr .tk-ld-t{margin:24px var(--m, 20px) 0;width:auto}
+  .tk-ld-b{margin:26px var(--m, 20px) 0}
+  html body.inr .tk-m-l, html body.inr .tk-r-l{margin:24px var(--m, 20px) 0;width:auto}
+  .tk-r-g{margin:26px var(--m, 20px) 0}
+  .tk-r-r{grid-template-columns:40px minmax(0, 1fr);column-gap:14px;padding:16px 0}
+  html body.inr .tk-r-r .b{width:auto}
+  html body.inr .tk-r-c, html body.inr .tk-cm-b, html body.inr .tk-cm-p, html body.inr .tk-cm-c{margin:0 var(--m, 20px);width:auto;max-width:none;font-size:20px}
+  .tk-pl-b{height:56vh} html body.inr .tk-pl-t{left:var(--m, 20px);right:var(--m, 20px);width:auto;bottom:28px}
+}
+/* ================================================================== CI CORE — one hand (17.11.2026)
+   The page's argument is the seam between the people who design and the people who build, so ITS line is vertical where CI Turnkey's is the
+   horizon. The room is shown twice — as the drawing its own lines make and as the thing itself — and the visitor moves the seam between them.
+   Same order as Turnkey: every block begins on the text line (421), headings at 60 (111 on the cover), running text at 475. */
+.co-cv .stg{background:#000}
+.co-cv-ph{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:hidden}
+.co-cv-ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none;display:block;will-change:opacity, transform}
+.co-cv-ph .im{filter:contrast(1.06) brightness(.72);opacity:0}
+.film .co-cv-h{position:absolute;left:calc(50 * var(--u));top:auto;bottom:max(calc(50 * var(--u)), 50px);white-space:nowrap;color:#FFFFFF;
+               z-index:3;margin:0}
+.film .co-cv-k{position:absolute;left:calc(50 * var(--u));top:auto;z-index:3;margin:0;
+               bottom:calc(max(50 * var(--u), 50px) + var(--ln, 2) * .856 * max(38px, 111 * var(--u)) + 30 * var(--u))}
+/* 06 your role, our role */
+.co-rl-p{margin:calc(80 * var(--u)) 0 0 calc(421 * var(--u))}
+html body.inr .co-rl-p p + p{margin-top:calc(24 * var(--u))}
+.co-rl-m{margin:calc(56 * var(--u)) 0 0 calc(421 * var(--u))}
+html body.inr .co-rl-m p{color:rgba(255,255,255,.72)}
+html body.inr .co-rl-m p + p{margin-top:calc(14 * var(--u))}
+.co-rl-g{margin:calc(100 * var(--u)) calc(50 * var(--u)) 0 calc(421 * var(--u));display:grid;
+         grid-template-columns:minmax(0, 1fr) 1px minmax(0, 1fr);column-gap:calc(80 * var(--u));align-items:start}
+.co-rl-g i{width:1px;height:100%;background:rgba(255,255,255,.5)}
+/* 07 the connected scope, either side of the seam */
+html body.inr .co-sp-n{margin:calc(64 * var(--u)) 0 0 calc(421 * var(--u));color:rgba(255,255,255,.5)}
+.co-sp-g{margin:calc(44 * var(--u)) calc(50 * var(--u)) 0 calc(421 * var(--u));display:grid;
+         grid-template-columns:minmax(0, 1fr) 1px minmax(0, 1fr);column-gap:calc(90 * var(--u))}
+.co-sp-g ul{margin:0;padding:0;list-style:none}
+.co-sp-g li{font-family:var(--fz);font-weight:400;font-size:var(--t-run);line-height:2.05;letter-spacing:-.05em;color:#EBEBEB}
+.co-sp-g i{width:1px;height:100%;background:rgba(255,255,255,.35)}
+html body.inr .co-sp-c{margin:calc(70 * var(--u)) 0 0 calc(421 * var(--u))}
+/* 08 the six stages as one band */
+.co-bd-g{margin:calc(94 * var(--u)) calc(50 * var(--u)) 0 calc(421 * var(--u));display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));
+         row-gap:calc(72 * var(--u))}
+.co-bd-c{padding:0 calc(46 * var(--u));border-left:1px solid rgba(255,255,255,.22)}
+html body.inr .co-bd-c .n{color:rgba(255,255,255,.45)}
+html body.inr .co-bd-c .h{margin:calc(22 * var(--u)) 0 0;color:#FFFFFF}
+html body.inr .co-bd-c .t{margin:calc(20 * var(--u)) 0 0;color:#EBEBEB}
+@media (max-aspect-ratio: 1/1){
+  .film .co-cv-h, .film .co-cv-k{left:var(--m, 20px);right:var(--m, 20px);white-space:normal}
+  html body.inr .co-sp-n, html body.inr .co-sp-c,
+  html body.inr .co-rl-p, .co-rl-m{margin:24px var(--m, 20px) 0;width:auto}
+  .co-rl-g, .co-sp-g, .co-bd-g{display:block;margin:26px var(--m, 20px) 0}
+  .co-rl-g i, .co-sp-g i{display:none}
+  .co-rl-g p + p{margin-top:18px} .co-sp-g ul + ul{margin-top:10px}
+  .co-bd-c{padding:0;border-left:0;border-top:1px solid rgba(255,255,255,.22);padding-top:18px}
+  .co-bd-c + .co-bd-c{margin-top:26px}
+}
+/* ================================================================== CI CURATED — the layers (17.11.2026)
+   «The layers that make a residence feel complete», «Each layer belongs to the same story». So this page COMPOSES: the cover's photograph
+   comes together out of its own pieces, the third screen is a residence composed of six fragments of the client's rooms, and every rule down
+   the page is a shade brighter than the one above it — the layers gathering. Same order as the other two: blocks from 421, headings 60/111. */
+.cu-cv .stg{background:#000}
+.cu-cv-ph{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:hidden}
+.cu-cv-ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none;display:block;
+              filter:contrast(1.06) brightness(.72);will-change:clip-path, opacity}
+.film .cu-cv-h{position:absolute;left:calc(50 * var(--u));top:auto;bottom:max(calc(50 * var(--u)), 50px);white-space:nowrap;color:#FFFFFF;
+               z-index:3;margin:0}
+.film .cu-cv-k{position:absolute;left:calc(50 * var(--u));top:auto;z-index:3;margin:0;
+               bottom:calc(max(50 * var(--u), 50px) + var(--ln, 2) * .856 * max(38px, 111 * var(--u)) + 30 * var(--u))}
+/* 03 a residence composed */
+html body.inr .cu-cp-l{margin:calc(80 * var(--u)) 0 0 calc(421 * var(--u));width:calc(1000 * var(--u))}
+.cu-cp-g{margin:calc(94 * var(--u)) calc(50 * var(--u)) 0 calc(421 * var(--u));display:grid;
+         grid-template-columns:repeat(12, minmax(0, 1fr));grid-auto-rows:calc(120 * var(--u));gap:calc(26 * var(--u))}
+.cu-c{position:relative;margin:0;overflow:hidden;outline:0;transition:opacity .55s cubic-bezier(.22,1,.36,1)}
+.cu-c img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) brightness(.78);
+          transition:filter .55s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1)}
+html body.inr .cu-c p{position:absolute;left:calc(20 * var(--u));bottom:calc(16 * var(--u));margin:0;color:#FFFFFF;opacity:0;
+                      transition:opacity .45s cubic-bezier(.22,1,.36,1)}
+.cu-cp-g[data-on] .cu-c{opacity:.3}
+.cu-cp-g[data-on] .cu-c.on{opacity:1}
+.cu-c.on img{filter:contrast(1.05) brightness(.95);transform:scale(1.03)}
+html body.inr .cu-c.on p{opacity:1}
+.cu-c.f1{grid-column:1 / 7;grid-row:1 / 4}
+.cu-c.f2{grid-column:7 / 10;grid-row:1 / 5}
+.cu-c.f3{grid-column:10 / 13;grid-row:3 / 6}
+.cu-c.f4{grid-column:1 / 4;grid-row:4 / 8}
+.cu-c.f5{grid-column:4 / 8;grid-row:5 / 8}
+.cu-c.f6{grid-column:8 / 11;grid-row:6 / 8}
+html body.inr .cu-cp-p{margin:calc(60 * var(--u)) 0 0 calc(421 * var(--u))}
+html body.inr .cu-cp-s{margin:calc(80 * var(--u)) 0 0 calc(421 * var(--u));width:calc(1000 * var(--u))}
+/* 06 and 09 the considerations: every rule a shade brighter than the one above it */
+html body.inr .cu-ly-p{margin:calc(76 * var(--u)) 0 0 calc(421 * var(--u))}
+.cu-ly-g{margin:calc(90 * var(--u)) calc(50 * var(--u)) 0 calc(421 * var(--u))}
+.cu-ly-r{border-top:1px solid rgba(255, 255, 255, calc(.16 + var(--i, 0) * .14));padding:calc(32 * var(--u)) 0}
+html body.inr .cu-ly-r p{margin:0;width:calc(1000 * var(--u))}
+html body.inr .cu-ly-c{margin:calc(90 * var(--u)) 0 0 calc(421 * var(--u));width:calc(1000 * var(--u))}
+/* 08 from architecture to atmosphere */
+.cu-st .stg{background:#000}
+.film .cu-st-k{left:calc(421 * var(--u));top:calc(120 * var(--u))}
+.film .cu-st-h{left:calc(421 * var(--u));top:calc(166 * var(--u))}
+.film .cu-st-r{left:calc(421 * var(--u));right:calc(50 * var(--u));top:calc((352 + var(--i, 0) * 86) * var(--u));
+         display:grid;grid-template-columns:calc(120 * var(--u)) calc(420 * var(--u)) minmax(0, 1fr);column-gap:calc(50 * var(--u));
+         align-items:start;border-top:1px solid rgba(255, 255, 255, calc(.14 + var(--i, 0) * .11));padding-top:calc(22 * var(--u))}
+html body.inr .cu-st-r .n{color:rgba(255,255,255,.45);padding-top:.35em}
+html body.inr .cu-st-r .h{color:#FFFFFF}
+html body.inr .cu-st-r .t{color:#EBEBEB;padding-top:.5em}
+@media (max-aspect-ratio: 1/1){
+  .film .cu-cv-h, .film .cu-cv-k{left:var(--m, 20px);right:var(--m, 20px);white-space:normal}
+  html body.inr .cu-cp-l, html body.inr .cu-cp-p, html body.inr .cu-cp-s, html body.inr .cu-ly-p,
+  html body.inr .cu-ly-c{margin:24px var(--m, 20px) 0;width:auto}
+  .cu-cp-g{margin:26px var(--m, 20px) 0;grid-template-columns:repeat(2, minmax(0, 1fr));grid-auto-rows:34vw;gap:10px}
+  .cu-c.c1, .cu-c.c2, .cu-c.c3, .cu-c.c4, .cu-c.c5, .cu-c.f6{grid-column:auto;grid-row:auto}
+  .cu-c.c1, .cu-c.f5{grid-column:span 2}
+  .cu-cp-g[data-on] .cu-c{opacity:1} html body.inr .cu-c p{opacity:1}
+  .cu-ly-g, .cu-st-g{margin:26px var(--m, 20px) 0}
+  .cu-ly-r{padding:18px 0} html body.inr .cu-ly-r p{width:auto}
+  .cu-st-r{display:block;padding:18px 0}
+  html body.inr .cu-st-r .h{margin-top:8px;padding-top:0} html body.inr .cu-st-r .t{margin-top:10px;padding-top:0;width:auto}
+}
+/* ================================================================== CI WELLNESS — the invisible (17.11.2026)
+   «Controls can disappear. Technology can integrate. Infrastructure can remain behind the architecture.» So the room on this page looks like
+   a room until it is asked a question: the client's own nine are drawn over it in our hairlines, one stroke at a time, and gone again the
+   moment the pointer leaves. The cover comes out of the dark into the light — their first quality. Order as on the other three pages. */
+html body.inr .wl-un-l{margin:calc(80 * var(--u)) 0 0 calc(421 * var(--u));width:calc(1000 * var(--u))}
+.wl-g{position:relative;margin:calc(94 * var(--u)) calc(50 * var(--u)) 0 calc(421 * var(--u));aspect-ratio:16 / 9;overflow:hidden;background:#000}
+.wl-g img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) brightness(.62);
+          transition:filter .7s cubic-bezier(.22,1,.36,1)}
+.wl-g[data-on] img{filter:contrast(1.05) brightness(.42)}
+.wl-sv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.wl-sv g{opacity:0;transition:opacity .5s cubic-bezier(.22,1,.36,1)}
+.wl-sv g.on{opacity:1}
+.wl-sv path{fill:none;stroke:#FFFFFF;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:4000;stroke-dashoffset:4000}
+.wl-sv g.on path{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1)}
+.wl-nm{margin:calc(54 * var(--u)) calc(50 * var(--u)) 0 calc(421 * var(--u));display:flex;flex-wrap:wrap;align-items:center}
+.wl-b{display:inline-flex;align-items:center;background:none;border:0;padding:0;margin:0;cursor:pointer;color:rgba(255,255,255,.62);
+      font:inherit;transition:color .35s cubic-bezier(.22,1,.36,1)}
+.wl-b + .wl-b::before{content:"";flex:none;width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));
+                      background:#96A8BF;margin:0 calc(14 * var(--u))}
+.wl-b.on{color:#FFFFFF}
+html body.inr .wl-un-p{margin:calc(60 * var(--u)) 0 0 calc(421 * var(--u))}
+/* 06 the five steps */
+html body.inr .wl-st-l{margin:calc(80 * var(--u)) 0 0 calc(421 * var(--u));width:calc(1000 * var(--u))}
+.wl-s-g{margin:calc(90 * var(--u)) calc(50 * var(--u)) 0 calc(421 * var(--u))}
+.wl-s-r{display:grid;grid-template-columns:calc(120 * var(--u)) calc(420 * var(--u)) minmax(0, 1fr);column-gap:calc(50 * var(--u));
+        align-items:start;border-top:1px solid rgba(255,255,255,.18);padding:calc(36 * var(--u)) 0}
+html body.inr .wl-s-r .n{color:rgba(255,255,255,.45);padding-top:.35em}
+html body.inr .wl-s-r .h{color:#FFFFFF}
+html body.inr .wl-s-t p{margin:0;color:#EBEBEB}
+html body.inr .wl-s-t p + p{margin-top:calc(16 * var(--u))}
+/* 07 the home spa, as a row of rooms */
+html body.inr .wl-sp-h{margin:calc(70 * var(--u)) 0 0 calc(421 * var(--u));color:#FFFFFF}
+html body.inr .wl-sp-l{margin:calc(40 * var(--u)) 0 0 calc(421 * var(--u))}
+.wl-sp-g{margin:calc(80 * var(--u)) calc(50 * var(--u)) 0 calc(421 * var(--u));display:grid;
+         grid-template-columns:repeat(3, minmax(0, 1fr));row-gap:calc(44 * var(--u))}
+.wl-sp-c{padding:calc(26 * var(--u)) calc(40 * var(--u));border-left:1px solid rgba(255,255,255,.22)}
+html body.inr .wl-sp-c p{margin:0;color:#EBEBEB}
+html body.inr .wl-sp-p{margin:calc(80 * var(--u)) 0 0 calc(421 * var(--u));width:calc(1000 * var(--u))}
+@media (max-aspect-ratio: 1/1){
+  html body.inr .wl-un-l, html body.inr .wl-un-p, html body.inr .wl-st-l, html body.inr .wl-sp-h, html body.inr .wl-sp-l,
+  html body.inr .wl-sp-p{margin:24px var(--m, 20px) 0;width:auto}
+  .wl-g{margin:26px var(--m, 20px) 0} .wl-nm{margin:22px var(--m, 20px) 0}
+  .wl-s-g, .wl-sp-g{margin:26px var(--m, 20px) 0}
+  .wl-s-r{display:block;padding:18px 0}
+  html body.inr .wl-s-r .h{margin-top:8px} .wl-s-t{margin-top:12px;width:auto}
+  .wl-sp-g{display:block} .wl-sp-c{padding:14px 0;border-left:0;border-top:1px solid rgba(255,255,255,.22)}
+}
+/* the reading line under the nine: what each quality means in a house, in the client's own words */
+.wl-dd{position:relative;margin:calc(46 * var(--u)) calc(50 * var(--u)) 0 calc(421 * var(--u));
+       border-top:1px solid rgba(255,255,255,.18);padding-top:calc(44 * var(--u));min-height:calc(240 * var(--u))}
+.wl-d{position:absolute;left:0;right:0;top:calc(44 * var(--u));opacity:0;visibility:hidden;
+      transition:opacity .5s cubic-bezier(.22,1,.36,1);display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));
+      column-gap:calc(100 * var(--u));row-gap:calc(34 * var(--u))}
+.wl-d.on{opacity:1;visibility:visible}
+html body.inr .wl-d-f p{margin:0;color:#FFFFFF}
+html body.inr .wl-d-f p + p{margin-top:calc(16 * var(--u));color:#EBEBEB}
+@media (max-aspect-ratio: 1/1){
+  .wl-dd{margin:24px var(--m, 20px) 0;padding-top:22px;min-height:260px}
+  .wl-d{top:22px;display:block} .wl-d-f + .wl-d-f{margin-top:18px}
+}
+
+/* a cover that does not perform (17.11 12:36): the photograph is simply there, at the weight the rest of the site grades its pictures to */
+.sc-sl .co-cv-ph .im{opacity:1}
+/* «Is this you?» — one statement at a time, where the four pages each had their longest list (17.11 12:36) */
+.sc-yo .stg{background:#000}
+.film .yo-k{left:calc(421 * var(--u));top:calc(150 * var(--u))}
+.film .yo-l{left:calc(421 * var(--u));top:calc(216 * var(--u));color:#FFFFFF}
+.film .yo-n{left:calc(421 * var(--u));top:calc(50% - 150 * var(--u));color:rgba(255,255,255,.5)}
+.film .yo-n .wc{color:rgba(255,255,255,.3)}
+.film .yo-t{left:calc(421 * var(--u));top:50%;transform:translateY(-50%);color:#FFFFFF;white-space:normal;width:calc(1200 * var(--u))}
+.film .yo-c{left:calc(421 * var(--u));bottom:calc(150 * var(--u));top:auto}
+@media (max-aspect-ratio: 1/1){
+  .film .yo-k, .film .yo-l, .film .yo-n, .film .yo-t, .film .yo-c{left:var(--m, 20px);right:var(--m, 20px);width:auto}
+  .film .yo-t{top:auto;transform:none}
+}
+/* «Is this you?» — one statement at a time, where the four pages each had their longest list (17.11 12:36) */
+.sc-yo .stg{background:#000}
+.film .yo-k{left:calc(421 * var(--u));top:calc(150 * var(--u))}
+.film .yo-l{left:calc(421 * var(--u));top:calc(216 * var(--u));color:#FFFFFF}
+.film .yo-n{left:calc(421 * var(--u));top:calc(50% - 150 * var(--u));color:rgba(255,255,255,.5)}
+.film .yo-n .wc{color:rgba(255,255,255,.3)}
+.film .yo-t{left:calc(421 * var(--u));top:50%;transform:translateY(-50%);color:#FFFFFF;white-space:normal;width:calc(1200 * var(--u))}
+.film .yo-c{left:calc(421 * var(--u));bottom:calc(150 * var(--u));top:auto}
+@media (max-aspect-ratio: 1/1){
+  .film .yo-k, .film .yo-l, .film .yo-n, .film .yo-t, .film .yo-c{left:var(--m, 20px);right:var(--m, 20px);width:auto}
+  .film .yo-t{top:auto;transform:none}
+}
+/* ================================================================== SOLUTIONS — the three ways, and who carries what (17.11.2026) */
+.sl-b{position:relative;padding:calc(150 * var(--u)) 0 calc(160 * var(--u))}
+.sl-b-ph{position:absolute;right:0;top:calc(150 * var(--u));width:calc(880 * var(--u));height:calc(620 * var(--u));margin:0;overflow:hidden}
+.sl-b-ph img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) brightness(.8)}
+html body.inr .sl-b-k{margin:0 0 0 calc(421 * var(--u));color:rgba(255,255,255,.62)}
+html body.inr .sl-b-h{margin:calc(44 * var(--u)) 0 0 calc(421 * var(--u));color:#FFFFFF}
+html body.inr .sl-b-l{margin:calc(40 * var(--u)) 0 0 calc(421 * var(--u));width:calc(460 * var(--u));color:#EBEBEB}
+.sl-b-t{margin:calc(50 * var(--u)) 0 0 calc(421 * var(--u))}
+html body.inr .sl-b-t p{margin:0;color:rgba(255,255,255,.78)}
+html body.inr .sl-b-t p + p{margin-top:calc(22 * var(--u))}
+.sl-b-btn{margin:calc(54 * var(--u)) 0 0 calc(421 * var(--u))}
+/* the schedule */
+html body.inr .sl-m-l{margin:calc(70 * var(--u)) 0 0 calc(421 * var(--u))}
+.sl-m-g{margin:calc(94 * var(--u)) calc(50 * var(--u)) 0 calc(421 * var(--u))}
+.sl-m-h, .sl-m-r, .sl-m-bd{display:grid;grid-template-columns:minmax(0, 1fr) repeat(3, calc(230 * var(--u)));
+                           column-gap:calc(30 * var(--u));align-items:center}
+.sl-m-h{padding-bottom:calc(26 * var(--u))}
+.sl-m-c{text-align:center;color:#FFFFFF;transition:color .35s}
+.sl-m-r{border-top:1px solid rgba(255,255,255,.18);padding:calc(30 * var(--u)) 0;transition:opacity .4s}
+html body.inr .sl-m-r .n{margin:0;color:#EBEBEB}
+html body.inr .sl-m-h .n{margin:0}
+.sl-m-x{text-align:center}
+.sl-m-x i{display:inline-block;width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));background:#96A8BF}
+.sl-m-x span{color:rgba(255,255,255,.4)}
+.sl-m-g[data-on] .sl-m-r{opacity:.45}
+.sl-m-g[data-on] .sl-m-r.on{opacity:1}
+.sl-m-bd{border-top:1px solid rgba(255,255,255,.55);margin-top:calc(8 * var(--u));padding-top:calc(34 * var(--u))}
+html body.inr .sl-m-bd .n{margin:0;color:#FFFFFF}
+.sl-m-bt{grid-column:2 / 5;text-align:center;color:#EBEBEB}
+@media (max-aspect-ratio: 1/1){
+  .sl-b{padding:0 0 64px}
+  .sl-b-ph{position:static;width:auto;height:58vh}
+  html body.inr .sl-b-k, html body.inr .sl-b-h, html body.inr .sl-b-l, .sl-b-t, .sl-b-btn{margin:22px var(--m, 20px) 0;width:auto}
+  html body.inr .sl-m-l{margin:24px var(--m, 20px) 0}
+  .sl-m-g{margin:26px var(--m, 20px) 0}
+  .sl-m-h, .sl-m-r, .sl-m-bd{grid-template-columns:minmax(0, 1fr) repeat(3, 56px);column-gap:8px}
+  .sl-m-bt{grid-column:2 / 5;text-align:left;font-size:12px}
+}
+/* the WebGL layer of a block: it sits over the pictures it is made of, and those stay in place underneath as what is shown if a context
+   is refused (17.11.2026 12:51 — «Завжди ми робимо на WebGL», with nothing lost where it cannot run) */
+/* phones: a film is not pinned there, and these covers have nothing in the flow to give them a height — the photograph stands a screen
+   high with its title at the foot (17.11.2026: all four solution covers had collapsed to their padding) */
+@media (max-aspect-ratio: 1/1){
+  .film.co-cv .stg{height:100vh;height:100svh;overflow:hidden}
+  .film.co-cv .sc{position:absolute;left:0;top:0;width:100%;height:100%;padding:0}
+  .film .co-cv-h{bottom:max(40px, env(safe-area-inset-bottom))}
+  /* CI Turnkey: the words on black, the site's line under them, and then the room — one after another, since nothing is pinned here */
+  .film.tk-cv .stg{display:flex;flex-direction:column;height:auto}
+  .film.tk-cv .sc{order:1;position:relative;padding:0;min-height:62vh;min-height:62svh;display:flex;align-items:center;justify-content:center}
+  .film .tk-cv-t{position:relative;top:auto;padding:96px var(--m, 20px) 56px}
+  .film .tk-cv-t{padding-bottom:0}
+  .film .tk-cv-t::after{content:"";display:block;width:1px;height:96px;background:#FFFFFF;margin:44px auto 0}   /* the line, on its way down to the room */
+  html body.inr .tk-cv-h{white-space:normal!important;margin-top:14px!important}
+  .film.tk-cv .tk-cv-ph{order:2;position:relative;height:66vh;height:66svh}
+}
+.glc{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:1}
+/* the shader's canvas is opaque from the moment it is made, and it is made before its textures have arrived: until then it stood black
+   over the picture's own element (picture → black → picture). It shows itself only when it has something to show */
+.glc{visibility:hidden} .gl-on > .glc{visibility:visible}
+.tk-cv-ph img.tk-cv-ln{display:none}   /* the room's own drawing is a texture for the shader */
+/* 17.11 20:23: «коли я тільки заходжу на сторінку, мені попадається фотографія, а потім оп, чорний екран. Що це за скачок? Забери».
+   The photograph's own <img> stood on the screen until the three textures had loaded, and then the shader took over with black. On this
+   cover the room is shown by the film and never before it: the element is a texture only. (Phones keep it — there the room stands in
+   the flow under the words; and without WebGL the film brings it in itself, js/inner.js.) */
+.tk-cv-ph > img{visibility:hidden}
+@media (max-aspect-ratio: 1/1){ .tk-cv-ph > img:first-child{visibility:visible} .tk-cv-ph.gl-on > img:first-child{visibility:hidden} }
+.gl-on > img{visibility:hidden}
+
+/* 04 the conditions on the home page's «CI Difference» grid (17.11.2026 19:34). The block is the home page's own markup and rules
+   (.df2*, chapters.css + r3.css); here is only what differs: seven cells instead of six, so the white panel is one column wide */
+.tk-df .df2-cell.c5{grid-column:2;grid-row:3} .tk-df .df2-cell.c6{grid-column:3;grid-row:3} .tk-df .df2-cell.c7{grid-column:4;grid-row:3}
+.tk-df .df2-panel{grid-column:1;grid-row:3}
+/* six conditions (CI Core, CI Curated — 18.11.2026 18:45): the panel is two columns wide, the fifth and the sixth stand beside it */
+.tk-df.six .df2-panel{grid-column:1 / span 2} .tk-df.six .df2-cell.c5{grid-column:3} .tk-df.six .df2-cell.c6{grid-column:4}
+.tk-df .df2-nm, .tk-df .df2-ct{padding:0 calc(34 * var(--u));box-sizing:border-box}
+.tk-df{--hm:var(--m, 20px);--hdr:64px}
+.tk-df .df2-cd{width:calc(260 * var(--u))}
+/* 17.11 19:46, her two notes. «5-й, 6-й, 7-й: там текст не прибитий до нижнього краю» — the lower row had been lifted to the 58 px floor
+   over the chapter rail; a card's sentence stands 24 from the foot of its cell in both rows, as on the home page. «Кнопочка з плюсиком…
+   куди вона буде переходити? Нам же її не потрібно» — a round plus reads as a button that leads somewhere. In its corner stands the
+   site's own mark instead, the square: blue on the photograph, black on the open card (as in the corner of «Begin your better life») */
+.tk-df .df2-pm{width:calc(8 * var(--u));height:calc(8 * var(--u));min-width:6px;min-height:6px;border:0;border-radius:0;background:#96A8BF;transition:background-color .5s}
+.tk-df .df2-cell.on .df2-pm{background:#000000}
+/* 21:38, her note: «ти лишив чомусь зверху і знизу відступи. Там не потрібно їх лишати. Карточки мають прилягати і лінії плотно до
+   фотографії, до самого верху.» So nothing is kept free of the grid: no band under the header (the home page's block has one) and no
+   band for the chapter rail (mine of 19:46, taken back). Two rows of half the block each, the cells from the photograph's very top to
+   its very foot, one hairline between the rows; every sentence 24 from the foot of its cell */
+@media (min-width:901px) and (min-aspect-ratio: 1/1){
+  .tk-df .df2-body{grid-template-rows:minmax(0, 1fr) minmax(0, 1fr)!important}
+  .tk-df .df2-cell.c1, .tk-df .df2-cell.c2, .tk-df .df2-cell.c3, .tk-df .df2-cell.c4{grid-row:1}
+  .tk-df .df2-cell.c5, .tk-df .df2-cell.c6, .tk-df .df2-cell.c7, .tk-df .df2-panel{grid-row:2}
+  .tk-df .df2-v.a, .tk-df .df2-v.b, .tk-df .df2-v.c{grid-row:1 / -1}
+  .tk-df .df2-h.a{grid-row:2} .tk-df .df2-h.b{display:none}
+  html body.inr .tk-df .df2-s1{bottom:calc(24 * var(--u))}
+  .tk-df .df2-cell.c1 .df2-cn{left:calc(126 * var(--u))}   /* the first card lies under the logo: its number stands clear of it */
+}
+/* the header over an open card of the top row: ink instead of white (js/inner.js, hdrInk) */
+.hdr .wm img{transition:filter .45s} .hdr.lt-l .wm img{filter:invert(1)}
+.hdr.lt-r .menu-sq{border-color:rgba(0,0,0,.2);--ms:#000} .hdr.lt-r .menu-sq i{background:#000}
+.hdr .cta-blk{transition:box-shadow .45s} .hdr.lt-r .cta-blk{box-shadow:0 0 0 1px rgba(0,0,0,.16)}
+.tk-df-k{position:absolute;left:calc(24 * var(--u));top:calc(25 * var(--u));margin:0;font-family:var(--zx);font-weight:400;
+  font-size:max(10px, calc(18 * var(--u)));line-height:.93;text-transform:uppercase;color:#000000}
+html body.inr .tk-df .df2-big{top:calc(72 * var(--u));margin:0;font-weight:500;text-transform:uppercase;color:#000000;white-space:nowrap}
+html body.inr .tk-df .df2-s1{width:auto;right:calc(24 * var(--u));white-space:normal;color:#000000}
+@media (max-aspect-ratio: 1/1), (max-width: 900px){
+  .tk-df .df2-body{grid-template-rows:50vw 50vw 50vw 50vw auto}
+  .tk-df .df2-cell.c1{grid-column:1;grid-row:1}.tk-df .df2-cell.c2{grid-column:2;grid-row:1}.tk-df .df2-cell.c3{grid-column:1;grid-row:2}
+  .tk-df .df2-cell.c4{grid-column:2;grid-row:2}.tk-df .df2-cell.c5{grid-column:1;grid-row:3}.tk-df .df2-cell.c6{grid-column:2;grid-row:3}
+  .tk-df .df2-cell.c7{grid-column:1;grid-row:4}
+  .tk-df .df2-v.b{grid-column:2;grid-row:1/5} .tk-df .df2-h.a{grid-row:2} .tk-df .df2-h.b{display:block;grid-row:3}
+  .tk-df .df2-panel{grid-column:1/3;grid-row:5}
+  .tk-df.six .df2-body{grid-template-rows:50vw 50vw 50vw auto} .tk-df.six .df2-panel{grid-row:4} .tk-df.six .df2-v.b{grid-row:1/4}
+  .tk-df .df2-nm, .tk-df .df2-ct{padding:0 12px}
+  .tk-df .df2-cd{width:calc(100% - 60px)}
+  .tk-df .df2-cell .df2-cd{bottom:12px} .tk-df .df2-cell .df2-pm{right:12px;bottom:12px}
+  .tk-df-k{position:static;font-size:11px}
+  html body.inr .tk-df .df2-big{white-space:normal}
+}
+
+/* 04 the ecosystem — her frame 652:9078 and her idea (18.11.2026 17:37: «охапка тексту… щоб текст при скролі розсипався… метафора,
+   що вам цього не потрібно»). One pinned screen, set as drawn: the block's name on the left field at 150 (two lines), the sentence
+   in the 60 (sentence case, three lines) from the text line with its capitals on the same 150, and 220 under it the twenty-two names
+   as one mass of the 34, 1449 wide — the measure of her frame, so that its six lines stand in every window.
+   On the scroll the mass lets go (loose() in js/inner.js sets transform, opacity and blur on each name; the square between two
+   names goes out by --q). While the film runs the row's clip is taken off — a name has to be able to leave the paragraph — and
+   the square at the head of each line is hidden by the script instead (.h). The names pass UNDER the sentence. */
+.tk-lo .stg{background:#000}
+.film .tk-lo-s{pointer-events:auto}
+html body.inr .film .tk-lo-k{position:absolute;left:calc(50 * var(--u));top:calc(150 * var(--u));margin:0;white-space:nowrap}
+html body.inr .film .tk-lo-h{position:absolute;z-index:2;left:calc(421 * var(--u));top:calc(137.4 * var(--u));margin:0;color:#FFFFFF}
+html body.inr .film .tk-lo-f{position:absolute;z-index:1;left:calc(421 * var(--u));top:calc(514.3 * var(--u));width:calc(1449 * var(--u));max-width:none;margin:0;color:#FFFFFF}
+.tk-lo-f .sqr{row-gap:.42em}
+html body.inr .film .tk-lo-n{position:absolute;left:calc(421 * var(--u));top:calc(466 * var(--u));margin:0;color:#FFFFFF}   /* the client's note, 25 over the mass */
+.tk-lo-f .sqr > span::before{opacity:var(--q, 1)}   /* it goes out as a square — never shrinks into a dot */
+.tk-lo-f.fx .sqr{clip-path:none}
+/* what stands on the screen the names have left (18.11.2026 20:21): the four sentences in the running 20, 475 wide, and 50 under
+   them the closing thought in the 34 — from the mass's own place */
+.tk-lo-a{position:absolute;z-index:1;left:calc(421 * var(--u));top:calc(514.3 * var(--u));opacity:0}
+html body.inr .film .tk-lo-ap{margin:0;width:calc(475 * var(--u));max-width:none;white-space:normal;color:#FFFFFF}
+html body.inr .film .tk-lo-ac{margin:calc(50 * var(--u)) 0 0;width:calc(1000 * var(--u));max-width:none;white-space:normal;color:#FFFFFF}
+.tk-lo-f.fx .sqr > span.h::before{visibility:hidden}
+@media (max-aspect-ratio: 1/1){
+  /* phones: the name, the sentence, the names — in the flow, nothing leaves */
+  .film .tk-lo-s{padding-top:72px}
+  html body.inr .film .tk-lo-k, html body.inr .film .tk-lo-h, html body.inr .film .tk-lo-f{position:static;width:auto}
+  html body.inr .film .tk-lo-n{position:static;margin:28px 0 -14px}
+  .tk-lo-a{position:static;opacity:1!important;transform:none!important;visibility:visible!important;margin-top:32px}
+  html body.inr .film .tk-lo-ap, html body.inr .film .tk-lo-ac{width:auto} html body.inr .film .tk-lo-ac{margin-top:24px}
+  html body.inr .film .tk-lo-k{margin:0 0 14px;white-space:normal}
+  html body.inr .film .tk-lo-h{white-space:normal}
+  html body.inr .film .tk-lo-f{margin:28px 0 0;font-size:20px}
+  .tk-lo br.lb{display:none}
+}
+
+/* 05 «What You Receive» on a photograph — her frames 658:9130 / 658:9201 / 658:9234 (18.11.2026 20:19). One pinned screen;
+   recv() in js/inner.js sets what is seen. The photograph is darkened in its shader as her frame darkens it (46.5 %), and the
+   page's two centre hairlines stand across it throughout (the film's canvas).
+   Step 1: on the left field the name at 285 and the title 25 under it (its foot 50 over the horizontal line); on the foot the lead
+   in the 34 at the left field and the paragraph in the 20, 50 right of the vertical line, 298 wide — their heads level.
+   Step 2: the caption centred at 150; the six pairs as a row ON the horizontal line, 55 between them: our square on the line, the
+   pair centred 23 under it. The row is laid out from the screen's centre and the script moves it (the first pair on the crossing).
+   Step 3: the closing sentence centred on the crossing, five lines of the 60. Until the script speaks, steps 2 and 3 are not shown. */
+.tk-rc .stg{background:#000}
+.tk-rc-ph{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:hidden}
+.tk-rc-ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none;transform-origin:62% 0;filter:contrast(1.05) brightness(.46)}
+.tk-rc .cbl{color:#BAC7D6}                                            /* her blue on a photograph: lighter than the page's */
+.tk-rc-h{position:absolute;left:calc(50 * var(--u));top:calc(285 * var(--u))}
+html body.inr .tk-rc-h h2{margin-top:calc(25 * var(--u));color:#EBEBEB;white-space:nowrap}
+html body.inr .film .tk-rc-l{position:absolute;left:calc(50 * var(--u));bottom:calc(max(50 * var(--u), 58px) + 51 * var(--u));margin:0;max-width:none;white-space:nowrap;color:#FFFFFF}
+html body.inr .film .tk-rc-p{position:absolute;left:calc(50% + 50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);width:calc(298 * var(--u));min-width:216px;margin:0;white-space:normal;color:#FFFFFF}
+html body.inr .film .tk-rc-k{position:absolute;left:0;top:calc(150 * var(--u));width:100%;margin:0;text-align:center;color:#FFFFFF;opacity:0}
+.tk-rc-w{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0}
+.tk-rc-row{position:absolute;left:0;top:0;display:flex;column-gap:calc(55 * var(--u));white-space:nowrap;will-change:transform}
+.tk-rc-b{--sq:max(5px, calc(8 * var(--u)));position:relative;flex:none;padding-top:calc(23 * var(--u));text-align:center}
+.tk-rc-b .q{position:absolute;left:50%;top:0;width:var(--sq);height:var(--sq);margin:calc(var(--sq) / -2) 0 0 calc(var(--sq) / -2);background:#96A8BF}
+html body.inr .tk-rc-b p{margin:0;max-width:none;white-space:nowrap;color:#FFFFFF}
+html body.inr .tk-rc-b p .cb{color:#96A8BF}
+html body.inr .film .tk-rc-c{position:absolute;left:0;top:calc(50% - 130 * var(--u));width:100%;margin:0;text-align:center;white-space:nowrap;color:#FFFFFF;opacity:0}
+@media (max-aspect-ratio: 1/1){
+  /* phones: the photograph, then the three steps one under another on the text line — nothing is hidden, nothing moves */
+  .tk-rc-ph{position:relative;height:auto;aspect-ratio:3 / 2}
+  .tk-rc-ph img{transform:none!important;filter:contrast(1.05) brightness(.84)} .tk-rc-ph .glc{display:none} .tk-rc-ph.gl-on > img{visibility:visible}
+  .film .tk-rc-s{padding-top:40px}
+  .tk-rc-h, html body.inr .film .tk-rc-l, html body.inr .film .tk-rc-p, html body.inr .film .tk-rc-k, .tk-rc-w, html body.inr .film .tk-rc-c{position:static;width:auto;height:auto;min-width:0;text-align:left;white-space:normal;opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important}
+  html body.inr .tk-rc-h h2{margin-top:14px;white-space:normal}
+  html body.inr .film .tk-rc-l{margin-top:28px} html body.inr .film .tk-rc-p{margin-top:16px} html body.inr .film .tk-rc-k{margin-top:40px}
+  .tk-rc-row{position:static;display:block;transform:none!important;margin-top:10px}
+  .tk-rc-b{padding:9px 0;text-align:left} .tk-rc-b .q{display:none}
+  html body.inr .tk-rc-b p{white-space:normal}
+  html body.inr .film .tk-rc-c{margin-top:32px}
+  .tk-rc br.lb{display:none}
+}
+
+/* ================================================================== CI Turnkey, 18.11.2026 — five blocks after her frames of that day
+   (page «CI Turnkey · 1920 (з коду) · 18.11»: 637:7894, 643:8641, 644:8972 + 633:428, 644:8827, 644:8894). Her word on every one of them:
+   «зроби точно так само, як у мене на макеті»; where a title differs from the client's, hers stands (tools/site/verify.py, EXC). */
+
+/* 01 → 02 the page's thought on the cover's own photograph (637:7894). The two centre hairlines are ruled on the film's canvas, the
+   photograph is graded down in its shader; here only the type: right of the vertical line by 50, the name at 181, the thought at 230,
+   the paragraph and the button on the foot (never under the rail) */
+.film .tk-cv-i{z-index:4}
+.film .tk-cv-ik{left:calc(50% + 50 * var(--u));top:calc(181 * var(--u))}
+html body.inr .film .tk-cv-ih{left:calc(50% + 50 * var(--u));top:calc(230 * var(--u));color:#EBEBEB}
+html body.inr .film .tk-cv-ip{left:calc(50% + 50 * var(--u));right:calc(80 * var(--u) + max(170px, 295 * var(--u)));bottom:max(calc(50 * var(--u)), 58px);color:#EBEBEB}   /* her lines on a wide window; on a small one it wraps before the button */
+.film .tk-cv-ib{right:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px)}
+
+/* 03 the counts (643:8641): one pinned screen. The label on the left field, the title from the text line at 150, the lead 100 under it,
+   and 80 under that two columns of 632, 50 apart, between the same two hairlines: the four counts (92 each) and what the one in hand
+   is made of. A count not in hand stands at 26 % — her frame. */
+.tk-ct .stg{background:#000}
+.film .tk-ct-s{pointer-events:auto;box-sizing:border-box;padding-top:calc(150 * var(--u))}
+.tk-ct-h{position:relative;margin-left:calc(421 * var(--u))}
+html body.inr .tk-ct-h .lab3{position:absolute;left:calc(-371 * var(--u));top:calc(1 * var(--u));margin:0;white-space:nowrap}
+html body.inr .tk-ct-l{margin:calc(100 * var(--u)) 0 0 calc(421 * var(--u));white-space:nowrap}
+.tk-ct-g{display:grid;grid-template-columns:calc(632 * var(--u)) calc(632 * var(--u));column-gap:calc(50 * var(--u));margin:calc(80 * var(--u)) 0 0 calc(421 * var(--u))}
+.tk-ct-t{border-top:1px solid rgba(235,235,235,.3)}
+/* 16:56, her screenshot of a low window: «подивися, як неакуратно зверстана моя табличка». There the small caps stood on their 10 px
+   floor while the column kept shrinking with the frame, so «POINT OF ACCOUNTABILITY» and «CONVERSATION AT A TIME» broke in two and lay
+   on the next hairline. A line of this table never breaks, and ONE's column is as wide as its longest small caps need in whatever
+   size they are set (16.6 of their own size = her 230 of the frame); the words stand 2 in from the hairline's end, as drawn. */
+.tk-ct-r{--lab:max(10px, calc(14 * var(--u)));display:grid;grid-template-columns:minmax(0, 1fr) calc(16.6 * var(--lab));grid-template-rows:auto auto;align-content:start;height:calc(92 * var(--u));min-height:58px;box-sizing:border-box;
+  padding-top:calc(15.5 * var(--u));border-bottom:1px solid rgba(235,235,235,.3);outline:0;cursor:default}
+html body.inr .tk-ct-r p{white-space:nowrap;opacity:.26;transition:opacity .55s cubic-bezier(.22,1,.36,1)}
+html body.inr .tk-ct-r .a, html body.inr .tk-ct-r .al{padding-left:calc(2 * var(--u))}
+html body.inr .tk-ct-r.on p{opacity:1}
+html body.inr .tk-ct-r .a{grid-column:1;grid-row:1;color:#EBEBEB}
+html body.inr .tk-ct-r .b{grid-column:2;grid-row:1;color:#EBEBEB}
+html body.inr .tk-ct-r .al{grid-column:1;grid-row:2;margin-top:calc(7.5 * var(--u))}
+html body.inr .tk-ct-r .bl{grid-column:2;grid-row:2;margin-top:calc(7.5 * var(--u))}
+.tk-ct-d{position:relative;border-top:1px solid rgba(235,235,235,.3);border-bottom:1px solid rgba(235,235,235,.3)}
+.tk-ct-p{position:absolute;left:0;top:0;width:100%;height:100%;visibility:hidden;transition:visibility 0s .3s}
+.tk-ct-p.on{visibility:visible;transition:visibility 0s}
+/* the panel's number: one figure that rolls to the next (the header button's own roll, .77 s) */
+html body.inr .tk-ct-n{position:absolute;left:0;top:calc(20 * var(--u));margin:0;height:1.136em;overflow:hidden;color:#96A8BF}
+.tk-ct-n span{display:block;transform:translateY(calc(var(--i, 0) * -1.136em));transition:transform .77s cubic-bezier(.16,1,.3,1)}
+.tk-ct-n i{display:block;height:1.136em;font-style:normal}
+html body.inr .tk-ct-p .n{display:none}
+.tk-ct-c{position:absolute;left:0;right:0;bottom:calc(30 * var(--u))}
+html body.inr .tk-ct-c p{margin:0;max-width:calc(420 * var(--u))}
+/* the content comes in line by line, each a little after the one before it, and leaves at once */
+.tk-ct-i li, html body.inr .tk-ct-c > p{opacity:0;transform:translateY(calc(10 * var(--u)));transition:opacity .25s, transform .25s}
+.tk-ct-p.on .tk-ct-i li, html body.inr .tk-ct-p.on .tk-ct-c > p{opacity:1;transform:none;
+  transition:opacity .8s cubic-bezier(.16,1,.3,1) calc(.18s + var(--k, 0) * 45ms), transform 1s cubic-bezier(.16,1,.3,1) calc(.18s + var(--k, 0) * 45ms)}
+.tk-ct-i{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(3, auto);justify-content:start;column-gap:calc(30 * var(--u));row-gap:calc(6 * var(--u));
+  font-family:var(--fz);font-weight:400;font-size:var(--t-run);line-height:1.15;letter-spacing:-.05em;color:#FFFFFF}
+.tk-ct-i li{position:relative;padding-left:calc(16 * var(--u));white-space:nowrap}
+.tk-ct-i li::before{content:"";position:absolute;left:0;top:50%;width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));margin-top:calc(max(5px, calc(8 * var(--u))) / -2);background:#96A8BF}
+
+/* 07 the conditions, and the photograph that becomes the screen (644:8972 → 633:428). The list is the first state: the name and the
+   title on the left field, a hairline down the screen at 851, the rows from 852 to the right field (78 each, the condition in small
+   caps 23 in, what we do about it at 671), the closing sentence on the foot at 875, the photograph a square of 217 in the corner.
+   The second state is drawn by the film (js/inner.js, team): the square grows to the screen and the sentence stands on the crossing
+   of the two centre hairlines — its first half flush right against the vertical one, 28 over the horizontal; the rest 23 right and
+   29 under. */
+.tk-ot .stg{background:#000}
+.film .tk-ot-a{z-index:3;pointer-events:auto}
+.tk-ot-h{position:absolute;left:calc(50 * var(--u));top:calc(150 * var(--u))}
+html body.inr .tk-ot-h h2{margin-top:calc(25 * var(--u))}
+.tk-ot-v{position:absolute;left:calc(851 * var(--u));top:0;bottom:0;width:1px;background:rgba(255,255,255,.3)}
+.tk-ot-g{position:absolute;left:calc(852 * var(--u));right:calc(50 * var(--u));top:calc(167 * var(--u))}
+.tk-ot-r{display:grid;grid-template-columns:calc(671 * var(--u)) minmax(0, 1fr);align-items:center;height:calc(78 * var(--u));box-sizing:border-box}
+.tk-ot-r + .tk-ot-r{border-top:1px solid rgba(255,255,255,.18)}
+html body.inr .tk-ot-r .a{margin:0;padding-left:calc(23 * var(--u));color:#FFFFFF}
+html body.inr .tk-ot-r .b{margin:0}
+html body.inr .tk-ot-c{position:absolute;left:calc(875 * var(--u));bottom:max(calc(50 * var(--u)), 58px)}
+.tk-ot-ph{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.tk-ot-ph img{position:absolute;left:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);width:calc(217 * var(--u));height:calc(217 * var(--u));object-fit:cover;display:block;max-width:none;visibility:hidden;filter:contrast(1.05) brightness(.6)}   /* a texture: shown by the script alone, if there is no WebGL */
+.film.tk-ot .ln{z-index:5}
+.film .tk-ot-b{z-index:6}
+/* 16:59: «заголовок має мати рівну відстань до ліній знизу і збоку… по вертикальній лінії злиплось». Her frame set the title's BOX on the
+   vertical line; what the eye measures is the ink. The capitals' foot stands 4.6 inside the box's foot (a line of 52 for a face of 60),
+   so 28 under the box is 32.6 of air to the horizontal line — and the same 32.6 is given beside it: 31 to the line plus the last
+   letter's own side. The sentence under the crossing keeps the same air on its two sides (its capitals begin 4.3 under its box). */
+html body.inr .film .tk-ot-t{right:calc(50% + 31 * var(--u));bottom:calc(50% + 28 * var(--u));text-align:right;color:#FFFFFF}
+html body.inr .film .tk-ot-p{left:calc(50% + 31 * var(--u));top:calc(50% + 28 * var(--u))}
+
+/* 08 the process as a row of squares (644:8827): the name and the title centred at the head (150 / 199), the eight squares of 470 on
+   the foot, 50 apart, the first at the left field; the film carries the row to the left (js/inner.js, strip). In a square: the number
+   40 from its head, the name on 213, the sentence 339 wide with its foot 30 from the square's. Under the pointer — the frame's
+   gradient (155°: the blue at 26 %, Japanese Indigo at 62 % by 55 %, black at 70 %). */
+.tk-st .stg{background:#000}
+.tk-st-h{position:absolute;left:0;right:0;top:calc(150 * var(--u));text-align:center}
+html body.inr .tk-st-h h2{margin-top:calc(25 * var(--u));color:#EBEBEB}
+.tk-st-w{position:absolute;left:0;right:0;bottom:max(calc(50 * var(--u)), 58px);height:calc(470 * var(--u));pointer-events:auto}
+.tk-st-t{display:flex;gap:calc(50 * var(--u));width:max-content;padding:0 calc(50 * var(--u));will-change:transform}
+.tk-st-c{position:relative;flex:0 0 calc(470 * var(--u));height:calc(470 * var(--u));box-sizing:border-box;border:max(1px, calc(1.2 * var(--u))) solid rgba(235,235,235,.82);text-align:center}
+.tk-st-c::before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(155deg, rgba(150,168,191,.26) 0%, rgba(41,61,74,.62) 55%, rgba(0,0,0,.7) 100%);opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){ .tk-st-c:hover::before{opacity:1;transition-duration:.45s} }
+html body.inr .tk-st-c .n{position:absolute;left:0;right:0;top:calc(40 * var(--u));margin:0;color:#96A8BF}
+html body.inr .tk-st-c .nm{position:absolute;left:calc(65 * var(--u));right:calc(65 * var(--u));top:calc(213 * var(--u));transform:translateY(-50%);margin:0;color:#EBEBEB}
+html body.inr .tk-st-c .tx{position:absolute;left:50%;width:calc(339 * var(--u));margin:0 0 0 calc(-169.5 * var(--u));bottom:calc(30 * var(--u));text-wrap:balance}
+
+/* 09 the projects as a slider (644:8894): the title on the left field and the button on its last baseline at the right one; 105 under
+   them one row on the page's width — the project in hand in the middle (886 : 670), the one before and the one after either side
+   (447 : 278), 20 apart, on one top line; its name 20 under the large picture and its small caps 20 under the name. The columns are
+   taken from the width (the rule of 15.11: a block in the flow never has fixed-u columns). The pictures are one WebGL layer; the two
+   controls are the cards' own mark with an arrow drawn of its bars. */
+.tk-pj-h{display:flex;justify-content:space-between;align-items:flex-end;margin:0 calc(50 * var(--u))}
+.tk-pj-b{flex:0 0 auto;margin-bottom:calc(5 * var(--u))}
+.tk-pj-r{--sm:24.56%;position:relative;display:grid;grid-template-columns:var(--sm) minmax(0, 1fr) var(--sm);column-gap:calc(20 * var(--u));align-items:start;margin:calc(105 * var(--u)) calc(50 * var(--u)) 0}
+.tk-pj-r{touch-action:pan-y}
+.tk-pj-r.rv{transform:none}                                     /* the row is revealed by its own layer, not moved: its children are measured */
+.tk-pj-s{display:block;width:100%;visibility:hidden;pointer-events:none}
+.tk-pj-s.l, .tk-pj-s.r{aspect-ratio:447 / 278} .tk-pj-s.c{aspect-ratio:886 / 670}
+.tk-pj-ph{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden}
+.tk-pj-ph img{position:absolute;left:0;top:0;width:0;height:0;display:block;max-width:none;object-fit:cover;visibility:hidden}
+.tk-pj-ph.dom img.s{visibility:visible}                         /* no WebGL: the pictures themselves, set in their places by the script */
+.tk-pj-go{position:absolute;top:0;z-index:2;display:block;margin:0;padding:0;border:0;background:none;cursor:pointer}
+.tk-pj-go.l{left:0;width:var(--sm);aspect-ratio:447 / 278} .tk-pj-go.r{right:0;width:var(--sm);aspect-ratio:447 / 278}
+.tk-pj-go.c{left:calc(var(--sm) + 20 * var(--u));right:calc(var(--sm) + 20 * var(--u));bottom:0}
+.tk-pj-a{--h:max(5px, calc(8 * var(--u)));position:absolute;bottom:0;z-index:3;width:calc(48 * var(--u));height:calc(48 * var(--u));min-width:32px;min-height:32px;margin:0;padding:0;
+  border-radius:50%;box-sizing:border-box;border:1px solid rgba(255,255,255,.12);background:none;cursor:pointer;transition:border-color .5s}
+.tk-pj-a.prev{left:0;transform:scaleX(-1)} .tk-pj-a.next{right:0}
+.tk-pj-a i{position:absolute;top:50%;height:max(1px, calc(1.3 * var(--u)));background:#FFFFFF;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.tk-pj-a i:nth-child(1){left:50%;width:calc(2 * var(--h));transform:translate(-50%, -50%)}
+.tk-pj-a i:nth-child(2), .tk-pj-a i:nth-child(3){right:calc(50% - var(--h));width:calc(.9 * var(--h));transform-origin:100% 50%}
+.tk-pj-a i:nth-child(2){transform:translateY(-50%) rotate(42deg)} .tk-pj-a i:nth-child(3){transform:translateY(-50%) rotate(-42deg)}
+.tk-pj-a:focus-visible{outline:0;border-color:rgba(255,255,255,.7)}
+@media (hover:hover){
+  .tk-pj-a:hover{border-color:rgba(255,255,255,.4)}
+  .tk-pj-a:hover i:nth-child(1){transform:translate(calc(-50% + 3 * var(--u)), -50%)}
+  .tk-pj-a:hover i:nth-child(2){transform:translate(calc(3 * var(--u)), -50%) rotate(42deg)} .tk-pj-a:hover i:nth-child(3){transform:translate(calc(3 * var(--u)), -50%) rotate(-42deg)}
+}
+.tk-pj-c{position:relative;height:calc(62 * var(--u));min-height:46px;margin:calc(20 * var(--u)) calc(50 * var(--u)) 0}
+.tk-pj-cp{position:absolute;left:calc(24.56% + 20 * var(--u));top:0;display:block;text-decoration:none;color:#FFFFFF;white-space:nowrap;
+  opacity:0;visibility:hidden;transform:translateY(calc(12 * var(--u)));transition:opacity .28s, transform .28s, visibility 0s .28s}
+.tk-pj-cp.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s .5s, transform .9s cubic-bezier(.16,1,.3,1) .5s, visibility 0s .5s}
+.tk-pj-cp .nm{display:block}
+.tk-pj-cp .lc{margin-top:calc(20 * var(--u))}
+
+@media (max-aspect-ratio: 1/1){
+  /* the cover's thought: under the photograph, in the flow */
+  .film.tk-cv .tk-cv-i{order:3;display:block;min-height:0;padding:40px var(--m, 20px) 72px}
+  html body.inr .film .tk-cv-ih{margin-top:14px}
+  .film .tk-cv-ib{margin-top:26px}
+  /* the counts: read straight down — the four, and under them what each is made of */
+  .film .tk-ct-s{padding-top:72px}
+  .tk-ct-h{margin-left:0}
+  html body.inr .tk-ct-h .lab3{position:static;margin:0 0 14px;white-space:normal}
+  html body.inr .tk-ct-l{margin:24px 0 0;white-space:normal}
+  .tk-ct-g{display:block;margin:26px 0 0}
+  .tk-ct-r{height:auto;min-height:0;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);padding:16px 0}
+  html body.inr .tk-ct-r p{opacity:1;white-space:normal}
+  html body.inr .tk-ct-r .a, html body.inr .tk-ct-r .al{padding-left:0}
+  html body.inr .tk-ct-r .al, html body.inr .tk-ct-r .bl{margin-top:6px}
+  .tk-ct-d{border:0}
+  .tk-ct-p{position:relative;height:auto;visibility:visible;padding:18px 0;border-bottom:1px solid rgba(235,235,235,.3)}
+  html body.inr .tk-ct-n{display:none}
+  html body.inr .tk-ct-p .n{display:block;margin:0 0 12px;color:#96A8BF}
+  .tk-ct-c{position:static}
+  .tk-ct-i li, html body.inr .tk-ct-c > p{opacity:1;transform:none;transition:none}
+  .tk-ct-i{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);row-gap:8px;font-size:14px;letter-spacing:-.03em}
+  .tk-ct-i li{padding-left:14px;white-space:normal}
+  /* the conditions: the list, then the photograph, then its sentence */
+  .film.tk-ot .stg{display:flex;flex-direction:column}
+  .film .tk-ot-a{padding-top:72px;padding-bottom:40px}
+  .tk-ot-h{position:static} html body.inr .tk-ot-h h2{margin-top:14px}
+  .tk-ot-v{display:none}
+  .tk-ot-g{position:static;margin-top:28px}
+  .tk-ot-r{display:block;height:auto;padding:16px 0}
+  html body.inr .tk-ot-r .a{padding-left:0;margin-bottom:8px}
+  html body.inr .tk-ot-c{position:static;margin-top:28px}
+  .tk-ot-ph{position:relative;height:auto;aspect-ratio:4 / 5}
+  .tk-ot-ph img{left:0;top:0;bottom:auto;width:100%;height:100%;visibility:visible!important}
+  .tk-ot-ph .glc{display:none}
+  .film .tk-ot-b{padding-top:28px}
+  html body.inr .film .tk-ot-t{text-align:left}
+  /* the process: the same squares, moved by the finger */
+  .film .tk-st-s{padding:72px 0}
+  .tk-st-h{position:static;padding:0 var(--m, 20px)} html body.inr .tk-st-h h2{margin-top:14px}
+  .tk-st-w{position:static;height:auto;margin-top:36px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .tk-st-w::-webkit-scrollbar{display:none}
+  .tk-st-t{gap:14px;padding:0 var(--m, 20px);transform:none!important}
+  .tk-st-c{flex:0 0 76vw;height:76vw;scroll-snap-align:center}
+  html body.inr .tk-st-c .n{top:22px}
+  html body.inr .tk-st-c .nm{left:16px;right:16px;top:44%}
+  html body.inr .tk-st-c .tx{left:18px;right:18px;width:auto;margin:0;bottom:20px}
+  /* the projects: the one in hand, its caption, and the two controls beside the caption */
+  .tk-pj-h{display:block;margin:0 var(--m, 20px)} .tk-pj-b{margin:22px 0 0}
+  .tk-pj-r{grid-template-columns:minmax(0, 1fr);margin:32px var(--m, 20px) 0}
+  .tk-pj-s.l, .tk-pj-s.r, .tk-pj-go.l, .tk-pj-go.r{display:none}
+  .tk-pj-s.c{aspect-ratio:4 / 5} .tk-pj-go.c{left:0;right:0}
+  .tk-pj-a{bottom:auto;top:calc(100% + 16px);width:40px;height:40px} .tk-pj-a.prev{left:auto;right:52px}
+  .tk-pj-c{height:64px;margin:18px var(--m, 20px) 0}
+  .tk-pj-cp{left:0;white-space:normal;max-width:calc(100% - 110px)}
+}
+
+/* the Core cover with the page's thought on its photograph (18.11.2026 18:45): on phones the picture is one screen and the thought
+   stands under it in the flow, as on Turnkey */
+@media (max-aspect-ratio: 1/1){
+  .film.co-cv.has-i .stg{height:auto;overflow:visible}
+  .film.co-cv.has-i .co-cv-ph{position:relative;height:100vh;height:100svh}
+  .film.co-cv.has-i .sc:not(.tk-cv-i){height:100vh;height:100svh}
+  .film.co-cv.has-i .sc.tk-cv-i{position:relative;height:auto;display:block;padding:40px var(--m, 20px) 72px}
+}
+
+/* CI Core, «What You Receive»: the drawing becomes the room (18.11.2026 21:44 — «то, що рекомендуєш», of the one-screen version
+   that was «дуже грузний, дуже важкий»). One pinned screen, three steps, one thought to a step; seam() in js/inner.js sets what is
+   seen. The picture is the whole screen: the drawing (quiet) left of the seam, the room right of it, and the scroll walks the seam
+   from the right field to the middle and out at the left.
+   Step 1: the name at 150 on the left field and the title 25 under it, in two lines; on the foot the first paragraph, on the text
+   line's measure (421 of the 20 = 21.05 em: the 20 has a pixel floor, so its column is in em of itself).
+   Step 2: the client's two sentences on the screen's middle, 25 either side of the seam (the seam's square between them); on the
+   foot the second paragraph, where the first stood.
+   Step 3: the closing sentence in the 34, 25 right of the screen's middle, on the foot — the room's dark side. Its measure is in em
+   of the 34 (800 of it), never wider than the half it stands on. Until the script speaks, steps 2 and 3 are not shown. */
+.co-dw .stg{background:#000}
+.co-dw-ph{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:hidden}
+.co-dw-ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.co-dw-dr{opacity:.42}
+.co-dw-im{clip-path:inset(0 0 0 var(--x, 100%));filter:contrast(1.06) brightness(.6)}   /* seen only where there is no WebGL */
+.co-dw .cbl{color:#BAC7D6}                                            /* her blue on a photograph: lighter than the page's */
+.co-dw-h{position:absolute;left:calc(50 * var(--u));top:calc(150 * var(--u))}
+html body.inr .co-dw-h h2{margin-top:calc(25 * var(--u));color:#FFFFFF;white-space:nowrap}
+html body.inr .film .co-dw-l, html body.inr .film .co-dw-p{position:absolute;left:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);width:21.05em;margin:0;white-space:normal;color:#FFFFFF}
+html body.inr .film .co-dw-p{opacity:0}
+html body.inr .film .co-dw-t{position:absolute;left:0;top:50%;width:100%;height:0;margin:0;color:#FFFFFF;opacity:0}
+.co-dw-t .a, .co-dw-t .b{position:absolute;top:0;white-space:nowrap;transform:translateY(-50%)}
+.co-dw-t .a{right:calc(50% + 25 * var(--u))}
+.co-dw-t .b{left:calc(50% + 25 * var(--u))}
+.co-dw-t br{display:none}
+html body.inr .film .co-dw-c{position:absolute;left:calc(50% + 25 * var(--u));bottom:max(calc(50 * var(--u)), 58px);width:min(23.5em, calc(50vw - 75 * var(--u)));margin:0;white-space:normal;color:#FFFFFF;opacity:0}
+@media (max-aspect-ratio: 1/1){
+  /* phones: the room once, drawn on its left half and built on its right, then the three steps one under another on the text line */
+  .co-dw-ph{position:relative;height:auto;aspect-ratio:1.1}
+  .co-dw-ph .glc{display:none} .co-dw-ph.gl-on > img{visibility:visible}
+  .co-dw-dr{opacity:.7}
+  .co-dw-im{clip-path:inset(0 0 0 50%)!important;filter:contrast(1.06) brightness(.84)}
+  .co-dw-ph::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.85)}
+  .film .co-dw-s{padding-top:40px}
+  .co-dw-h, html body.inr .film .co-dw-l, html body.inr .film .co-dw-p, html body.inr .film .co-dw-t, html body.inr .film .co-dw-c{position:static;width:auto;height:auto;opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important}
+  html body.inr .co-dw-h h2{margin-top:14px;white-space:normal}
+  html body.inr .film .co-dw-l{margin-top:28px} html body.inr .film .co-dw-p{margin-top:16px} html body.inr .film .co-dw-t{margin-top:32px}
+  /* on a phone the closing sentence is running text again: two groups of the 34 one under another would be the weight she sent back */
+  html body.inr .film .co-dw-c{margin-top:16px;font-family:var(--fz)!important;font-size:14px!important;line-height:1.15!important;letter-spacing:-.03em!important}
+  .co-dw-t .a, .co-dw-t .b{position:static;white-space:normal;transform:none!important} .co-dw-t br{display:inline}
+}
+.ivq .iv-k{left:calc(50 * var(--u));top:calc(158 * var(--u))}
+html body.inr .ivq-h{position:absolute;left:calc(600 * var(--u));top:calc(150 * var(--u));margin:0}
+.ivq-f{position:absolute;left:calc(600 * var(--u));bottom:max(calc(50 * var(--u)), 58px)}
+html body.inr .ivq-f .iv-p{margin-top:0;white-space:nowrap}
+html body.inr .ivq-f .iv-p + .iv-p{margin-top:calc(38 * var(--u))}
+.ivq-ph{position:absolute;right:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);width:calc(427 * var(--u));height:calc(427 * var(--u));overflow:hidden;
+  clip-path:inset(100% 0 0 0);transition:clip-path 1.5s cubic-bezier(.16,1,.3,1)}
+.ivq-ph.rv{opacity:1;transform:none} .ivq-ph.in{clip-path:inset(0 0 0 0)}
+.ivq-ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:62% 42%;display:block;max-width:none;filter:contrast(1.06) brightness(.86)}
+@media (max-aspect-ratio: 1/1), (max-width: 900px){
+  .iv.ivq{height:auto;overflow:visible;padding:72px var(--m, 20px) 0}
+  .ivq .iv-k{position:static} html body.inr .ivq-h{position:static}
+  .ivq-f{position:static;margin-top:28px} html body.inr .ivq-f .iv-p{white-space:normal} html body.inr .ivq-f .iv-p + .iv-p{margin-top:20px}
+  .ivq-ph{position:relative;right:auto;bottom:auto;width:100%;height:auto;aspect-ratio:1;margin-top:36px}
+}
+
+/* A film of words on one photograph (18.11.2026 22:07, CI Curated and CI Wellness — «вони дуже грузні… думав метафорами»). One pinned
+   screen, three steps, one thought to a step; words() in js/inner.js sets what is seen, and the photograph (one WebGL layer) does what
+   the words say: a light that rests on a piece for each word, or a day that passes through the room.
+   Step 1: the name at 150 on the left field and the title 25 under it; the first paragraphs on the foot, on the text line's measure
+   (421 of the 20 = 21.05 em — the 20 has a pixel floor, so its column is in em of itself).
+   Step 2: the words, one at a time, in the 60 exactly where the title stood; the second paragraphs on the foot.
+   Step 3: the closing sentence alone, centred on the screen's middle. Until the script speaks, steps 2 and 3 are not shown. */
+.tk-wd .stg{background:#000}
+.tk-wd-ph{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:hidden}
+.tk-wd-ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none;filter:contrast(1.05) brightness(.46)}
+.tk-wd .cbl{color:#BAC7D6}                                            /* her blue on a photograph: lighter than the page's */
+.tk-wd-h{position:absolute;left:calc(50 * var(--u));top:calc(150 * var(--u))}
+html body.inr .tk-wd-h h2{margin-top:calc(25 * var(--u));color:#FFFFFF}
+.film .tk-wd-f1, .film .tk-wd-f2, .film .tk-wd-f3{position:absolute;left:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);width:21.05em}
+html body.inr .tk-wd-s .t20s p{margin:0;max-width:none;color:#FFFFFF} html body.inr .tk-wd-s .t20s p + p{margin-top:.8em}
+.film .tk-wd-f2, .film .tk-wd-f3{opacity:0}
+html body.inr .film .tk-wd-i{position:absolute;left:calc(50 * var(--u));top:calc(175 * var(--u) + 1.2 * var(--t-run));margin:0;color:#FFFFFF;opacity:0}
+html body.inr .film .tk-wd-i.sm{width:24em;line-height:1.12!important}   /* a statement in the 34 instead of a word */
+html body.inr .film .tk-wd-c{position:absolute;left:0;top:50%;width:100%;margin:0;text-align:center;color:#FFFFFF;opacity:0}
+.tk-wd-c > span{display:block;transform:translateY(-50%)}
+@media (max-aspect-ratio: 1/1){
+  /* phones: the photograph, then the three steps one under another on the text line — the words as a column; nothing is hidden */
+  .tk-wd-ph{position:relative;height:auto;aspect-ratio:3 / 2}
+  .tk-wd-ph img{filter:contrast(1.05) brightness(.84)} .tk-wd-ph .glc{display:none} .tk-wd-ph.gl-on > img{visibility:visible}
+  .film .tk-wd-s{padding-top:40px}
+  .tk-wd-h, .film .tk-wd-f1, .film .tk-wd-f2, .film .tk-wd-f3, html body.inr .film .tk-wd-i, html body.inr .film .tk-wd-c{position:static;width:auto;height:auto;text-align:left;opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important}
+  html body.inr .tk-wd-h h2{margin-top:14px}
+  .film .tk-wd-f1{margin-top:28px} .tk-wd-w{margin-top:36px} .film .tk-wd-f2{margin-top:24px} html body.inr .film .tk-wd-c{margin-top:40px} .film .tk-wd-f3{margin-top:20px}
+  .tk-wd-c > span{transform:none}
+}
+
+/* a film of states (CI Wellness, the features): the names as an index in the 34 where the title stood — the one in hand bright, the
+   others quiet — and its paragraphs 25 right of the screen's middle, on the foot; a feature's own name in the light blue */
+.tk-wd-x{position:absolute;left:calc(50 * var(--u));top:calc(150 * var(--u));margin:0;padding:0;list-style:none;opacity:0}
+html body.inr .tk-wd-x li{margin:0;color:#FFFFFF;opacity:.3;transition:opacity .45s} html body.inr .tk-wd-x li + li{margin-top:calc(15 * var(--u))}
+html body.inr .tk-wd-x li.on{opacity:1}
+html body.inr .film .tk-wd-i.st{left:calc(50% + 25 * var(--u));top:auto;bottom:max(calc(50 * var(--u)), 58px);width:min(26em, calc(50vw - 75 * var(--u)))}
+.tk-wd-i.st .nm{color:#BAC7D6} .tk-wd-i.st .nm0{display:none}
+/* the section's closing sentence under the lead of the grid's panel (CI Wellness) */
+.tk-df-tl{display:block;margin-top:.7em;font-weight:400}
+/* the thought of a page as its own black screen: the button on the left field's foot */
+.ivq-b{position:absolute;left:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px)}
+/* CI Wellness, the process: the site's rows that open; the client's two-line lead on the text line over them */
+html body.inr .wl-pr-l{margin:calc(50 * var(--u)) calc(50 * var(--u)) calc(100 * var(--u)) calc(421 * var(--u));max-width:none}
+@media (max-aspect-ratio: 1/1){
+  .tk-wd-x{display:none}
+  html body.inr .film .tk-wd-i.st{position:static;width:auto;margin-top:26px} html body.inr .tk-wd-i.st .nm0{display:block;margin:0 0 10px}
+  .ivq-b{position:static;margin-top:26px}
+  html body.inr .wl-pr-l{margin:24px var(--m, 20px) 36px}
+  html body.inr .wl-pr .qa .ain{display:block!important} html body.inr .wl-pr .qa .ain > div{width:auto!important;max-width:none!important} html body.inr .wl-pr .qa .ain > div + div{margin-top:12px}
+}
+
+/* CI Wellness, the features — her reference of 18.11.2026 23:03 (santalarch.com/#services), made as the reference is made (23:15:
+   «зроби точно як на референсі»). A black screen ruled at the middle and at three quarters of its width and at half its height (the
+   film's canvas). The names are one row of columns a quarter of the screen wide, 50 between them, standing 32 over the horizontal
+   line; the row is there twice — .a quiet over the whole screen, .b bright but clipped to the WINDOW between the two vertical lines —
+   and feat() in js/inner.js moves both together. Under the line, in the same window, the photographs travel with their names (one
+   WebGL layer). Upper left: the block's name and title. Left field's foot: the client's two opening sentences and, 40 under them, the
+   description of the name in the window — its words come up one after another (23:15: «дай між ними нормальну відстань, там 40, і
+   прибий їх донизу екрана»); the box is as tall as the longest description, so the sentences do not move. Right field's foot: the
+   name in the window and the count. */
+.wl-fx .stg{background:#000}
+.wl-fx-h{position:absolute;left:calc(50 * var(--u));top:calc(150 * var(--u))}
+html body.inr .wl-fx-h h2{margin-top:calc(25 * var(--u));color:#FFFFFF}
+.wl-fx-t{position:absolute;left:0;top:0;width:100%;height:50%;pointer-events:none}
+.wl-fx-t.a{opacity:.14}
+.wl-fx-t.b{clip-path:inset(0 25% 0 calc(50% + 1px))}
+.wl-fx-row{position:absolute;left:50%;bottom:calc(32 * var(--u));display:flex;align-items:flex-end;column-gap:calc(50 * var(--u));will-change:transform}
+html body.inr .wl-fx-nm{flex:none;width:25vw;margin:0;color:#FFFFFF;white-space:normal;box-sizing:border-box;padding-right:calc(60 * var(--u))}
+.wl-fx-ph{position:absolute;left:50%;top:50%;width:25%;bottom:0;overflow:hidden;background:#000}
+.wl-fx-ph img{position:absolute;left:calc(50 * var(--u));top:0;width:calc(100% - 50 * var(--u));height:100%;object-fit:cover;display:block;max-width:none;opacity:0;transition:opacity .6s;filter:contrast(1.06) brightness(.9)}
+.wl-fx-ph img.on{opacity:1}
+.wl-fx-l{position:absolute;left:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);display:flex;flex-direction:column}
+.film .wl-fx-n{width:21.05em}
+html body.inr .wl-fx-s .t20s p{margin:0;max-width:none;color:#FFFFFF} html body.inr .wl-fx-s .t20s p + p{margin-top:.8em}
+.wl-fx-d{display:grid;margin-top:calc(40 * var(--u))}
+.film .wl-fx-i{grid-area:1 / 1;width:21.05em;visibility:hidden;transition:visibility 0s .3s}
+.film .wl-fx-i.on{visibility:visible;transition:visibility 0s}
+.wl-fx-i .w{display:inline-block;opacity:0;transform:translate3d(0,.55em,0);transition:opacity .28s, transform .28s}
+.wl-fx-i.on .w{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(120ms + var(--i) * 16ms)}
+.wl-fx-i .nm{color:#96A8BF} .wl-fx-i .nm0{display:none}
+html body.inr .wl-fx-c{position:absolute;right:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);margin:0;display:flex;align-items:center;color:#FFFFFF}
+.wl-fx-c .n{margin-right:calc(40 * var(--u))}
+.wl-fx-c i{display:block;width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));margin:0 calc(10 * var(--u));background:#96A8BF}
+@media (max-aspect-ratio: 1/1){
+  /* phones: the title, the two sentences, one photograph, then every name with what it holds, one under another */
+  .film .wl-fx-s{padding-top:72px}
+  .wl-fx-h, .wl-fx-l, .film .wl-fx-n, .wl-fx-d, .film .wl-fx-i{position:static;display:block;width:auto;visibility:visible}
+  html body.inr .wl-fx-h h2{margin-top:14px} .wl-fx-l{margin-top:28px} .wl-fx-d{margin-top:0}
+  .wl-fx-t, html body.inr .wl-fx-c, .wl-fx-ph{display:none}
+  .wl-fx-i .w{opacity:1;transform:none}
+  .film .wl-fx-i{margin-top:28px} html body.inr .wl-fx-i .nm0{display:block;margin:0 0 10px}
+}
+
+/* Broker Program — «Естафета» (the journey as one line through three lanes) and «Одна точка» (ten names, ten lines to one point).
+   19.11.2026 07:53. The geometry is the screen's, so relay() and point() in js/inner.js place the type; here only how it looks. */
+.br-rl .stg, .br-pt .stg{background:#000}
+.br-rl-h, .br-pt-h{position:absolute;left:calc(50 * var(--u));top:calc(150 * var(--u))}
+html body.inr .br-rl-h h2, html body.inr .br-pt-h h2{margin-top:calc(25 * var(--u));color:#FFFFFF}
+html body.inr .film .br-rl-l{position:absolute;margin:0;color:#FFFFFF;white-space:nowrap;opacity:0;transition:opacity .4s}
+.br-rl-st{position:absolute;opacity:0}
+html body.inr .film .br-rl-st .n{position:absolute;left:0;top:0;margin:0;color:#FFFFFF;white-space:nowrap;transform:translateX(-50%)}
+html body.inr .film .br-rl-st .d{position:absolute;left:calc(-100 * var(--u));top:calc(82 * var(--u));width:15.5em;margin:0;color:#FFFFFF;white-space:normal;opacity:0;transform:translate3d(0,.5em,0);transition:opacity .35s, transform .5s}
+/* the last stage stands near the right field: its sentence keeps to the left of it, so nothing runs off the screen or into the rail */
+html body.inr .film .br-rl-st:last-of-type .d{left:auto;right:calc(-140 * var(--u))}
+html body.inr .film .br-rl-st.on .d{opacity:1;transform:none;transition:opacity .6s .15s, transform .8s cubic-bezier(.16,1,.3,1) .15s}
+html body.inr .film .br-pt-n{position:absolute;margin:0;color:#FFFFFF;white-space:nowrap;opacity:0}
+html body.inr .film .br-pt-c{position:absolute;left:0;width:100%;margin:0;text-align:center;color:#FFFFFF;opacity:0}
+html body.inr .film .br-pt-p{position:absolute;left:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);width:21.05em;margin:0;color:#FFFFFF;white-space:normal;opacity:0}
+@media (max-aspect-ratio: 1/1){
+  /* phones: the title, then the stages (who leads, the name, the sentence) one under another; the ten names as a column, the sentence, the paragraph */
+  .film .br-rl-s, .film .br-pt-s{padding-top:72px}
+  .br-rl-h, .br-pt-h, .br-rl-st, html body.inr .film .br-rl-st .n, html body.inr .film .br-rl-st .d, html body.inr .film .br-pt-n, html body.inr .film .br-pt-c, html body.inr .film .br-pt-p{position:static;width:auto;opacity:1!important;transform:none!important;text-align:left}
+  html body.inr .br-rl-h h2, html body.inr .br-pt-h h2{margin-top:14px}
+  html body.inr .film .br-rl-l{display:none}
+  .br-rl-st{margin-top:30px} .br-rl-st::before{content:attr(data-who);display:block;margin:0 0 8px;font-family:var(--fz);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#96A8BF}
+  html body.inr .film .br-rl-st .d{margin-top:8px}
+  .br-pt-ns{margin-top:30px} html body.inr .film .br-pt-n + .br-pt-n{margin-top:8px} html body.inr .film .br-pt-c{margin-top:36px;color:#96A8BF} html body.inr .film .br-pt-p{margin-top:16px}
+}
+
+/* 19.11.2026 08:15 — photographs in the two black screens of the Broker Program. The relay: a band of one photograph under the lanes,
+   from 110 over the first lane to 130 under the last (uncovered by relay() as far as the line has walked). The one point: a window
+   420 × 520 on the point, which opens out of it. */
+.br-rl-ph{position:absolute;left:0;width:100%;top:calc(50% - 130 * var(--u));height:calc(560 * var(--u));z-index:1;overflow:hidden;background:#000}
+.br-pt-ph{position:absolute;left:calc(50% - 210 * var(--u));top:calc(50% - 250 * var(--u));width:calc(420 * var(--u));height:calc(520 * var(--u));z-index:1;overflow:hidden;background:#000}
+.br-rl-ph img, .br-pt-ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none}
+.br-rl-ph img{filter:brightness(.4)} .br-pt-ph img{opacity:0}
+@media (max-aspect-ratio: 1/1){
+  .br-rl-ph, .br-pt-ph{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:3 / 2}
+  .br-rl-ph .glc, .br-pt-ph .glc{display:none} .br-rl-ph.gl-on > img, .br-pt-ph.gl-on > img, .br-rl-ph img, .br-pt-ph img{visibility:visible;opacity:1!important;filter:brightness(.86)}
+}
+
+/* ================================================================== Partnerships, built to the storyboard (19.11.2026 09:02)
+   «Ну, давай, збирай, подивимося, як воно працює все». Six films (pp_*() in build.py, pp*() in js/inner.js). The circle is on the
+   page once (08:38: «якось занадто багато кружечків»); everything else is ruled in straight lines. Shared: the head at the left
+   field (.pp-h; .pp-hh is the part a film takes away), paragraphs on the foot in columns of the text line (.pp-f), a closing
+   sentence alone on the screen's middle in the 60, sentence case, two inks (.pp-c), a partner's name as type (.pp-n). */
+.pp .stg{background:#000}
+.pp .cbl{color:#BAC7D6}                                                   /* her blue on a photograph: lighter than the page's */
+.pp-h{position:absolute;left:calc(50 * var(--u));top:calc(150 * var(--u))}
+html body.inr .pp-h h2{margin-top:calc(25 * var(--u));color:#FFFFFF}
+html body.inr .pp-h .pp-sub{margin-top:calc(25 * var(--u));color:#BAC7D6}
+.film .pp-f{position:absolute;left:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);display:flex;gap:calc(50 * var(--u))}
+html body.inr .pp .t20s p{margin:0;width:21.05em;max-width:none;color:#FFFFFF}
+.film .pp-f.col{display:block;width:21.05em} html body.inr .pp .pp-f.col p + p{margin-top:.8em}
+html body.inr .film .pp-c{position:absolute;left:0;top:50%;width:100%;margin:0;text-align:center;color:#FFFFFF;opacity:0}
+.pp-c > span{display:block;transform:translateY(-50%)}
+html body.inr .pp-n{font-family:var(--fx);font-weight:400;font-size:max(34px, calc(100 * var(--u)));line-height:.86;letter-spacing:-.025em;text-transform:none;margin:0;padding:0;color:#FFFFFF;white-space:nowrap}
+.pp-pa-ph, .pp-nm-ph, .pp-qt-ph, .pp-wd-ph{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:hidden;background:#000}
+.pp-pa-ph img, .pp-nm-ph img, .pp-qt-ph img, .pp-wd-ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;max-width:none;filter:contrast(1.05) brightness(.46)}
+.pp-nm-ph img + img, .pp-qt-ph img, .pp-wd-ph img{opacity:0}
+.pp-qt-ph img{width:50%;height:50%;filter:contrast(1.05) brightness(.6)} .pp-qt-ph img:nth-child(1){left:50%} .pp-qt-ph img:nth-child(2){left:50%;top:50%} .pp-qt-ph img:nth-child(3){top:50%}   /* each in its quarter (what the WebGL layer draws; this is what stands without it) */              /* drawn by the WebGL layer only: a part of the picture, never the whole of it at once */
+/* six parts: the second head waits; a benefit stands in the lower left corner of its part (placed by ppParts()) */
+.pp-h.b{opacity:0}
+/* a title that changes (21.11.2026, pp_rot): the line that stays, and under it a window one phrase high in which the phrases follow one another with the scroll */
+.pp-rot-a{display:block}
+.pp-rot-w{display:grid;overflow:hidden}
+.pp-rot-w > span{grid-area:1 / 1;white-space:nowrap;will-change:transform}
+.pp-rot-w > span + span{transform:translateY(101%)}
+html body.inr .film .pp-pa-ca{position:absolute;left:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);margin:0;color:#FFFFFF;opacity:0;line-height:1.02!important;white-space:nowrap}
+html body.inr .film .pp-pa-t{margin:0;padding:0;list-style:none}
+html body.inr .film .pp-pa-t li{position:absolute;margin:0;width:21.05em;max-width:calc(33.333vw - 75 * var(--u));color:#FFFFFF;opacity:0}
+/* the quarters: a sentence in the corner of its quarter by the crossing, 50 from both lines */
+html body.inr .film .pp-qt-l, html body.inr .film .pp-qt-p{position:absolute;left:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);width:21.05em;margin:0;color:#FFFFFF;opacity:0}
+html body.inr .film .pp-qt-i{position:absolute;margin:0;width:17em;color:#FFFFFF;opacity:0;line-height:1.02!important}
+.pp-qt-i .w0{display:block}
+.pp-qt-i[data-q="0"]{left:calc(50% + 50 * var(--u));bottom:calc(50% + 50 * var(--u))}
+.pp-qt-i[data-q="1"]{left:calc(50% + 50 * var(--u));top:calc(50% + 50 * var(--u))}
+.pp-qt-i[data-q="2"]{right:calc(50% + 50 * var(--u));top:calc(50% + 50 * var(--u));text-align:right}
+.pp-qt-i[data-q="3"]{right:calc(50% + 50 * var(--u));bottom:calc(50% + 50 * var(--u));text-align:right}
+/* 21.11.2026: the closing sentence of the quarters is a .pp-c now — alone on the crossing, in the title's capitals (60 / 52: the hairline runs between its two lines) */
+/* partners on a full-screen photograph: the name where the title stood, its paragraphs on the foot */
+.pp-nm-i, .pp-wd-i{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0}
+html body.inr .film .pp-nm-i .pp-n{position:absolute;left:calc(50 * var(--u));top:calc(175 * var(--u) + 1.2 * var(--t-run))}
+html body.inr .film .pp-nm-ic{position:absolute;left:calc(50 * var(--u));top:calc(175 * var(--u) + 1.2 * var(--t-run));width:27em;margin:0;color:#FFFFFF;opacity:0;line-height:1.06!important}
+.pp-nm-ic span{display:block} .pp-nm-ic span + span{margin-top:.55em}
+.pp-nm-b{position:absolute;right:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);opacity:0;pointer-events:auto}
+/* the vendors' triptych (21.11.2026): three photographs across the screen in their own light, and ONE black band under them that holds all the type — the block's name, 25 under it the title or
+   the partner's name, the paragraphs from the text line right of the middle. The band is 330 of the frame (never lower than 250 px: the rail lies on its foot). */
+.pp-tr-ph{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:hidden;background:#000}
+.pp-tr-ph img{position:absolute;top:0;width:33.34%;height:calc(100% - max(calc(330 * var(--u)), 250px));object-fit:cover;display:block;max-width:none;opacity:0}
+.pp-tr-ph img:nth-child(2){left:33.33%} .pp-tr-ph img:nth-child(3){left:66.66%}
+.pp-tb{position:absolute;left:0;right:0;bottom:0;height:max(calc(330 * var(--u)), 250px);background:#000;will-change:transform}
+html body.inr .pp-tb > .tk-cv-k{position:absolute;left:calc(50 * var(--u));top:calc(40 * var(--u));margin:0}
+.pp-tb-i{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0}
+html body.inr .pp-tb-i h2, html body.inr .film .pp-tb-i .pp-n, html body.inr .film .pp-tb-c{position:absolute;left:calc(50 * var(--u));top:calc(65 * var(--u) + 1.2 * var(--t-run));margin:0;color:#FFFFFF}
+html body.inr .film .pp-tb-i .pp-n{font-size:max(30px, calc(80 * var(--u)))}
+html body.inr .film .pp-tb-c{opacity:0}
+/* the paragraphs begin 50 right of the middle — or 83 clear of the title's widest line (937 wide from the field), whichever is further: the title never runs into them */
+.film .pp-tb-p{position:absolute;left:max(calc(50% + 50 * var(--u)), calc(1070 * var(--u)));top:calc(40 * var(--u))} html body.inr .pp .pp-tb-p p{width:27em}
+.film .pp-tb-p.two{display:flex;gap:calc(50 * var(--u))} html body.inr .pp .pp-tb-p.two p{width:calc(375 * var(--u));min-width:16em}
+/* the quarters: the block's name over its closing sentence on the crossing (out of the flow: the sentence stays centred on the horizontal line) */
+.pp-c > span{position:relative}
+html body.inr .pp-c .pp-ck{position:absolute;left:0;right:0;bottom:calc(100% + 30 * var(--u));font-style:normal;text-align:center;display:block}
+/* the photograph that grows wider: the name on the black at 420 of the frame, its line under it, the paragraphs on the foot — all inside the narrowest black field (a third of the screen) */
+html body.inr .film .pp-wd-i .pp-n{position:absolute;left:calc(50 * var(--u));top:calc(50% - 120 * var(--u));font-size:max(30px, calc(80 * var(--u)))}
+html body.inr .film .pp-wd-i .pp-st{position:absolute;left:calc(50 * var(--u));top:calc(50% - 10 * var(--u));width:16em;max-width:calc(33.333vw - 100 * var(--u));margin:0;color:#96A8BF;line-height:1.02!important}
+/* five samples: the row of squares from 50 to 50, each 332, 40 over the screen's middle (on a low wide window the closing line on the foot needs the room under their names); the WebGL layer lies exactly over the squares */
+.pp-sm-g{position:absolute;left:calc(50 * var(--u));right:calc(50 * var(--u));top:calc(50% - 40 * var(--u));height:calc(332 * var(--u));z-index:1}
+html body.inr .film .pp-sm-r{position:absolute;left:calc(50 * var(--u));right:calc(50 * var(--u));top:calc(50% - 40 * var(--u));margin:0;padding:0;list-style:none;display:flex;justify-content:space-between}
+html body.inr .pp-sm-r li{width:calc(332 * var(--u));margin:0;padding:0}
+.pp-sm-r img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;max-width:none;opacity:0}
+html body.inr .pp-sm-r li p{margin:calc(20 * var(--u)) 0 0;color:#FFFFFF;opacity:0}
+html body.inr .film .pp-sm-l{position:absolute;left:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);width:21.05em;margin:0;color:#FFFFFF;opacity:0}
+html body.inr .film .pp-sm-c{position:absolute;left:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);margin:0;color:#FFFFFF;opacity:0;line-height:1.02!important;white-space:nowrap}
+/* shared vision as plates (21.11.2026 12:05): her squares of CI Turnkey's process (.tk-st-*), a name alone in the middle of each; the plate in hand and the closing plate keep the frame's gradient */
+.tk-st-c.on::before, .tk-st-c.cls::before{opacity:1}
+html body.inr .tk-st-c.ns .nm{top:50%} html body.inr .tk-st-c.cls .nm{left:calc(50 * var(--u));right:calc(50 * var(--u));color:#FFFFFF;white-space:normal!important;text-wrap:balance} .tk-st-c.cls .nm span{display:block}
+html body.inr .tk-st-h .pp-pl-l{margin:calc(25 * var(--u)) auto 0;width:21.05em;max-width:calc(100% - 40px);color:#FFFFFF;text-wrap:balance}
+/* shared vision as a track (21.11.2026 12:00): one horizontal axis 100 under the screen's middle; photographs 600 x 460 on it, each name 40 before its photograph, 140 between pairs;
+   a hairline 375 under the middle with the square; the lead on the foot. The places along the axis are set by ppTrack(). */
+.pp-tk-g{position:absolute;left:0;right:0;top:calc(50% - 130 * var(--u));height:calc(460 * var(--u));z-index:1}
+.pp-tk-r{margin:0;padding:0;list-style:none} .pp-tk-r li{display:contents} .pp-tk-r img{display:none}
+html body.inr .film .pp-tk-r p, html body.inr .film .pp-tk-c{position:absolute;left:0;top:calc(50% + 100 * var(--u));margin:0;color:#FFFFFF;white-space:nowrap;opacity:0;will-change:transform}
+.pp-tk-c span{display:block}
+html body.inr .film .pp-tk-l{position:absolute;left:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);width:21.05em;margin:0;color:#FFFFFF;opacity:0}
+/* shared vision as a table (21.11.2026): five rows between hairlines, 540 high in all, from 120 over the screen's middle; the names at the left field in the row capitals (26), the bands
+   of material from the screen's middle to the right field; the lead (and at the end the closing sentence) at the head of the right column, level with the title's first line */
+.pp-sv-g{position:absolute;left:50%;right:calc(50 * var(--u));top:calc(50% - 120 * var(--u));height:calc(540 * var(--u));z-index:1}
+.pp-sv-r{position:absolute;left:calc(50 * var(--u));right:calc(50 * var(--u));top:calc(50% - 120 * var(--u));height:calc(540 * var(--u));margin:0;padding:0;list-style:none}
+html body.inr .film .pp-sv-r li{position:absolute;left:0;top:0;margin:0;padding:calc(18 * var(--u)) 0 0;font-family:var(--fx);font-weight:400;font-size:max(15px, calc(26 * var(--u)));line-height:1;letter-spacing:-.077em;text-transform:uppercase;color:#FFFFFF;white-space:nowrap;opacity:0;will-change:transform}
+.pp-sv-r img{display:none}
+/* the reading text stands at two thirds of the width: the title's middle line (1160 wide) runs past the screen's middle */
+html body.inr .film .pp-sv-l, html body.inr .film .pp-sv-c{position:absolute;left:66.667%;top:calc(175 * var(--u) + 1.2 * var(--t-run));width:21.05em;margin:0;color:#FFFFFF;opacity:0}
+.pp-sv-c span{display:block}
+/* the one circle (third build, 21.11.2026 11:22): THE RING IN THE SCREEN'S CENTRE (radius 300, the round photograph 330, the numbers in the middle of the band between them).
+   The title stands on the ring's axis either side of it — two lines of the 60 set against the ring, 50 from it; the block's name 25 over its first half. One window of reading
+   text (the 20, centred) 40 under the ring. */
+/* the round window is drawn in a layer the size of the screen (21.11 12:17): at the end it opens to the whole screen onto the closing block's photograph, and that block — pulled up
+   under the film's last screen and held there for 60 % of a screen — is uncovered in its place (.pp-rg-done) */
+.pp-rg-ph{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1}
+.pp-rg-ph img{position:absolute;left:0;top:0;width:1px;height:1px;display:block;max-width:none;opacity:0}
+@media not all and (max-aspect-ratio: 1/1){
+  .pp-rg{position:relative;z-index:2;pointer-events:none} .pp-rg.pp-rg-done .stg{opacity:0}   /* nothing in this film is pressed; the closing block under it must be */
+  .pp-rg + .fin{position:sticky;top:0;z-index:1;margin-top:-100vh} .pp-hold{height:60vh}   /* a sticky block gets no room from its own margin: the room is the block after it */
+}
+.pp-rg-a{position:absolute;right:calc(50% + 350 * var(--u));top:50%;text-align:right;opacity:0}
+html body.inr .pp-rg-a .tk-cv-k{position:absolute;right:0;bottom:calc(.867em * 2 + 25 * var(--u));margin:0;white-space:nowrap}
+html body.inr .pp-rg-a .tk-cv-k{bottom:auto;top:calc(-.867 * max(24px, 60 * var(--u)) - 25 * var(--u) - 1.2em)}
+html body.inr .film .pp-rg-h, html body.inr .film .pp-rg-b{margin:0;color:#FFFFFF;white-space:nowrap}
+html body.inr .film .pp-rg-b{position:absolute;left:calc(50% + 350 * var(--u));top:50%;text-align:left;color:#96A8BF;opacity:0}
+.pp-rg-rw{position:relative;display:block;height:1.76em;margin-top:-.88em;clip-path:inset(0 -100vw)}   /* cut above and below only: a later line may be wider than the first */
+.pp-rg-rw > span{display:flex;flex-direction:column;justify-content:center;height:100%;white-space:nowrap!important;will-change:transform} .pp-rg-rw > span + span{position:absolute;left:0;right:0;top:0;transform:translateY(100%)}
+.pp-rg-w{position:absolute;left:calc(50% - 300 * var(--u));width:calc(600 * var(--u));top:calc(50% + 340 * var(--u));height:2.5em;font-size:var(--t-run);overflow:hidden;text-align:center;opacity:0}
+html body.inr .film .pp-rg-w > p{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#FFFFFF;text-wrap:balance;will-change:transform}
+html body.inr .film .pp-rg-w > p + p{transform:translateY(100%)} .pp-rg-w > p span{display:block}
+html body.inr .film .pp-rg-id, html body.inr .film .pp-rg-of{position:absolute;top:calc(50% - .6em);height:1.2em;width:calc(80 * var(--u));margin:0;overflow:hidden;text-align:center;font-family:var(--fx);font-weight:400;font-size:max(11px, calc(16 * var(--u)));line-height:1.2;letter-spacing:0;color:#EBEBEB;white-space:nowrap;opacity:0}
+html body.inr .film .pp-rg-id{left:calc(50% - 272.5 * var(--u))} html body.inr .film .pp-rg-of{left:calc(50% + 192.5 * var(--u))}
+.pp-rg-id span{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform} .pp-rg-id span + span{transform:translateY(100%)}
+@media (max-aspect-ratio: 1/1){
+  /* phones: each block in the flow — its photograph, then its text in the client's order */
+  .pp-pa-ph, .pp-nm-ph, .pp-wd-ph{position:relative;height:auto;aspect-ratio:3 / 2}
+  .pp-pa-ph img, .pp-nm-ph img, .pp-wd-ph img{opacity:1;filter:contrast(1.05) brightness(.84)} .pp-nm-ph img + img{display:none}
+  .pp .glc, .pp-sm-g{display:none} .pp .gl-on > img{visibility:visible}
+  .pp-qt-ph{position:relative;height:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:none}
+  .pp-qt-ph img{position:static;opacity:1!important;width:100%;height:auto;aspect-ratio:1;filter:contrast(1.05) brightness(.84)}
+  .film .pp-s{padding-top:40px} .film.pp-sm .pp-s{padding-top:96px}
+  .pp-h, .film .pp-f, html body.inr .film .pp-c, html body.inr .film .pp-pa-ca, html body.inr .film .pp-pa-t li, html body.inr .film .pp-qt-l, html body.inr .film .pp-qt-p, html body.inr .film .pp-qt-i, html body.inr .film .pp-qt-c,
+  .pp-nm-i, .pp-wd-i, html body.inr .film .pp-nm-i .pp-n, html body.inr .film .pp-nm-ic, .pp-nm-b, html body.inr .film .pp-wd-i .pp-n, html body.inr .film .pp-wd-i .pp-st, html body.inr .film .pp-sm-r,
+  html body.inr .film .pp-sm-l, html body.inr .film .pp-sm-c, html body.inr .film .pp-tk-r p, html body.inr .film .pp-tk-c, html body.inr .film .pp-tk-l, html body.inr .film .pp-rg-w > p, html body.inr .film .pp-sv-l, html body.inr .film .pp-sv-c, html body.inr .film .pp-sv-r li{
+    position:static;width:auto;max-width:none;height:auto;text-align:left;white-space:normal;opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important}
+  html body.inr .pp-h h2{margin-top:14px} html body.inr .pp-h .pp-sub{margin-top:14px}
+  .pp-tr-ph{position:relative;height:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px} .pp-tr-ph img, .pp-tr-ph img:nth-child(n){position:static;width:100%;height:auto;aspect-ratio:3 / 4;opacity:1!important}
+  .pp-tb{position:static;height:auto;background:none;transform:none!important}
+  html body.inr .pp-tb > .tk-cv-k, .pp-tb-i, html body.inr .pp-tb-i h2, html body.inr .film .pp-tb-i .pp-n, html body.inr .film .pp-tb-c, .film .pp-tb-p{position:static;width:auto;height:auto;opacity:1!important;transform:none!important;visibility:visible!important}
+  html body.inr .pp-tb-i h2{margin-top:14px} .film .pp-tb-p, .film .pp-tb-p.two{display:block;margin-top:22px} html body.inr .pp .pp-tb-p p, html body.inr .pp .pp-tb-p.two p{width:auto;min-width:0}
+  .pp-tb-i + .pp-tb-i{margin-top:48px} html body.inr .film .pp-tb-c{margin-top:44px;white-space:normal}
+  html body.inr .pp-c .pp-ck{display:none}   /* in the flow the block's name already stands over its title */
+  .pp-rot .vh{position:static!important;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal} .pp-rot-a, .pp-rot-w{display:none}   /* phones: the client's whole heading, plainly */
+  .pp-h.b{margin-top:56px}
+  .film .pp-f, .film .pp-f.col{display:block;width:auto;margin-top:28px} html body.inr .pp .t20s p{width:auto} html body.inr .pp .t20s p + p{margin-top:.8em}
+  html body.inr .film .pp-c{margin-top:40px} .pp-c > span{transform:none} html body.inr .film .pp-pa-ca{margin-top:36px}
+  html body.inr .film .pp-pa-t{margin-top:30px} html body.inr .film .pp-pa-t li{padding:14px 0;border-top:1px solid rgba(255,255,255,.22)}
+  html body.inr .film .pp-qt-l{margin-top:24px} .pp-qt-q{margin-top:30px} html body.inr .film .pp-qt-i + .pp-qt-i{margin-top:20px}
+  html body.inr .film .pp-qt-p{margin-top:28px} html body.inr .film .pp-qt-c{margin-top:36px}
+  html body.inr .pp-n, html body.inr .film .pp-wd-i .pp-n{font-size:clamp(30px, 9vw, 44px);white-space:normal}
+  html body.inr .film .pp-nm-ic{margin-top:36px}
+  .pp-nm-i, .pp-wd-i{margin-top:52px} .pp-nm-i .pp-f, .pp-wd-i .pp-f{margin-top:18px}
+  html body.inr .film .pp-wd-i .pp-st{margin-top:18px}
+  .pp-nm-b{margin-top:30px}
+  html body.inr .film .pp-sm-l{margin-top:24px}
+  html body.inr .film .pp-sm-r{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px;margin-top:30px} html body.inr .pp-sm-r li{width:auto} .pp-sm-r img{opacity:1}
+  html body.inr .pp-sm-r li p{margin-top:10px;opacity:1!important}
+  html body.inr .film .pp-sm-c{margin-top:36px;color:#FFFFFF}
+  .pp-tk-g{display:none} .pp-tk-r{display:flex;flex-direction:column} .pp-tk-r li{display:flex;flex-direction:column-reverse;margin-top:30px} .pp-tk-r img{display:block;width:100%;height:auto;aspect-ratio:4 / 3;object-fit:cover}
+  html body.inr .film .pp-tk-r p{margin-top:12px} html body.inr .film .pp-tk-c{margin-top:40px} html body.inr .film .pp-tk-l{margin-top:22px;order:-1}
+  .pp-sv-g{display:none} .pp-sv-r{position:static;height:auto;margin-top:8px} html body.inr .film .pp-sv-r li{margin-top:28px;padding:0} .pp-sv-r img{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;margin-bottom:12px}
+  html body.inr .film .pp-sv-l{margin-top:22px} html body.inr .film .pp-sv-c{margin-top:36px}
+  .pp-rg-ph{position:relative;left:auto;top:auto;width:64vw;height:64vw;margin:96px auto 0} .pp-rg-ph img{opacity:1;width:100%;height:100%;object-fit:cover;border-radius:50%} .pp-rg-ph img + img, .pp-rg-ph .glc{display:none}
+  .pp-rg-a{position:static;text-align:left;opacity:1!important;margin-top:28px} html body.inr .pp-rg-a .tk-cv-k{position:static} html body.inr .film .pp-rg-h{margin-top:14px;white-space:normal}
+  .pp-rg .vh{position:static!important;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal} .pp-rg-rw, html body.inr .film .pp-rg-b{display:none}
+  .pp-rg-w{position:static;width:auto;height:auto;overflow:visible;text-align:left;opacity:1!important;font-size:inherit} html body.inr .film .pp-rg-w > p{display:block;margin-top:22px}
+  html body.inr .film .pp-rg-c{margin-top:36px;color:#FFFFFF}
+  html body.inr .film .pp-rg-id, html body.inr .film .pp-rg-of{display:none}
+}
+
+/* ================================================================== the blog and the article (21.11.2026, on her references)
+   THE GRID (primeasialeather.com/highlights, in our hand): four columns on the fields, 25 between them, rows 150 apart; a tile is one column or two (.b), small tiles stand at the head
+   of their row; the picture 5 : 6, square corners; under it 25 the card's line in the small caps (our square before the category, the date at the right), 18 under that the title. */
+/* the blog's head: the name, 25 under it the title in two lines, 50 under that ONE sentence in the 20 — all on the left field; 100 under it the pictures */
+.nw-h{background:#000;padding:calc(200 * var(--u)) calc(50 * var(--u)) 0}
+html body.inr .nw-h .ey{margin:0} html body.inr .nw-h h1{margin-top:calc(25 * var(--u));color:#FFFFFF} html body.inr .nw-h .nw-st{margin-top:calc(50 * var(--u));width:21.05em;max-width:100%;color:#FFFFFF;text-wrap:balance}   /* reading text: the 20 in the 421 column, never a line the width of the page (21.11 11:42) */
+.nw-g{position:relative;background:#000;padding:calc(100 * var(--u)) 0 calc(150 * var(--u))} .nw-g .nw-more{margin:calc(100 * var(--u)) calc(50 * var(--u)) 0}
+.ng{margin-left:calc(50 * var(--u));margin-right:calc(50 * var(--u));display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));column-gap:calc(25 * var(--u));row-gap:calc(150 * var(--u));align-items:start}
+.ng .nt{grid-column:span 1;margin:0;min-width:0} .ng .nt.b{grid-column:span 2} .ng [hidden]{display:none!important}
+.ng .nt .im{aspect-ratio:5 / 6}
+.nt-m{display:flex;justify-content:space-between;align-items:baseline;gap:1em;margin-top:calc(25 * var(--u))}
+.nt-c{position:relative;padding-left:calc(max(5px, 8 * var(--u)) + max(6px, 10 * var(--u)))} .nt-c::before, .ar-c::before{content:"";position:absolute;left:0;top:50%;width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));margin-top:calc(max(5px, 8 * var(--u)) / -2);background:#96A8BF}
+.nt-t{display:block;margin-top:calc(18 * var(--u));max-width:17em;font-family:var(--fx);font-weight:400;font-size:max(15px, calc(24 * var(--u)));line-height:1.04;letter-spacing:-.03em;color:#FFFFFF;text-wrap:balance}
+.nt.b .nt-t{font-size:max(17px, calc(34 * var(--u)));line-height:.971;letter-spacing:-.0294em}
+.ng .none{grid-column:1 / -1;display:none;margin:0} .ng.empty .none{display:block}
+/* THE FILTER: one white block on the foot of the screen in its middle, a column wide (our button: the label on its foot, the square in its corner). It opens UPWARD into the list;
+   a plus becomes a minus; the boxes are squares. It is there while the grid is on the screen, in the place of the chapter rail. */
+.has-nf .chap{display:none}   /* the class is set by the filter's script (not :has(): it is re-read on every change of a class under the body) */
+.nf{position:fixed;left:50%;bottom:max(18px, calc(40 * var(--u)));z-index:40;width:max(230px, calc(436 * var(--u)));background:#FFFFFF;color:#000;transform:translate(-50%, calc(100% + 60px));transition:transform .8s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.nf.in{transform:translate(-50%, 0);pointer-events:auto}
+.nf-b{position:relative;display:block;width:100%;height:max(46px, calc(78 * var(--u)));background:none;border:0;color:#000}
+.nf-b .t, .nf-i button span{font-family:var(--fx);font-weight:500;font-size:max(10px, calc(18 * var(--u)));line-height:.89;letter-spacing:-.0556em;text-transform:uppercase;white-space:nowrap;color:#000}
+.nf-b .t{position:absolute;left:max(10px, calc(12 * var(--u)));right:max(34px, calc(50 * var(--u)));bottom:max(10px, calc(12 * var(--u)));overflow:hidden;text-overflow:ellipsis;padding-top:.15em}
+/* the square is .nq, not .sqd: the cursor docks into a button's .sqd, and across a block this wide the pointer was lost (21.11 11:21: «мишка прям губиться в ній») */
+.nf-b .nq{position:absolute;right:max(7px, calc(8 * var(--u)));top:max(7px, calc(8 * var(--u)));width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));background:#000;transition:background-color .4s}
+.nf.has .nf-b .nq{background:#96A8BF}
+.nf-b .pl{position:absolute;right:max(10px, calc(12 * var(--u)));bottom:max(10px, calc(12 * var(--u)));width:max(9px, calc(14 * var(--u)));height:max(9px, calc(14 * var(--u)))}
+.nf-b .pl::before, .nf-b .pl::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1px;background:#000;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.nf-b .pl::after{transform:rotate(90deg)} .nf.open .nf-b .pl::after{transform:rotate(0deg)}
+.nf-p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1)} .nf.open .nf-p{grid-template-rows:1fr}
+.nf-p > div{overflow:hidden;min-height:0}
+.nf-i{padding:max(12px, calc(20 * var(--u))) 0 max(8px, calc(12 * var(--u)));border-bottom:1px solid rgba(0,0,0,.2)}
+.nf-i button{display:flex;align-items:center;gap:max(8px, calc(12 * var(--u)));width:100%;padding:max(7px, calc(10 * var(--u))) max(10px, calc(12 * var(--u)));background:none;border:0;color:#000}
+.nf-i .bx{flex:none;box-sizing:border-box;width:max(9px, calc(12 * var(--u)));height:max(9px, calc(12 * var(--u)));border:1px solid #000;transition:background-color .3s}
+.nf-i button[aria-checked="true"] .bx{background:#000} .nf-i button span{opacity:.55;transition:opacity .3s} .nf-i button[aria-checked="true"] span, .nf-i button:hover span{opacity:1}
+/* THE ARTICLE (gkc.ca, in our hand): the headline alone at the upper left of a tall head; on its foot the small caps standing on a hairline the whole width; under it ONE vertical
+   hairline in the page's middle — the picture left of it (it stays while the text is read), the text right of it; three pictures across between hairlines; rows with a small picture */
+.ar-h{position:relative;background:#000;padding-top:calc(300 * var(--u))}
+html body.inr .ar-h .ey{margin:0 calc(50 * var(--u))} .ar-h .ey a{color:inherit;text-decoration:none}
+html body.inr .ar-h h1{margin:calc(50 * var(--u)) calc(50 * var(--u)) 0;max-width:calc(1400 * var(--u));color:#FFFFFF}
+.ar-m{display:grid;grid-template-columns:1fr 1fr;margin-top:calc(250 * var(--u));padding:0 calc(50 * var(--u)) calc(25 * var(--u));border-bottom:1px solid rgba(255,255,255,.3)}
+.ar-c{position:relative;padding-left:calc(max(5px, 8 * var(--u)) + max(6px, 10 * var(--u)));justify-self:start} .ar-d{display:flex;justify-content:space-between;padding-left:calc(50 * var(--u))}
+.ar-b{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#000}
+.ar-b::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.3)}
+.ar-l{padding:calc(100 * var(--u)) calc(50 * var(--u)) calc(150 * var(--u))}
+.ar-ph{position:sticky;top:max(96px, calc(160 * var(--u)));width:calc(660 * var(--u));max-width:100%;aspect-ratio:4 / 5;overflow:hidden;background:#1D1D1D} .ar-ph img, .ar-3 img{display:block;width:100%;height:100%;object-fit:cover;max-width:none}
+html body.inr .ar-b .art{margin:0;max-width:none;padding:calc(100 * var(--u)) calc(50 * var(--u)) calc(150 * var(--u))} html body.inr .ar-b .art > *{max-width:calc(700 * var(--u))}
+html body.inr .ar-b .art > .t34:first-child{margin-top:0}
+.ar-3{display:grid;grid-template-columns:repeat(3, 1fr);background:#000;border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3)}
+.ar-3 > div{padding:calc(50 * var(--u))} .ar-3 > div + div{border-left:1px solid rgba(255,255,255,.3)} .ar-3 img{height:auto;aspect-ratio:4 / 5}
+.ar-3 + .bk{padding-top:calc(150 * var(--u))}
+.lst.wi .im{display:block;width:calc(321 * var(--u));aspect-ratio:3 / 2;overflow:hidden;background:#1D1D1D} .lst.wi .im img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)} .lst.wi a:hover .im img{transform:scale(1.04)}
+@media (max-aspect-ratio: 1/1){
+  .nw-h{padding:130px var(--m, 20px) 0} html body.inr .nw-h h1{margin-top:14px} html body.inr .nw-h .nw-st{margin-top:22px} .nw-g{padding:40px 0 72px} .nw-g .nw-more{margin:44px var(--m, 20px) 0}
+  .ng{margin-left:var(--m, 20px);margin-right:var(--m, 20px);grid-template-columns:1fr 1fr;column-gap:12px;row-gap:44px}
+  .nt-m{margin-top:12px} .nt:not(.b) .nt-m{flex-direction:column;gap:4px} .nt-t{margin-top:10px}
+  .nf{width:min(300px, calc(100vw - 40px));bottom:16px}
+  .ar-h{padding-top:150px} html body.inr .ar-h .ey, html body.inr .ar-h h1{margin-left:var(--m, 20px);margin-right:var(--m, 20px)} html body.inr .ar-h h1{margin-top:22px}
+  .ar-m{margin-top:72px;padding:0 var(--m, 20px) 14px;grid-template-columns:1fr;row-gap:8px} .ar-d{padding-left:0}
+  .ar-b{display:block} .ar-b::before{display:none} .ar-l{padding:28px var(--m, 20px) 0} .ar-ph{position:static;width:100%}
+  html body.inr .ar-b .art{padding:40px var(--m, 20px) 72px} html body.inr .ar-b .art > *{max-width:none}
+  .ar-3{grid-template-columns:1fr} .ar-3 > div{padding:14px var(--m, 20px)} .ar-3 > div + div{border-left:0;padding-top:0}
+  .ar-3 + .bk{padding-top:72px} .lst.wi .im{width:100%}
+}
+
+/* ================================================================== Contact (21.11.2026 14:34): a dominant for every block
+   THE BLANK PAGE: the form's white sheet is the right half of the screen (the pop-up's sheet, css/form.css); the name, the title and the paragraphs stay in the left half */
+.ct-f{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#000}
+.ct-f-l{padding:calc(150 * var(--u)) calc(50 * var(--u))}
+.ct-f-s{position:sticky;top:max(104px, calc(150 * var(--u)))}
+html body.inr .ct-f-s .ey{margin:0} html body.inr .ct-f-s h2{margin:calc(25 * var(--u)) 0 0;color:#FFFFFF}
+.ct-f-p{margin-top:calc(50 * var(--u));width:21.05em;max-width:100%;font-size:var(--t-run)} html body.inr .ct-f-p p{margin:0;color:#FFFFFF} html body.inr .ct-f-p p + p{margin-top:1.15em}
+.fmi{position:relative;background:#FFFFFF;color:#000;min-height:100vh;cursor:auto} .fmi *{cursor:auto} .fmi label, .fmi button{cursor:pointer}
+.fmi .fmf{min-height:0;padding:calc(150 * var(--u)) calc(50 * var(--u)) calc(100 * var(--u))}
+.fmi .fmf-ok{display:none;padding:calc(150 * var(--u)) calc(50 * var(--u))} .fmi.sent .fmf{display:none} .fmi.sent .fmf-ok{display:block}
+.fmi-fb{padding:calc(150 * var(--u)) calc(50 * var(--u))}
+.fmi .fmf-s .r3btn{background:#000;border:0;padding:0;cursor:pointer;text-align:left} .fmi .fmf-s .r3btn *{cursor:pointer} .fmi .fmf-s .r3btn .t{color:#FFFFFF} .fmi .fmf-s .r3btn .sqd, .fmi .fmf-s .r3btn .ln{background:#FFFFFF}   /* the sheet's own button, as in the pop-up */
+/* THE CALLING CARD: one white card 900 x 520 on the crossing of the screen's two centre lines; the block's name 25 over it */
+.ct-c{position:relative;height:100vh;min-height:calc(760 * var(--u));background:#000;overflow:hidden}
+.ct-c::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.33)} .ct-c::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.33)}
+html body.inr .ct-c > .ey{position:absolute;left:0;right:0;top:calc(50% - 285 * var(--u) - 1.2em);margin:0;text-align:center;z-index:2}
+.ct-card{position:absolute;left:calc(50% - 450 * var(--u));top:calc(50% - 260 * var(--u));width:calc(900 * var(--u));height:calc(520 * var(--u));background:#FFFFFF;color:#000;z-index:2}
+.ct-card .nq{position:absolute;right:calc(14 * var(--u));top:calc(14 * var(--u));width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));background:#000}
+html body.inr .ct-card h3{position:absolute;left:calc(40 * var(--u));top:calc(40 * var(--u));margin:0;color:#000}
+.ct-dl{position:absolute;left:calc(40 * var(--u));right:calc(40 * var(--u));bottom:calc(40 * var(--u));margin:0;display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;column-gap:calc(30 * var(--u));row-gap:calc(28 * var(--u));align-items:start}
+.ct-dl > div{min-width:0} .ct-dl .ct-studio{grid-row:1 / span 2} .ct-dl .ct-phone{grid-column:2;grid-row:1} .ct-dl .ct-email{grid-column:2;grid-row:2} .ct-dl .ct-markets{grid-column:3;grid-row:1} .ct-dl .ct-social{grid-column:3;grid-row:2}
+html body.inr .ct-dl dt{margin:0 0 calc(8 * var(--u));color:rgba(0,0,0,.5)}
+html body.inr .ct-dl dd{margin:0;font-family:var(--fz);font-weight:400;font-size:var(--t-run);line-height:1.2;letter-spacing:-.05em;color:#000;overflow-wrap:anywhere} .ct-dl dd a{color:inherit;text-decoration:none}
+@media (max-aspect-ratio: 1/1){
+  .ct-f{display:block} .ct-f-l{padding:110px var(--m, 20px) 40px} .ct-f-s{position:static} html body.inr .ct-f-s h2{margin-top:14px} .ct-f-p{margin-top:22px}
+  .fmi{min-height:0} .fmi .fmf, .fmi .fmf-ok, .fmi-fb{padding:40px var(--m, 20px) 56px}
+  .ct-c{height:auto;min-height:0;padding:72px var(--m, 20px)} .ct-c::before, .ct-c::after{display:none} html body.inr .ct-c > .ey{position:static;text-align:left}
+  .ct-card{position:relative;left:auto;top:auto;width:auto;height:auto;margin-top:18px;padding:22px 18px 24px} html body.inr .ct-card h3{position:static}
+  .ct-dl{position:static;margin-top:44px;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:22px} .ct-dl > div, .ct-dl .ct-studio, .ct-dl .ct-phone, .ct-dl .ct-email, .ct-dl .ct-markets, .ct-dl .ct-social{grid-column:auto;grid-row:auto}
+}

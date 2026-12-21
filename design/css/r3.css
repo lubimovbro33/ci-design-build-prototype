@@ -1,0 +1,561 @@
+/* CI · r3 (13.11): the designer's revised homepage frame (Figma 435:3967 «Головна · 1921»), to the pixel.
+   Loaded last. Every number is a coordinate or a size of her 1920 × 1080 frames, set in --u (1/1920 of the width),
+   so a 13″ screen shows the same picture, smaller. Top things hang from the top, bottom things from the bottom,
+   centred things from the middle — the frame survives any screen height.
+   Her type scale (all Zalando, Trade Gothic is gone):
+     t111  Expanded Bold 111 / 95, −8      hero title, 07 title
+     t60   Expanded Regular 60 / 52, −1    chapter titles and statements, caps
+     t34   Expanded Regular 34 / 33, −1    leads (sentence case) and key phrases (.up)
+     t20   Zalando Sans Regular 20 / 120 %, −1.25   running text — 16 in her frame, 20 on her note of 13.11 18:46 ("20 усюди");
+           every box is 1.25 × the frame's, so the lines break as drawn. One style for ALL running text of the page (--t-run).
+     lab   Expanded Regular 14 / 15.9      small caps
+     btn   Expanded Medium 18 / 16, −1     buttons */
+/* The unit. Her frames are 1920 × 1080. On a window lower than 16:9 (a laptop browser with its bars) a width-only unit makes
+   the frame taller than the screen: top-hung and bottom-hung things run into each other. So the unit is the frame fitted
+   into the window — by width, or by height when the window is low. */
+@media (min-aspect-ratio: 1/1){ :root{ --u:min(calc(100vw / 1920), calc(100vh / 1080)) } }
+:root{ --t-run:max(13px, calc(20 * var(--u))); --fx:"Zalando Sans Expanded",sans-serif; --fz:"Zalando Sans","Zalando Sans SemiExpanded",sans-serif; --fh:"Zalando Sans Expanded",sans-serif; --blue:#96A8BF; --mist:#BAC7D6 }
+
+html body .t111{font-family:var(--fx)!important;font-weight:700!important;font-size:max(38px, calc(111 * var(--u)))!important;line-height:.856!important;letter-spacing:-.072em!important;text-transform:uppercase!important;margin:0;text-indent:0!important;padding:0!important}
+html body .t60{font-family:var(--fx)!important;font-weight:400!important;font-size:max(24px, calc(60 * var(--u)))!important;line-height:.867!important;letter-spacing:-.0167em!important;text-transform:uppercase!important;margin:0;color:#FFFFFF;text-indent:0!important;padding:0!important;white-space:normal!important}
+html body .t34{font-family:var(--fx)!important;font-weight:400!important;font-size:max(17px, calc(34 * var(--u)))!important;line-height:.971!important;letter-spacing:-.0294em!important;text-transform:none!important;margin:0;color:#FFFFFF;text-indent:0!important;padding:0!important;max-width:none!important}
+html body .t34.up{text-transform:uppercase!important}
+html body .t20{font-family:var(--fz)!important;font-weight:400!important;font-size:var(--t-run)!important;line-height:1.15!important;letter-spacing:-.05em!important;text-transform:none!important;margin:0;color:#FFFFFF;text-indent:0!important;max-width:none!important}
+html body .t20 b{font-weight:700}
+html body .cb, html body .cb .w{color:var(--blue)!important}
+html body .cm, html body .cm .w{color:var(--mist)!important}
+html body [style*="--w:"]{width:calc(var(--w) * var(--u))}
+html body [style*="--mt:"]{margin-top:calc(var(--mt) * var(--u))!important}
+
+/* her button (the header's block): 295 × 78, Bright Gray, the label 12 / 21 in, the square 8 in the corner */
+.r3btn{position:relative;display:block;width:max(170px, calc(295 * var(--u)));height:max(46px, calc(78 * var(--u)));background:#FFFFFF;color:#000;text-decoration:none;box-sizing:border-box;pointer-events:auto}
+.r3btn .t{position:absolute;left:calc(12 * var(--u));bottom:calc(12 * var(--u));font-family:var(--fx);font-weight:500;font-size:max(10px, calc(18 * var(--u)));line-height:.89;letter-spacing:-.0556em;text-transform:uppercase;white-space:nowrap;color:#000}
+.r3btn .sqd{position:absolute;right:calc(8 * var(--u));top:calc(8 * var(--u));width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));background:#000;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.r3btn .ln{position:absolute;display:block;background:#000;transition:transform .55s cubic-bezier(.65,0,.35,1)}
+.r3btn .lh{right:calc(16 * var(--u));top:calc(12 * var(--u));height:1px;width:calc(66 * var(--u));transform:scaleX(0);transform-origin:100% 50%}
+.r3btn .lv{right:calc(12 * var(--u));top:calc(16 * var(--u));width:1px;height:calc(40 * var(--u));transform:scaleY(0);transform-origin:50% 0}
+@media (hover:hover){ .r3btn:hover .ln{transform:none;transition:transform 1.15s cubic-bezier(.16,1,.3,1)} .r3btn:hover .lh{transition-delay:.1s} }
+
+/* ================================================================== 01 · hero: the title and the labels in Zalando */
+.hero-ui .hero-title{font-family:var(--fx);font-weight:700;line-height:.856;letter-spacing:-.072em}
+@media (min-width:901px){ .hero-ui .hero-title{left:calc(421 * var(--u));top:calc(100% * 420 / 1080)} }
+.blk .t{font-weight:500;font-size:max(11px, calc(18 * var(--u)));line-height:.89;letter-spacing:-.0556em;top:calc(13 * var(--u) - 2px)}
+.hdr .cta-blk .t{left:calc(12 * var(--u));top:calc(21 * var(--u));line-height:.89;letter-spacing:-.0556em}
+
+/* ================================================================== 01 · the story: three squares, the panel, the layers */
+.story{--gold:#96A8BF}
+.story .st-ph .n,.story .lab,.story .st-part .n{font-family:var(--fx);font-weight:400;font-size:max(10px, calc(14 * var(--u)));line-height:1.136;letter-spacing:0;text-transform:uppercase;color:#96A8BF}
+.story .st-ph p{font-family:var(--fx);font-size:max(13px, calc(var(--S) * .0723));line-height:.971;letter-spacing:-.0294em}
+.story .st-tk p{font-family:var(--fx);font-size:max(22px, calc(var(--S) * .1277));line-height:.867;letter-spacing:-.0167em}
+.story .st-tk .amber{color:#96A8BF}
+.story .st-part{display:block}
+.story .st-part .n{display:block;padding:0;margin:0 0 calc(12 * var(--u))}
+.story .st-part p{font-family:var(--fz);font-size:var(--t-run);line-height:1.15;letter-spacing:-.05em;color:#FFFFFF}
+.story .st-part p b{font-weight:700;color:#FFFFFF}
+.story .lay text{font-family:var(--fx)}
+.story .st-slog{display:flex;justify-content:center;align-items:center;gap:calc(10 * var(--u));bottom:max(calc(24 * var(--u)), 58px);font-family:var(--fx);font-size:max(10px, calc(14 * var(--u)));line-height:1.136;letter-spacing:0;text-transform:uppercase;color:#FFFFFF}
+.story .st-slog i{flex:none;width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));background:#96A8BF}
+@media (max-width:760px){ .story .st-slog{flex-wrap:wrap;gap:6px 8px} }
+
+/* ================================================================== the stage: every phase sits where her frame puts it */
+@media (min-aspect-ratio: 1/1){
+  #philosophy .ph-t, #about .ch-t, #approach .ch-t{position:absolute;left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;height:auto!important;max-width:none!important;transform:none!important;display:block!important;pointer-events:none;z-index:3}
+  .ch .r3p{position:absolute!important;left:calc(var(--x, 48) * var(--u))!important;right:auto!important;top:calc(var(--y, 155) * var(--u))!important;bottom:auto!important;width:auto!important;transform:none!important;pointer-events:auto;margin:0!important;padding:0!important;background:none!important}
+  .ch .r3p.r3b{top:auto!important;bottom:max(calc(var(--yb, 50) * var(--u)), 58px)!important}
+  .ch .r3p.r3r{left:auto!important;right:calc(var(--xr, 50) * var(--u))!important;text-align:right}
+  .ch .r3p.r3c{left:0!important;right:0!important;text-align:center}
+}
+#philosophy .ph-t, #about .ch-t, #approach .ch-t{z-index:3}
+/* phones (no frame from her yet): the same phases, stacked on a black ground at the bottom of the stage */
+@media (max-aspect-ratio: 1/1){
+  #philosophy .ph-t, #about .ch-t, #approach .ch-t{position:absolute;inset:0;display:block;pointer-events:none}
+  #philosophy .ph-pct{display:none!important}
+  #philosophy .ph-vs.row1{top:52vh}
+  #about .ab-say{font-family:"Zalando Sans SemiExpanded",var(--fz);font-size:19px;line-height:1.1;letter-spacing:-.03em;color:#FFFFFF;margin:6px 0 0}
+  #about .r3p.r3c{text-align:left}
+  #about .ch-t > .r3own{position:absolute;left:20px;right:20px;top:calc(var(--hdr) + 60px);bottom:60px;background:none;padding:0;display:flex;flex-direction:column;justify-content:space-between}
+  #about .r3own .oa{margin-bottom:auto}
+  #about .r3own .oc,#about .r3own .od{margin-top:10px}
+  #about .r3own .oe{margin-top:14px}
+  #about .r3own br.r3br{display:none}
+  .ab-ob{top:44%!important;transform:translateY(-50%);text-align:center;left:0!important;right:0!important}
+  #approach .r3p.r3r{text-align:left}
+  .ch .r3p{position:absolute;left:20px;right:20px;bottom:64px;top:auto;margin:0;padding:14px 0 0;background:#000}
+  .ch .r3p.row1{bottom:auto;top:calc(var(--hdr) + 46vh + 80px)}
+  .ch [style*="--w:"]{width:auto}
+  html body .t60{font-size:clamp(26px, 8vw, 40px)!important} html body .t34{font-size:clamp(17px, 5vw, 24px)!important} html body .t20{font-size:14px!important;letter-spacing:-.03em!important}
+}
+
+/* ================================================================== 02 · philosophy */
+#philosophy .ph-pct{left:calc(44 * var(--u))!important;top:auto!important;bottom:max(calc(129 * var(--u)), 64px)!important;display:flex;flex-direction:column;align-items:flex-start;gap:0!important}
+#philosophy .ph-pct .lb{display:flex;align-items:center;gap:calc(10 * var(--u));margin:0 0 calc(25 * var(--u)) calc(7 * var(--u));text-transform:uppercase!important;white-space:nowrap}
+#philosophy .ph-pct .lb .sqd{display:block;width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));background:#96A8BF}
+#philosophy .ph-pct .v{position:relative;display:flex;align-items:flex-start;font-family:var(--fx)!important;font-weight:500!important;font-size:max(120px, calc(330 * var(--u)))!important;line-height:.74!important;letter-spacing:-.1em!important;margin:0!important;color:#FFFFFF}
+#philosophy .ph-pct .v > span{display:block;min-width:1.2em}
+#philosophy .ph-pct .v sup{position:static;display:block;margin:.02em 0 0 -.082em!important;font-weight:400!important;font-size:.2em!important;line-height:1;letter-spacing:0;color:#FFFFFF;vertical-align:baseline;top:auto}
+/* the verbs: six rows (64 in her frame), hairlines at 30 %; the rows wait at 26 %, the one being lived is a Bright Gray bar */
+#philosophy{--vrh:calc(64 * var(--u));--vmt:calc(101 * var(--u));--vin:calc(40 * var(--u))}
+@media (max-aspect-ratio: 1/1){ #philosophy{--vrh:32px;--vmt:14px;--vin:12px} }
+#philosophy .ph-vin{margin:0!important;width:auto!important}
+#philosophy .ph-vl{margin:var(--vmt) 0 0!important;font-family:var(--fx)!important;font-weight:400!important;font-size:max(17px, calc(34 * var(--u)))!important;line-height:1!important;letter-spacing:-.0294em!important;text-transform:uppercase!important;color:#FFFFFF}
+#philosophy .ph-vl .vr{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;height:var(--vrh);padding:0!important;border-top:1px solid rgba(255,255,255,.3);border-bottom:0;background:none;color:#FFFFFF;transition:background-color .45s, color .45s}
+#philosophy .ph-vl .vr:last-child{border-bottom:1px solid rgba(255,255,255,.3)}
+#philosophy .ph-vl .vr .vt{flex:0 0 auto;margin:0 auto 0 0;opacity:.26;transition:opacity .45s, transform .7s cubic-bezier(.16,1,.3,1)}
+#philosophy .ph-vl .vr i{flex:0 0 auto;width:max(6px, calc(10 * var(--u)));height:max(6px, calc(10 * var(--u)));border:0;background:currentColor!important;opacity:.26;transition:opacity .45s, transform .7s cubic-bezier(.16,1,.3,1)}
+#philosophy .ph-vl .vr:has(.vb.vcur){background:#FFFFFF;color:#000;border-top-color:#FFFFFF}
+#philosophy .ph-vl .vr:has(.vb.vcur) .vt{opacity:1;transform:translateX(var(--vin))}
+#philosophy .ph-vl .vr:has(.vb.vcur) i{opacity:1;transform:translateX(calc(-1 * var(--vin)))}
+#philosophy .ph-vl .vb{background:none!important;box-shadow:none!important;color:inherit!important;margin:0!important;padding:0!important}
+@media (min-aspect-ratio: 1/1){ #philosophy .ph-vs{width:calc(712 * var(--u))!important} }
+/* the closing: the photograph takes the screen, a cross of hairlines through its middle, the thought centred on it */
+#philosophy .ph-t > .r3fin{position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%;transform:none!important;display:block!important;text-align:center;grid-template-columns:none!important;background:none!important;padding:0!important}
+#philosophy .r3fin .fa{position:absolute;left:0;right:0;top:calc(50% - max(74px, 167 * var(--u)))}
+#philosophy .r3fin .fb{position:absolute;left:0;right:0;top:calc(50% - max(50px, 118 * var(--u)))}
+#philosophy .r3fin .fc{position:absolute;left:0;right:0;bottom:max(calc(50 * var(--u)), 58px)}
+.r3-ph{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:var(--st, 0);overflow:hidden;background:#000}
+.r3-ph img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.52) contrast(1.05);transform:scale(calc(1.06 - .05 * var(--st, 0)))}
+.r3-ph .rh,.ap-in .rh{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ln-photo)}
+.r3-ph .rv,.ap-in .rv{position:absolute;top:0;bottom:0;left:50%;width:1px;margin-left:-1px;background:var(--ln-photo)}
+.r3-ph .rh{transform:scaleX(var(--st, 0))} .r3-ph .rv{transform:scaleY(var(--st, 0))}
+#philosophy .ch-stage.st-on .ph-plan,#philosophy .ch-stage.st-on .ph-pct{opacity:calc(1 - min(1, var(--st, 0) * 2.6))!important}
+
+/* ================================================================== 03 · about */
+#about .ch-pin{height:880vh}   /* the first fifth is "One ___": three words, each with room to be read and to roll */
+#about .ch-pct{display:none!important}
+/* "One" on the first line, centred; the blue word under it changes (Vision → Team → Turnkey Experience); the pair stands in the middle (her note 13.11 18:46) */
+.ab-one{position:absolute;left:0;right:0;top:50%;z-index:3;display:block;text-align:center;white-space:nowrap;transform:translateY(-50%);pointer-events:none;
+  font-family:var(--fx);font-weight:400;font-size:max(24px, calc(60 * var(--u)));line-height:.867;letter-spacing:-.0167em;text-transform:uppercase;color:#FFFFFF}
+.ab-one .o{display:block}
+.ab-one .ws{position:relative;display:block;height:.867em;clip-path:inset(-.08em -100vw)}   /* a slot one line high: words roll through it (js, on the scroll) */
+.ab-one .ws b{position:absolute;left:50%;top:0;font-weight:400;color:var(--blue);opacity:0;transform:translate(-50%,1.05em);will-change:transform,opacity}
+@media (min-aspect-ratio: 1/1){
+  #about .ab-lb{margin-top:calc(11 * var(--u))!important}
+  #about .ab-say{position:absolute;left:calc(372 * var(--u));top:0;width:calc(540 * var(--u));margin:0!important;max-width:none!important;font-family:"Zalando Sans SemiExpanded",var(--fz)!important;font-weight:400!important;font-size:max(18px, calc(36.77 * var(--u)))!important;line-height:1.08!important;letter-spacing:-.0408em!important;color:#FFFFFF;text-indent:0!important}
+  /* the closing: the white thought on top, "we own everything in between" on the two circles, two bricks and the button at the bottom */
+  #about .ch-t > .r3own{position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%;transform:none!important;display:block!important}
+  #about .r3own .oa{position:absolute;left:0;right:0;top:calc(50 * var(--u));text-align:center}
+  #about .r3own .oc,#about .r3own .od{position:absolute;bottom:max(calc(50 * var(--u)), 58px);margin:0!important}
+  /* her note 13.11 19:45: both bricks in four lines, the same height — the lines are set in the markup (br.r3br), not left to the box;
+     the right brick never comes closer to the left one than its longest line (the 13 px floor of the text on small windows) */
+  #about .r3own .oc,#about .r3own .od{width:auto;white-space:nowrap}
+  #about .r3own .oc{left:calc(48 * var(--u))}
+  #about .r3own .od{left:max(calc(495 * var(--u)), calc(48 * var(--u) + 22em))}
+  #about .r3own .oe{position:absolute;right:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px)}
+  .ab-ob{position:absolute;left:0;right:0;top:calc(50% + 23 * var(--u));z-index:3;text-align:center;pointer-events:none;opacity:var(--ob, 0);
+    transform:translateY(calc(-50% + (1 - var(--ob, 0)) * .35em));filter:blur(calc((1 - var(--ob, 0)) * 8px))}
+}
+@media (max-aspect-ratio: 1/1){ .ab-ob{position:absolute;z-index:3;pointer-events:none;opacity:var(--ob, 0)} }
+#about .ab-circ{opacity:0}
+/* 15.11 (her note 13:40): one pen on the whole site — white, 1.5 px; secondary lines are white hairlines at 62 % / 30 %; squares are white */
+#about .ab-circ .cc{fill:none;stroke:#FFFFFF;stroke-width:calc(var(--sw, 1) * 1.5)}
+#about .ab-circ .cl{fill:none;stroke:#FFFFFF;stroke-width:calc(var(--sw, 1) * 1.5)}
+#about .ab-circ .cq{fill:#FFFFFF}
+#about .ab-dis .ld{stroke-opacity:.62}
+#about .ab-time .rl{stroke-opacity:.62}
+#about .ab-draw .box{stroke-opacity:.3}
+#about .ab-own{display:none}
+/* the time chart, as her frame: labels centred, the old model in dark blocks, the figure in the blue card */
+#about .ab-time .tk,#about .ab-time .tl2{font-family:var(--fx);font-weight:500;font-size:10.66px;letter-spacing:-.59px;fill:#FFFFFF}
+#about .ab-time .nm{font-family:var(--fx);font-weight:400;font-size:8.29px;letter-spacing:0;fill:#FFFFFF}
+#about .ab-time .nm.k{fill:#000}
+#about .ab-time .tb{fill:#1C1C1C;stroke:rgba(255,255,255,.14);stroke-width:.6}
+#about .ab-time .sb{fill:#96A9BF}
+#about .ab-time .sl{font-family:var(--fx);font-weight:500;font-size:10.66px;letter-spacing:-.59px;fill:#000}
+#about .ab-time .big{font-family:var(--fx);font-weight:500;font-size:59.2px;letter-spacing:-6.2px;fill:#000}
+#about .ab-time .big .pc{font-weight:400;font-size:12.5px;letter-spacing:0}
+
+/* ================================================================== 05 · difference: no head; the grid is one screen — 120 / 480 / 480 */
+@media (min-width:901px) and (min-aspect-ratio: 1/1){
+  .df2-body{height:max(100vh, calc(1010 * var(--u)))!important;grid-template-rows:minmax(0, 1fr) calc(480 * var(--u)) calc(480 * var(--u))!important}
+  .df2-head{display:none!important}
+  .df2-nm,.df2-ct{font-size:max(13px, calc(26 * var(--u)));line-height:1;letter-spacing:-.077em}
+  .df2-cd{width:calc(212 * var(--u));font-family:var(--fz);font-size:var(--t-run);line-height:1.15;letter-spacing:-.05em}
+  .df2-big{top:calc(25 * var(--u));font-size:max(18px, calc(36.77 * var(--u)));line-height:1.05;letter-spacing:-.0408em}
+  .df2-s1,.df2-s2{top:auto;bottom:max(calc(24 * var(--u)), 58px);font-family:var(--fz);font-size:var(--t-run);line-height:1.15;letter-spacing:-.05em}
+  .df2-s1 b{font-weight:700} .df2-s2 b{font-weight:600}
+}
+
+/* ================================================================== 06 · service suite: the title has a screen of its own, then the stack */
+#suite{padding:0!important;margin:0!important;background:linear-gradient(180deg,#0F1214 0%,#17212B 52%,#293D4A 100%)!important}
+#suite .su-pin{position:relative;height:230vh}
+#suite .su-stage{position:sticky;top:0;height:100vh;overflow:hidden;--sp:0}
+#suite .su-big{position:absolute;left:0;right:0;top:50%;z-index:2;text-align:center;pointer-events:none;
+  --o:clamp(0, calc((var(--sp) - .22) / .26), 1);opacity:calc(1 - var(--o));transform:translateY(calc(-50% - var(--o) * 5vh));filter:blur(calc(var(--o) * 10px))}
+#suite .su-wrap,#suite .su-add{--i:clamp(0, calc((var(--sp) - .46) / .3), 1);opacity:var(--i)}
+#suite .su-cnt{display:none!important}
+@media (min-aspect-ratio: 1/1){
+  #suite .su-wrap{position:absolute;inset:0;display:block!important;padding:0!important;min-height:0!important;transform:translateY(calc((1 - var(--i)) * 4vh))}
+  #suite .su-left{position:absolute;left:calc(50 * var(--u));top:calc(50vh - 296 * var(--u));width:calc(534 * var(--u));display:block}
+  #suite .su-tabs{display:block;margin:0!important;border:0!important}
+  #suite .su-tab{display:flex!important;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;height:calc(64 * var(--u));padding:0!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.3)!important;background:none;color:#FFFFFF;transition:background-color .45s, color .45s}
+  #suite .su-tab::before,#suite .su-tab::after{display:none!important}
+  #suite .su-tab .nm{order:1;font-family:var(--fx)!important;font-weight:400!important;font-size:max(17px, calc(34 * var(--u)))!important;line-height:1!important;letter-spacing:-.0294em!important;text-transform:uppercase;opacity:.26;transition:opacity .45s, transform .7s cubic-bezier(.16,1,.3,1)}
+  #suite .su-tab .fl{order:2;display:flex;align-items:center;gap:calc(9 * var(--u));font-family:var(--fx)!important;font-size:max(10px, calc(14 * var(--u)))!important;line-height:1.136!important;letter-spacing:0!important;text-transform:uppercase;opacity:.26;transition:opacity .45s, transform .7s cubic-bezier(.16,1,.3,1)}
+  #suite .su-tab .fl .sqd,#suite .su-n .sqd{display:block;width:max(4px, calc(6 * var(--u)));height:max(4px, calc(6 * var(--u)));background:currentColor}
+  #suite .su-tab.on{background:#FFFFFF;color:#000;border-bottom-color:#FFFFFF!important}
+  #suite .su-tab.on .nm{opacity:1;transform:translateX(calc(40 * var(--u)))}
+  #suite .su-tab.on .fl{opacity:1;transform:translateX(calc(-30 * var(--u)))}
+  #suite .su-tab:not(.on):hover .nm,#suite .su-tab:not(.on):hover .fl{opacity:.6}
+  #suite .su-desc{margin-top:calc(50 * var(--u))}
+  #suite .su-n{display:flex!important;align-items:center;gap:calc(9 * var(--u));margin:0 0 calc(30 * var(--u))!important;font-family:var(--fx)!important;font-size:max(10px, calc(14 * var(--u)))!important;line-height:1.136!important;letter-spacing:0!important;text-transform:uppercase;color:var(--blue)!important}
+  #suite .su-desc .su-p{width:calc(534 * var(--u));max-width:none;margin:0!important;font-family:var(--fz)!important;font-size:var(--t-run)!important;line-height:1.15!important;letter-spacing:-.05em!important;color:#FFFFFF}
+  #suite .su-btn{margin:calc(50 * var(--u)) 0 0 calc(2 * var(--u))}
+  #suite .su-right{position:absolute;right:calc(89 * var(--u));top:calc(50vh - 455 * var(--u));width:calc(1165 * var(--u));height:calc(794 * var(--u))}   /* the stack at her size: plates 705…1500, labels from 1560 */
+  #suite .su-add{position:absolute;left:0;right:0;bottom:0;height:calc(max(129 * var(--u), 84px) + 36px);   /* her 129, plus the rail's 36 under it: the bar's content stays clear of the rail */margin:0!important;padding:0!important;display:block!important;border-top:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(0,0,0,0),rgba(150,168,191,.28))}
+  #suite .su-add > *{position:absolute;top:calc((100% - 36px) / 2);transform:translateY(-50%);margin:0!important}
+  #suite .su-add-l{left:calc(48 * var(--u));font-family:var(--fx)!important;font-size:max(10px, calc(14 * var(--u)))!important;line-height:1.136!important;letter-spacing:0!important;color:var(--blue)!important;white-space:nowrap}
+  #suite .su-wn{left:calc(460 * var(--u));font-family:var(--fx)!important;font-weight:400!important;font-size:max(17px, calc(34 * var(--u)))!important;line-height:.971!important;letter-spacing:-.0294em!important;text-transform:uppercase;color:var(--blue)!important;white-space:nowrap}
+  #suite .su-add .su-p{left:calc(830 * var(--u));width:calc(430 * var(--u));font-family:var(--fz)!important;font-size:var(--t-run)!important;line-height:1.15!important;letter-spacing:-.05em!important;color:#FFFFFF}
+  #suite .su-add .su-p b{font-weight:400}
+  #suite .su-sw{right:calc(402 * var(--u));display:flex;align-items:center;gap:calc(21 * var(--u));white-space:nowrap}
+  #suite .su-sw .mono{font-family:var(--fx)!important;font-weight:500!important;font-size:max(10px, calc(18 * var(--u)))!important;line-height:.89!important;letter-spacing:-.0556em!important;color:#FFFFFF}
+  #suite .su-pill2{right:calc(50 * var(--u));box-sizing:border-box;display:flex!important;align-items:center;justify-content:flex-start;width:calc(302 * var(--u));height:calc(52 * var(--u));min-height:34px;padding:0 0 0 calc(15 * var(--u))!important;border:1px solid #FFFFFF!important;border-radius:0!important;background:none!important}
+  #suite .su-pill2 .t{font-family:var(--fx)!important;font-weight:500!important;font-size:max(10px, calc(18 * var(--u)))!important;line-height:.89!important;letter-spacing:-.0556em!important;text-transform:uppercase;color:#FFFFFF!important;white-space:nowrap}
+  #suite .su-pill2 .dot{position:absolute!important;left:auto!important;right:calc(6 * var(--u))!important;top:auto!important;bottom:calc(6 * var(--u))!important;width:max(4px, calc(6 * var(--u)))!important;height:max(4px, calc(6 * var(--u)))!important;margin:0!important;border-radius:0!important;background:#FFFFFF!important;transform:none!important}
+  #suite .su-pill2 .dot::before,#suite .su-pill2 .dot::after{display:none!important}
+}
+@media (max-aspect-ratio: 1/1){
+  #suite .su-pin{height:auto} #suite .su-stage{position:static;height:auto;overflow:visible;padding:calc(var(--hdr) + 40px) 0 0}
+  #suite .su-big{position:static;transform:none;opacity:1;filter:none;text-align:left;padding:0 20px 28px}
+  #suite .su-wrap,#suite .su-add{opacity:1}
+  #suite .su-btn{margin-top:20px}
+}
+
+/* ================================================================== 07 · approach: the title parts, a photograph opens between its halves and takes the screen */
+#approach .ch-pin{height:860vh}
+.ap-in{position:absolute;inset:0;z-index:5;pointer-events:none;--sp:0;--gr:0;--qk:0;--pho:0;--out:0;opacity:calc(1 - var(--out))}
+.ap-in .ap-ph{position:absolute;inset:0;overflow:hidden;opacity:var(--pho);transform:scale(calc(.1255 + .8745 * var(--gr)))}
+.ap-in .ap-ph img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(calc(1 - .5 * var(--qk))) contrast(1.04)}
+.ap-in .rh{transform:scaleX(var(--qk))} .ap-in .rv{transform:scaleY(var(--qk))}
+.ap-in .ap-ttl{position:absolute;left:0;right:0;top:calc(50% - 174 * var(--u));text-align:center;color:var(--blue)}
+.ap-in .ap-ttl span{display:block;--f:clamp(0, calc(var(--gr) * 1.5), 1);opacity:calc(1 - var(--f));filter:blur(calc(var(--f) * 8px))}
+.ap-in .ap-ttl .a{transform:translateY(calc(var(--sp) * -128 * var(--u) - var(--gr) * 44vh))}
+.ap-in .ap-ttl .b{transform:translateY(calc(var(--sp) * 112 * var(--u) + var(--gr) * 44vh))}
+.ap-in .ap-q{position:absolute;left:0;right:0;top:calc(50% - 127 * var(--u));text-align:center;opacity:var(--qk);transform:translateY(calc((1 - var(--qk)) * 1.2vh));filter:blur(calc((1 - var(--qk)) * 8px))}
+.ap-in .ap-q .t60{margin-top:calc(30 * var(--u))}
+@media (max-aspect-ratio: 1/1){ .ap-in .ap-ph{transform:scale(calc(.3 + .7 * var(--gr)))} .ap-in .ap-ttl{top:calc(50% - 20vw)} html body .ap-ttl.t111{font-size:11vw!important} }
+
+/* ================================================================== 08 · process: the opening title as her frame — centred, 60 / 52 */
+.pr4-t1{font-family:var(--fx)!important;font-weight:400!important;font-size:max(24px, calc(60 * var(--u)))!important;line-height:.867!important;letter-spacing:-.0167em!important;text-transform:uppercase!important;color:#fff}
+
+/* ================================================================== 02 · the plan at the frame's size on any window (1060 × 820 at 1920, 29 from the right) */
+@media (min-aspect-ratio: 1/1){ #philosophy .ph-plan{right:calc(29 * var(--u));width:calc(1060 * var(--u));height:calc(820 * var(--u))} }
+
+/* ================================================================== the bars over the content (her note 13.11 18:31): the chapter rail and the header never mix with
+   what scrolls under them — a soft blur behind the rail, and behind the logo and the buttons. The blur fades out at its edge (no line). Elements of their own
+   (js/r3.js), because the header and the rail fade with opacity, and a blur inside a fading box cannot see the page. */
+.r3-rb,.r3-hb{position:fixed;z-index:54;pointer-events:none;opacity:0;transition:opacity .6s ease;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.rail-on .r3-rb,html.rail-on .r3-hb{opacity:1}
+.r3-rb{left:0;right:0;bottom:0;height:52px;-webkit-mask-image:linear-gradient(to top,#000 0,#000 70%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 70%,transparent 100%)}   /* the rail is 36 high: solid blur under it, gone by 52 */
+.r3-hb{top:0;z-index:57;height:calc(124 * var(--u))}   /* ends above the ruler's figures of 03 About (their caps start at 117): a still label is never softened */
+.r3-hb.l{left:0;width:calc(150 * var(--u));-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%),linear-gradient(to right,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%),linear-gradient(to right,#000 62%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.r3-hb.r{right:0;width:calc(460 * var(--u));-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%),linear-gradient(to left,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%),linear-gradient(to left,#000 80%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+html.mn-open .r3-rb,html.mn-open .r3-hb,html.lite .r3-rb,html.lite .r3-hb{display:none}
+
+/* ================================================================== 04 · projects on a low window (not in her frame yet; kept from breaking): the panel's text may get
+   smaller than its old pixel minimums, its foot stands above the rail, the slider's controls too */
+@media (min-aspect-ratio: 1/1){ .pj4{--pb:calc(54px + 10 * var(--u))} }
+@media (min-aspect-ratio: 1/1) and (max-height: 820px){
+  .pj4-pn{top:calc(var(--hdr) + 22px)!important;padding-bottom:62px!important}
+  .pj4-pn{--t-run:max(12px, calc(20 * var(--u)))}
+  .pj4-ttl{margin-top:calc(30 * var(--u))!important;font-size:max(15px, calc(30 * var(--u)))!important}
+  .pj4-r{min-height:28px!important;height:calc(50 * var(--u))!important}
+  .pj4-cta{height:max(38px, calc(78 * var(--u)))!important}
+}
+
+/* ================================================================== one running-text style everywhere (her note 13.11 18:46: "20 усюди, щоб ніде не залишилося старого"):
+   Zalando Sans Regular 20 / 115 %, tracking −1 px (−.05 em; her note 13.11 20:56 with the Figma panel) — also in the blocks that are not in her frame yet (process, client, FAQ, projects panel,
+   approach questions, footer, menu). The large statements of those blocks keep their own face. */
+.ch .ch-lead:not(.say), .ch .ch-p:not(.say), .ch-suite .su-p, .ch-faq .ain .p, .fq5 .ain .p, .pr4-lead, .pr4-bd, .pr5-d, .cl2-card p, .cl2 .cl2-card p, .cl5-p,
+.pj4-pn p, .ch-appr .ap-qs .tx, .ft-addr, .ft-addr div, .mn-ft, .df2-cd, .df2-s1, .df2-s2, .story .st-part p{
+  font-family:var(--fz)!important;font-weight:400!important;font-size:var(--t-run)!important;line-height:1.15!important;letter-spacing:-.05em!important;text-transform:none!important}
+.ch .ch-lead b, .ch-suite .su-p b, .cl2-card p b, .df2-s1 b, .story .st-part p b{font-weight:700!important}
+#suite .su-add .su-p b{font-weight:400!important}
+
+/* ================================================================== hairlines over photographs: one muted value everywhere (her note 13.11 18:48).
+   The hero's rules and the 05 grid have always been white 10 % (his Figma); the cross on the 02 closing and on the 07 photograph takes the same value
+   (her frame has 33 %, on 07 under the 46 % veil; on the site that read as too bright). The hero itself is not touched. */
+:root{ --ln-photo:rgba(255,255,255,.1) }
+
+/* ================================================================== 05 Difference — the opening (her frame 03 About · 9 with the photograph over it, 13.11 20:14):
+   THE CI DIFFERENCE in the hero face (111 / 95, −8, Bright Gray), centred, its capitals 323 from the top of the frame; the photograph 329 × 407 at 796 / 481,
+   over the foot of the letters, opens to the whole screen (js). Everything is measured in the title's own size, so it holds where the title is on its floor. */
+.df2-nx-ttl{position:absolute;left:0;right:0;top:calc(50% - 2.021em);text-align:center;white-space:nowrap;color:#FFFFFF}
+.df2-nx-ph{clip-path:inset(calc(50% - 59 * var(--u)) calc(50% - 164.5 * var(--u)) calc(50% - 348 * var(--u)))}
+@media (max-aspect-ratio: 1/1), (max-width:900px){ html body .df2-nx-ttl.t111{font-size:11vw!important} .df2-nx-ttl{top:calc(50% - .778em - 27.215vw)} }
+
+/* ================================================================== 08 Process — the six steps on one axis (her reference and notes, 13.11 20:33–20:36: lines and
+   circles "as on the black block" — hairlines 1 px, Bright Gray 33 % drawn / 10 % still to come, mist squares at the joints; no photographs; her type: number =
+   label 14, name = Expanded Medium 18 / 16 caps, sentence = the running text). Geometry is set by js (process4), everything in the frame's unit. */
+.pr4 .ch-pin{height:620vh}
+/* 15.11 (her notes 12:36 and 13:16, with a screenshot of the strip): every line of this block in the manner of the About page.
+   One pen — white, 1.5 px, butt ends. The axis is the page's one line and is white from edge to edge at once; the branches and
+   the circles are not laid out pale ahead of the square any more — the line draws them as the square walks, as the figures on
+   About. Nothing on the screen is grey: a step's text and the squares at the joints appear, white, when the line reaches them */
+.pr4 .pr4-svg path{fill:none;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round}
+.pr4 .pr4-svg .gh path{display:none}
+.pr4 .pr4-svg .gh path.ax{display:inline;stroke:#FFFFFF}
+.pr4 .pr4-svg .ink path{stroke:#FFFFFF;stroke-dasharray:1 1;stroke-dashoffset:1}
+.pr4 .pr4-svg .ink path.ax{stroke-dasharray:none;stroke-dashoffset:0}
+.pr4 .pr4-svg .nd,.pr4 .pr4-svg .pt{fill:#FFFFFF;stroke:none}
+.pr4 .pr4-sq{width:max(6px, calc(10 * var(--u)));height:max(6px, calc(10 * var(--u)));margin:calc(max(6px, 10 * var(--u)) / -2) 0 0 calc(max(6px, 10 * var(--u)) / -2);background:#FFFFFF}
+.pr6{position:absolute;inset:0;z-index:3;pointer-events:none}
+.pr6-c{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:calc(12 * var(--u));white-space:nowrap;opacity:0}
+.pr6-c .n{font-family:var(--fx);font-weight:400;font-size:max(10px, calc(14 * var(--u)));line-height:1.136;letter-spacing:0;color:var(--blue)}
+.pr6 .nm{display:block;font-family:var(--fx);font-weight:500;font-size:max(11px, calc(18 * var(--u)));line-height:.89;letter-spacing:-.0556em;text-transform:uppercase;color:#FFFFFF}
+.pr6-t{position:absolute;opacity:0}
+.pr6-t .nm{display:none}
+html body .pr6-d{margin:0;max-width:none;font-family:var(--fz);font-weight:400;font-size:var(--t-run);line-height:1.15;letter-spacing:-.05em;color:#FFFFFF}
+@media (min-aspect-ratio: 1/1){
+  /* the title's block, top left, in her faces; the closing thought takes its place at the end */
+  .pr4 .pr4-t2{left:calc(48 * var(--u));top:calc(155 * var(--u));max-width:none}
+  html body .pr4 .pr4-h{font-family:var(--fx)!important;font-weight:400!important;font-size:max(24px, calc(60 * var(--u)))!important;line-height:.867!important;letter-spacing:-.0167em!important;text-transform:uppercase!important;margin:0!important}
+  /* the closing thought (her note 13.11 22:09: in the corner it read as forgotten → 22:17 "the one you advise"): after the last pair the line runs on alone,
+     and the thought stands centred above it — three short lines in her 34 face, the last one blue; the walking square stops under it. js places it. */
+  html body .pr4 .pr4-end .r,html body .pr4 .pr4-end b{font-family:var(--fx)!important;font-weight:400!important;font-size:max(17px, calc(34 * var(--u)))!important;line-height:.971!important;letter-spacing:-.0294em!important;text-transform:uppercase!important;margin:0!important;text-align:center;white-space:nowrap}
+  html body .pr4 .pr4-lead{margin:calc(30 * var(--u)) 0 0!important;width:calc(430 * var(--u));max-width:none!important}
+  .pr4 .pr4-end{text-align:center}   /* its place — along the strip and above the line — is set by js */
+  /* the strip (her note 21:29 → 21:33): each step whole inside its circle — number, name, sentence — centred; sizes in the sentence's em (js sets it) */
+  .pr6-s{position:absolute;left:0;top:0;width:11.5em;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
+  .pr6-c,.pr6-t{position:static;transform:none}
+  .pr6-c{gap:.55em}
+  .pr6-c .n{font-size:.7em}
+  .pr6-c .nm{font-weight:400;font-size:1.5em;line-height:.97;letter-spacing:-.03em}
+  .pr6-t{margin-top:.75em}
+  html body .pr6-d{font-size:1em}
+  .pr4 .pr4-end b{padding-left:0!important;color:var(--blue)!important}
+}
+@media (max-aspect-ratio: 1/1){
+  .pr4 .pr4-t2{top:calc(var(--hdr) + 44px)}
+  .pr6-c .nm{display:none}
+  .pr6-c .n{font-size:11px}
+  .pr6-t{transform:translateY(-50%)}
+  .pr6-t .nm{display:block;margin:0 0 6px;font-size:13px}
+  html body .pr6-d{font-size:13px;letter-spacing:-.03em}
+  .pr4 .pr4-end{left:var(--m);right:var(--m);top:calc(var(--hdr) + 44px);bottom:auto;width:auto;padding:0;background:none;box-shadow:none;color:#FFFFFF}
+  .pr4 .pr4-end::before,.pr4 .pr4-end .pr4-ek{display:none}
+  .pr4 .pr4-end .r,.pr4 .pr4-end b{display:block;font-family:var(--fx);font-weight:400;font-size:clamp(20px,6vw,30px);line-height:.94;letter-spacing:-.03em;text-transform:uppercase}
+  .pr4 .pr4-end b{color:var(--blue);margin-top:.15em} .pr4 .pr4-end b br{display:none}
+}
+
+/* ================================================================== 09 Client — the first screen as her frame «09 Client · 1» (455:14731, 13.11 20:50):
+   the title 60 / 52 at 421 / 50, 670 wide (it breaks into five lines there); the statement Zalando Sans SemiExpanded 50 / 53, −2, at 421, 1225 wide, its foot 65
+   from the bottom, read words #F5F5F5 on #96A8BF; the note in the running text (20 / 115 % / −1, her note 20:56 — not the +1 of the frame's style), 269 wide at 50, its foot 60 from the bottom. The second screen is below. */
+@media (min-aspect-ratio: 1/1){
+  html body .cl5-title{left:calc(421 * var(--u));top:calc(50 * var(--u));width:calc(670 * var(--u));white-space:normal;padding-left:0;text-indent:0;font-family:var(--fx)!important;font-weight:400!important;font-size:max(24px, calc(60 * var(--u)))!important;line-height:.867!important;letter-spacing:-.0167em!important;text-transform:uppercase;color:#FFFFFF}
+  html body .cl5-say{left:calc(421 * var(--u));right:auto;width:calc(1225 * var(--u));bottom:max(calc(65 * var(--u)), 58px);text-indent:0;font-family:"Zalando Sans SemiExpanded",var(--fz);font-weight:400;font-size:max(22px, calc(50 * var(--u)));line-height:1.06;letter-spacing:-.04em;color:#96A8BF}
+  html body .cl5-say .w.lit{color:#F5F5F5}
+  html body .cl5-p{left:calc(50 * var(--u));bottom:max(calc(60 * var(--u)), 58px);width:calc(269 * var(--u));max-width:none!important;color:#FFFFFF}
+}
+@media (max-aspect-ratio: 1/1){ br.r3br{display:none} }
+
+/* ================================================================== 09 Client — the second screen as her frame «07 Approach · 4» (456:14755, 13.11 22:07):
+   the photograph takes the whole screen under a black veil (75 % × 62 %), two centre hairlines (Bright Gray 33 %, under the veil) cross it; "They expect a high
+   standard" is small and centred — 60 / 52, four lines, its top 157 above the centre; "So do we" is Zalando Sans Expanded Bold 290, −8, centred, its baseline 51
+   from the bottom (never under the rail). The word runs from margin to margin as drawn (63 of 1920), so its size follows the window's width; on a low window it
+   stops growing before it would come nearer than 90 to the title. Scrubbed by the scroll (js/v10.js): --r the photograph rises, --v it dims and the lines and
+   the title come, --o2 the word rises from under its baseline. Metrics of the face: cap .719, ascent .964, descent .250 — a line of .724 puts the cap top on
+   the line's top and the baseline on its foot. */
+html body .cl5{height:380vh}
+html body .cl5-stage{--y1:0px;--v:0;--big:calc(290 * 100vw / 1920)}
+html body .cl5-bar{opacity:clamp(0, calc((1 - var(--r)) * 8), 1)}
+.cl5-rh,.cl5-rv{position:absolute;background:rgba(255,255,255,.33);pointer-events:none}
+.cl5-rh{left:0;right:0;top:50%;height:1px;transform:scaleX(var(--v))}
+.cl5-rv{top:0;bottom:0;left:calc(50% - 1px);width:1px;transform:scaleY(var(--v))}
+.cl5-veil{position:absolute;inset:0;background:#000;opacity:calc(.465 * var(--v));pointer-events:none}
+html body .cl5-l1{left:50%;right:auto;bottom:auto;top:calc(50% - 2.617em);padding:0;text-indent:0;text-align:center;white-space:nowrap;font-family:var(--fx);font-weight:400;font-size:max(24px, calc(60 * var(--u)));line-height:.867;letter-spacing:-.0167em;color:#FFFFFF;
+  opacity:var(--v);transform:translate(-50%, calc((1 - var(--v)) * .4em))}
+html body .cl5-l2{left:0;right:0;bottom:calc(max(calc(51 * var(--u)), 58px) - .04em);padding:.04em 0;overflow:hidden;text-align:center;white-space:nowrap;font-family:var(--fx);font-weight:700;font-size:var(--big);line-height:.724;letter-spacing:-.0276em;color:#FFFFFF;opacity:1;transform:none}
+html body .cl5-l2 span{display:block;transform:translate(-.0138em, calc((1 - var(--o2)) * 115%))}
+@media (min-aspect-ratio: 1/1){
+  html body .cl5-stage{--big:min(calc(290 * 100vw / 1920), calc((50vh - max(calc(51 * var(--u)), 58px) - .851 * max(24px, calc(60 * var(--u))) - calc(90 * var(--u))) / .719))}
+}
+@media (max-aspect-ratio: 1/1){ html body .cl5{height:340vh} }
+
+/* ================================================================== 11 FAQ — as her frame «11 FAQ» (456:14780, 13.11 22:19), with even paddings. Her note: "in the white card the
+   distance to the text is different at the top and at the bottom; the next rows are not centred between their lines — do it as in the mockup, only fix the
+   paddings". The title 60 / 52 at 421 / 195, the list from 500. A row is 94 high: the number 14 / 16 at the margin, the question Zalando Sans Expanded Regular
+   26 / 26, −2, at 421, the plus 26 at the right margin — all three on the row's middle (34 above the question's line and 34 under it). The open card keeps
+   the same 34 above the question and has the same 34 under the answer's last line; the answer starts 46 under the question, in two columns at 421 (390 wide)
+   and 960 (426 wide; in em, so the lines break as drawn where the text is on its floor). The rows follow one another with no gap (her frame has 22 of black
+   under the card — left from resizing it). The little square by the number is gone, as in her frame. */
+html body .fq5 .qh{--q:max(15px, calc(26 * var(--u)))}
+html body .fq5 .qh .t{font-family:var(--fx)!important;font-weight:400!important;font-size:var(--q)!important;line-height:1!important;letter-spacing:-.077em!important;text-transform:uppercase}
+html body .fq5 .qh .n{font-family:var(--fx)!important;font-weight:400!important;font-size:max(11px, calc(14 * var(--u)))!important;line-height:1.139!important;letter-spacing:0!important;padding-top:0;margin-top:calc((var(--q) - 1.139em) / 2)}
+html body .fq5 .qh .n::before{display:none}
+html body .fq5 .qh .pl{width:var(--q);min-width:0;margin-top:0}
+@media (min-aspect-ratio: 1/1){
+  html body .fq5 .fq-hd{padding:calc(150 * var(--u)) var(--m) calc(150 * var(--u))}   /* the spacing system (13.11 23:43): 150 above the title, 150 to the list, 150 under the list */
+  html body .fq5{padding-bottom:calc(150 * var(--u))}
+  html body .fq5 .fq-hd .ch-title{margin:0 0 0 calc(421 * var(--u) - var(--m))!important;padding:0!important;text-indent:0!important;font-family:var(--fx)!important;font-weight:400!important;font-size:max(24px, calc(60 * var(--u)))!important;line-height:.867!important;letter-spacing:-.0167em!important;text-transform:uppercase!important;white-space:nowrap!important;color:#FFFFFF}
+  html body .fq5 .qh{grid-template-columns:calc(421 * var(--u) - var(--m)) minmax(0,1fr) auto;padding:calc(34 * var(--u)) 0}
+  html body .fq5 .ain{margin-left:calc(421 * var(--u) - var(--m));padding:calc(12 * var(--u)) 0 calc(34 * var(--u));grid-template-columns:calc(539 * var(--u)) minmax(0,1fr)}
+  html body .fq5 .ain .p{max-width:19.5em!important}
+  html body .fq5 .ain .p + .p{max-width:21.3em!important}
+}
+@media (max-aspect-ratio: 1/1){
+  html body .fq5 .qh{--q:19px;padding:18px 0}
+  html body .fq5 .ain{padding:0 0 18px}
+}
+
+/* ================================================================== 12 CTA — her note 13.11 22:41: "вирівняй заголовок («Your next chapter…») і все інше по лівому краю":
+   the title's lines all start on the margin (no stepped second and third line), the statement has no first-line indent. Positions, faces and sizes unchanged. */
+html body .ch-cta .ct-h{padding-left:0!important;text-indent:0!important}
+html body .ch-cta .ct-side .ct-say{text-indent:0!important}
+
+/* ================================================================== 06 Projects — as her frame «04 Projects» (463:105; exported for her 13.11 22:35, redrawn by her, "Перероби блок
+   портфоліо" 22:56). The photograph takes the whole screen; two hairlines rule it — horizontal at 394, vertical at 545 (white 33 %). The project's name
+   stands above the horizontal one, right of the vertical: Zalando Sans Expanded Bold 111 / 95, −8, its cap top at 192, left 559. Under the lines, left
+   of the vertical one, a white card stands on the bottom edge (411 high): the counter "02 / 05" top left (18), the block's title in its middle (26 / 26,
+   −2, centred), the lead bottom right (Zalando Sans 16 / 120 %, −1, right-aligned, 219 wide). Two round controls (189, hairline white 33 %, a thin
+   arrow in the middle, overlapping by 32) stand right of the card at 559; "View the portfolio" is the header's block (295 × 78, white, the label bottom
+   left, a black square top right) in the bottom right corner, 50 from the edges. Gone from the screen: the list of projects, the second paragraph, the
+   location lines, the numbered pager (it stays in the page, unseen, because its progress line drives the automatic change of projects).
+   Evened: the card runs from the screen's edge to the vertical line (her frame leaves 5 at the left). Nothing stands under the rail: the lead, the
+   controls and the button keep 58 px from the bottom, and on a low window the card grows so that its title stays clear of the lead.
+   Phones keep their own layout. */
+.pj4-rh,.pj4-rv,.pj4-card,br.pjbr,.pj4-ar .lb{display:none}
+@media (min-aspect-ratio: 1/1) and (min-width: 901px){
+  html body .pj4 .pj4-pin,html body .pj4 .pj4-stage{min-height:480px}
+  html body .pj4 .pj4-stage{--b:calc(24 * var(--u));--fl:max(12px, calc(16 * var(--u)));--ft:max(15px, calc(26 * var(--u)));
+    --ch:max(calc(411 * var(--u)), calc(2 * (var(--b) + 3.6 * var(--fl) + 22px) + 3 * var(--ft)))}
+  html body .pj4 .pj4-ph,html body .pj4 .pj4-veil{left:0}
+  /* the veil as in her frame: the darkening from the top fades over the whole height (the name stands in it), plus the corner under the card */
+  html body .pj4 .pj4-veil{background:linear-gradient(180deg,rgba(0,0,0,.32) 0,rgba(0,0,0,0) 100%),radial-gradient(70% 62% at 12% 100%,rgba(0,0,0,.5) 0,rgba(0,0,0,.22) 45%,rgba(0,0,0,0) 72%)}
+  .pj4-rh,.pj4-rv{display:block;position:absolute;z-index:4;background:rgba(255,255,255,.33);pointer-events:none}
+  .pj4-rh{left:0;right:0;top:calc(394 * var(--u));height:1px}
+  .pj4-rv{top:0;bottom:0;left:calc(545 * var(--u));width:1px}
+  /* the name and the counter change with the project */
+  html body .pj4 .pj4-cap{left:0;right:0;top:0;bottom:0;z-index:7;pointer-events:none}
+  html body .pj4 .pj4-cs{display:block}
+  html body .pj4 .pj4-c{position:absolute;inset:0;display:block}
+  html body .pj4 .pj4-nm{position:absolute;left:calc(559 * var(--u));top:calc(192 * var(--u) - .066em);font-family:var(--fx)!important;font-weight:700!important;font-size:max(38px, calc(111 * var(--u)))!important;line-height:.856!important;letter-spacing:-.072em!important;color:#fff}
+  html body .pj4 .pj4-k{position:absolute;left:calc(29 * var(--u));top:calc(100% - var(--ch) + 24.6 * var(--u));font-size:max(11px, calc(18 * var(--u)))!important;line-height:.93!important;letter-spacing:0!important;color:#000}
+  html body .pj4 .pj4-k span{color:#000}
+  html body .pj4 .pj4-k span + span,html body .pj4 .pj4-mt{display:none}
+  /* the card */
+  html body .pj4 .pj4-pn{position:static!important;width:auto!important;min-width:0;padding:0!important;background:none;display:block}
+  .pj4-card{display:block;position:absolute;z-index:6;left:0;bottom:0;width:calc(545 * var(--u));height:var(--ch);background:#fff}   /* an element of its own: the rail reads the colour under it and turns dark over the card */
+  html body .pj4 .pj4-ttl{position:absolute;z-index:6;left:0;bottom:calc(var(--ch) / 2);width:calc(545 * var(--u));margin:0!important;transform:translateY(50%);text-align:center;font-family:var(--fx)!important;font-weight:400!important;font-size:var(--ft)!important;line-height:1!important;letter-spacing:-.077em!important;text-transform:uppercase;color:#000}
+  /* her note 13.11 23:23: the lead is pinned to the card's foot with the same space under it as to the card's right side (24). The rail would lie over
+     it, so while the card is under the rail, the rail starts right of the card (html.rail-pj, js/v10.js) */
+  html body .pj4 .pj4-lead{position:absolute;z-index:6;left:auto;right:calc(100% - 521 * var(--u));bottom:calc(var(--b) - .1em);width:auto;margin:0;display:block;font-size:var(--fl)}
+  /* the lead's three lines are fixed as in her frame (her note 23:11: the bottom text had slipped — it broke by the face's width into four lines with a stray word) */
+  html body .pj4 .pj4-lead br.pjbr{display:inline}
+  html body .pj4 .pj4-lead p{width:auto;white-space:nowrap;margin:0!important;max-width:none!important;font-family:var(--fz)!important;font-weight:400!important;font-size:var(--fl)!important;line-height:1.2!important;letter-spacing:-.0625em!important;text-align:right;color:#000}
+  html body .pj4 .pj4-lead p + p,html body .pj4 .pj4-ix{display:none}
+  /* "View the portfolio" — the header's block, bottom right */
+  html body .pj4 .pj4-cta{position:absolute;z-index:6;right:calc(50 * var(--u));bottom:max(calc(50 * var(--u)), 58px);width:calc(295 * var(--u));min-width:150px;height:calc(78 * var(--u))!important;min-height:42px;background:#fff;color:#000;--sq:#000}
+  html body .pj4 .pj4-cta .t{left:calc(12 * var(--u));top:auto;bottom:calc(12 * var(--u) - .09em);font-weight:500;font-size:max(11px, calc(18 * var(--u)));line-height:.889;letter-spacing:-.0556em}
+  /* the two round controls — her frame as changed 13.11 23:16: circles 290 (hairline white 33 %), overlapping by 64, at 559; in each a small arrow and a word
+     (Zalando Sans Expanded Regular 14, caps), the pair centred in the circle: "← Prev" in the left one, "Next →" in the right one (her frame has the two
+     words the other way round — a left arrow called "next"; set by the arrows' sense). Their foot keeps 58 px from the bottom (15 in the frame), over the rail. */
+  html body .pj4 .pj4-ctl{left:calc(559 * var(--u));bottom:max(calc(15 * var(--u)), 58px);gap:0}
+  html body .pj4 .pj4-ar{width:calc(290 * var(--u));height:calc(290 * var(--u));min-width:120px;min-height:120px;display:flex;align-items:center;justify-content:center;gap:max(10px, calc(23 * var(--u)));border:1px solid rgba(255,255,255,.33);border-radius:50%;background:none;color:#fff;overflow:visible;transition:border-color .5s}
+  html body .pj4 .pj4-ar + .pj4-ar{margin-left:calc(-64 * var(--u))}
+  html body .pj4 .pj4-ar svg{flex:none;width:max(15px, calc(24 * var(--u)));height:max(15px, calc(24 * var(--u)));stroke-width:max(1px, calc(1.5 * var(--u)));stroke-linecap:butt}
+  html body .pj4 .pj4-ar svg path{vector-effect:non-scaling-stroke}
+  html body .pj4 .pj4-ar .lb{display:block;font-family:var(--fx);font-weight:400;font-size:max(11px, calc(14 * var(--u)));line-height:1.139;letter-spacing:0;text-transform:uppercase;color:#fff}
+  html body .pj4 .pj4-ar:focus-visible{outline:1px solid #fff;outline-offset:-6px}
+  html body .pj4 .pj4-pg{position:absolute;left:0;bottom:0;width:1px;height:1px;margin:0;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none}
+}
+@media (min-aspect-ratio: 1/1) and (min-width: 901px) and (hover:hover){ html body .pj4 .pj4-ar:hover{border-color:#fff} }
+html body .chap{transition:opacity .6s var(--e-out),transform .6s var(--e-out),color .5s,left .6s cubic-bezier(.16,1,.3,1)}
+@media (min-aspect-ratio: 1/1) and (min-width: 901px){
+  html.rail-pj body .chap{left:calc(545 * var(--u) + 14px)}
+  html.rail-pj body .r3-rb{left:calc(545 * var(--u) + 1px)}
+}
+
+/* ================================================================== 10 Reviews — "the clients' windows" (her note 13.11 23:12: the block is a template and dull → proposal → 23:21 "Малюй"):
+   the third appearance of the lit window (the intro's facade, the street in the footer). A facade in hairlines stands on the right; every client is a lit
+   window with a photograph (a film later). On the scroll one window grows out of the facade into a tall frame, the facade goes faint, the quote is inked
+   beside it word by word and a hairline draws over the client's name; the window returns, the next one grows. At the end the whole facade is drawn and all
+   windows are lit, with "Watch the films". The title and the quote stand on the 421 line. Geometry and the scrub: js/v10.js. Placeholders stay in brackets
+   until real testimonials arrive. Phones: the title, then each window with its quote, one under another. */
+.rv6{position:relative;background:#000;color:#fff}
+.rv6-svg,br.rvbr{display:none}
+.rv6-q{margin:0} .rv6-q p{margin:0} .rv6-w{font:inherit;color:inherit}
+.rv6-q .qm{display:block;fill:#96A8BF} .rv6 .sq{display:block;flex:none}
+/* as her frames «10 Reviews · 1 / 2» changed 13.11 23:51: the title in five lines (471 wide); the quote stands low on the 421 line, its foot level with the
+   tall frame's foot — a slanted quote mark (41 × 24, #96A8BF), the quote in Zalando Sans Expanded Regular 34 / 33, −1 (no brackets), a hairline, then the
+   name, a mist square and the project (14, caps); no counter. In the tall frame: "01 ■ Film" top left (mist square 8), "Play ■" bottom right (Medium 18,
+   white square 9). No button on the last screen. */
+@media (min-aspect-ratio: 1/1) and (min-width: 901px){
+  .rv6{height:440vh}
+  .rv6-pin{position:sticky;top:0;height:100vh;overflow:hidden}
+  .rv6-stage{position:absolute;inset:0}
+  .rv6-title{position:absolute;z-index:3;left:calc(421 * var(--u));top:calc(50 * var(--u));margin:0;font-family:var(--fx);font-weight:400;font-size:max(24px, calc(60 * var(--u)));line-height:.867;letter-spacing:-.0167em;text-transform:uppercase;white-space:nowrap;color:#fff}
+  .rv6-title br.rvbr{display:inline}
+  .rv6-svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;--dr:0;--fo:.16}
+  .rv6-svg path{fill:none;stroke:rgba(255,255,255,var(--fo));stroke-width:1px;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--dr))}
+  .rv6-svg rect{fill:var(--mist);opacity:var(--dr)}
+  .rv6-w{position:absolute;z-index:2;left:0;top:0;width:0;height:0;margin:0;padding:0;border:0;background:#111;overflow:hidden;cursor:pointer;opacity:0;outline:1px solid rgba(255,255,255,.33)}
+  .rv6-w img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .rv6-w .k{position:absolute;left:calc(18 * var(--u));top:calc(17.5 * var(--u));display:flex;align-items:center;gap:calc(8 * var(--u));font-family:var(--fx);font-size:max(11px, calc(14 * var(--u)));line-height:1.139;text-transform:uppercase;white-space:nowrap;color:#fff;opacity:var(--e, 0)}
+  .rv6-w .k .sq{width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));background:var(--mist)}
+  .rv6-w .pl{position:absolute;right:calc(20.7 * var(--u));bottom:calc(23 * var(--u));display:flex;align-items:center;gap:calc(12.3 * var(--u));font-family:var(--fx);font-weight:500;font-size:max(12px, calc(18 * var(--u)));line-height:.889;letter-spacing:-.0556em;text-transform:uppercase;white-space:nowrap;color:#fff;opacity:var(--e, 0)}
+  .rv6-w .pl .sq{width:max(6px, calc(9 * var(--u)));height:max(6px, calc(9 * var(--u)));background:#fff}
+  .rv6-w:focus-visible{outline:1px solid #fff}
+  .rv6-q{position:absolute;z-index:3;left:calc(421 * var(--u));bottom:calc(175 * var(--u));width:max(280px, calc(100vw - 1413 * var(--u)));opacity:0;visibility:hidden}   /* js sets its foot level with the tall frame's foot */
+  .rv6-q .qm{width:max(24px, calc(41 * var(--u)));height:max(14px, calc(24 * var(--u)));margin-bottom:calc(39 * var(--u))}
+  .rv6-q p{font-family:var(--fx);font-weight:400;font-size:max(17px, calc(34 * var(--u)));line-height:.971;letter-spacing:-.0294em;color:#96A8BF}
+  .rv6-q p .w{transition:color .45s} .rv6-q p .w.lit{color:#fff}
+  .rv6-q footer{position:relative;margin-top:calc(40 * var(--u));padding-top:calc(18.5 * var(--u));display:flex;align-items:center;gap:calc(10 * var(--u));font-family:var(--fx);font-size:max(11px, calc(14 * var(--u)));line-height:1.139;text-transform:uppercase;white-space:nowrap;color:#fff}
+  .rv6-q footer .sq{width:max(5px, calc(8 * var(--u)));height:max(5px, calc(8 * var(--u)));background:var(--mist)}
+  .rv6-q footer .ln{position:absolute;left:0;top:0;width:100%;height:1px;background:rgba(255,255,255,.33);transform:scaleX(var(--l, 0));transform-origin:0 50%}
+}
+@media (max-aspect-ratio: 1/1), (max-width: 900px){
+  .rv6{padding:64px var(--m) 72px}
+  .rv6-title{margin:0 0 6px;font-family:var(--fx);font-weight:400;font-size:min(var(--t-h2), 6vw);line-height:.98;letter-spacing:-.07em;text-transform:uppercase}
+  .rv6-c{margin-top:34px}
+  .rv6-w{display:block;position:relative;width:100%;aspect-ratio:4/5;margin:0;padding:0;border:0;background:#111;overflow:hidden}
+  .rv6-w img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .rv6-w .k{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:7px;font-family:var(--fx);font-size:11px;text-transform:uppercase;color:#fff}
+  .rv6-w .k .sq{width:6px;height:6px;background:var(--mist)}
+  .rv6-w .pl{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:9px;font-family:var(--fx);font-weight:500;font-size:13px;letter-spacing:-.05em;text-transform:uppercase;color:#fff}
+  .rv6-w .pl .sq{width:7px;height:7px;background:#fff}
+  .rv6-q{margin-top:22px}
+  .rv6-q .qm{width:28px;height:16px;margin-bottom:14px}
+  .rv6-q p{font-family:var(--fx);font-size:20px;line-height:1.02;letter-spacing:-.03em;color:#fff}
+  .rv6-q footer{margin-top:18px;padding-top:12px;border-top:1px solid rgba(255,255,255,.33);display:flex;align-items:center;gap:9px;font-family:var(--fx);font-size:11px;text-transform:uppercase}
+  .rv6-q footer .sq{width:6px;height:6px;background:var(--mist)}
+  .rv6-q footer .ln{display:none}
+}
+
+/* ================================================================== the spacing system (her words 13.11 23:37: "щоб у нас була система… однакова відстань"; agreed 23:43) — one step of 50,
+   the numbers of her own new frames: the screen's fields 50 on every side (--m in css/site.css, it was 48); the text line 421, a title on it 50 from the
+   top; content ends 50 from the bottom and never under the rail; flowing blocks (FAQ, footer) have 150 above, 150 under and 150 between a title and its
+   content; inside a block 25 / 50 / 100 / 150. Done now: the side field, the FAQ, the footer. The screens whose titles stand at the page margin under
+   the logo (Hero, Philosophy, About, Difference, Suite, Approach, Process, CTA) keep their places until she redraws them. */
+@media (min-aspect-ratio: 1/1) and (min-width: 901px){ html body .ch-ftr{padding-top:calc(150 * var(--u))} }
+
+/* ================================================================== RUNNING TEXT (16.11 18:27, the designer: a block of text has rhythm — no stairs,
+   no rectangle, no tail). Where a paragraph wraps by itself the browser is asked not to leave a word or two alone on the last line;
+   blocks with their own line breaks are set by hand (measured in the real face) */
+p, dd, li, blockquote{text-wrap:pretty}
+
+/* ================================================================== THE SEPARATOR (16.11 17:39, the designer: «ми не робимо ось такі маленькі
+   крапочки між різними табами, пунктами»). Items of one line are never set apart by a small dot (·, •). One device for the whole site, as in her
+   frame 435:4477 («Of the day ■ At home»): a square 8 × 8 of the blue #96A8BF, 10 after the word before it and 10 before the next one.
+   .sqr is the row: <span class="sqr"><span>A</span><span>B</span></span>. Every item carries its square in front of itself and the row's left edge
+   is cut by that width, so a row never starts or ends with a square, however it wraps. The words keep the face, size and colour of the line they
+   stand in. (The captions under photographs — .sqm in inner.css — are the same device at half strength, as she drew them on 15.11.)
+   tools/site refuses to write a page with a dot between items: see squares() in build.py and nodots() in wire.py. */
+.sqr{--sg:calc(10 * var(--u));--sw:max(5px, calc(8 * var(--u)));--ss:calc(2 * var(--sg) + var(--sw));display:inline-flex;flex-wrap:wrap;row-gap:.3em;max-width:calc(100% + var(--ss));margin-left:calc(-1 * var(--ss));clip-path:inset(-.6em -2em -.6em var(--ss))}
+.sqr > span{position:relative;display:block;padding-left:var(--ss)}
+.sqr > span::before{content:"";position:absolute;left:var(--sg);top:50%;margin-top:calc(var(--sw) / -2);width:var(--sw);height:var(--sw);background:#96A8BF}
+@media (max-aspect-ratio: 1/1){ .sqr{--sg:6px} }
+
+/* ================================================================== ONE EYEBROW FOR THE WHOLE SITE (19.11.2026 10:13)
+   «Мені не подобається, що оці наші eyebrow всюди різні. Десь воно капсом написано, десь без капса, різний розмір, десь 20, десь 14.
+   Давай зведемо на всьому сайті це до одного знаменника. Давай зробимо без капса.» There were three on the site: the small caps of
+   the first type scale (Zalando Sans Expanded 14, capitals), the 18 capitals of the «CI Difference» grid, and the one of her own
+   frames since 15.11 (529:907, 658:9256, 658:9130): Zalando Sans 20 / 120 %, +5 %, as typed, Bright Gray. The last is now the only
+   one. An eyebrow is the NAME OF A BLOCK OVER ITS TITLE and carries the class «ey» (with whatever class places it); .tk-cv-k and
+   .iv-k in inner.css are the same style. What is not an eyebrow keeps the small caps: counters, card lines, table terms, the rail.
+   The ink is Bright Gray, except on the white panel of the «right fit» grid, where the place's own black stays. */
+/* 11:17, of the +5 % above: «Стоп. Трекінг не можна давати плюсовий. Трекінг мінус один має бути» — the tracking is −1 at 20 (−.05em), as in the
+   site's running text; the positive one came from two of her frames and is gone everywhere, .tk-cv-k and .iv-k included (they share this rule now) */
+html body .ey, html body.inr .ey, html body .tk-cv-k, html body .iv-k{font-family:var(--fz)!important;font-weight:400!important;font-size:var(--t-run)!important;line-height:1.2!important;letter-spacing:-.05em!important;text-transform:none!important}
+html body .ey *, html body .tk-cv-k *, html body .iv-k *{font-family:inherit!important;font-weight:inherit!important;font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important}
+html body .ey:not(.tk-df-k), html body.inr .ey:not(.tk-df-k){color:#EBEBEB}
